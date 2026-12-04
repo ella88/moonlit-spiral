@@ -1118,10 +1118,10 @@
           spawn: { x: 70, y: 520 },
           platforms: [
             { x: 0, y: 600, w: 440, h: 180, kind: "moss" },
-            { x: 280, y: 520, w: 120, h: 24, kind: "mushroom", bouncy: true },
+            { x: 280, y: 530, w: 120, h: 24, kind: "mushroom", bouncy: true },
             { x: 470, y: 420, w: 180, h: 26, kind: "branch" },
             { x: 520, y: 610, w: 380, h: 170, kind: "moss" },
-            { x: 720, y: 525, w: 120, h: 24, kind: "mushroom", bouncy: true },
+            { x: 720, y: 535, w: 120, h: 24, kind: "mushroom", bouncy: true },
             { x: 890, y: 390, w: 190, h: 26, kind: "branch" },
             { x: 1120, y: 340, w: 140, h: 18, kind: "moonbridge" },
             { x: 1300, y: 295, w: 200, h: 26, kind: "branch" },
@@ -1129,7 +1129,7 @@
             { x: 980, y: 610, w: 560, h: 170, kind: "moss" },
             { x: 1200, y: 520, w: 150, h: 26, kind: "branch" },
             { x: 1620, y: 575, w: 370, h: 205, kind: "moss" },
-            { x: 1760, y: 485, w: 125, h: 24, kind: "mushroom", bouncy: true },
+            { x: 1760, y: 500, w: 125, h: 24, kind: "mushroom", bouncy: true },
             { x: 1960, y: 370, w: 185, h: 26, kind: "branch" },
             { x: 2070, y: 590, w: 340, h: 190, kind: "moss" },
             { x: 2220, y: 500, w: 130, h: 18, kind: "moonbridge" },
@@ -1874,6 +1874,7 @@
           abilityCd: 0,
           dashTimer: 0,
           dashDir: 1,
+          bounceLock: 0,
           checkpoint: { x: lvl.spawn.x, y: lvl.spawn.y }
         };
 
@@ -2305,6 +2306,7 @@
         }
         if (p.invuln > 0) p.invuln = Math.max(0, p.invuln - dt);
         if (p.abilityCd > 0) p.abilityCd = Math.max(0, p.abilityCd - dt);
+        if (p.bounceLock > 0) p.bounceLock = Math.max(0, p.bounceLock - dt);
 
         // Pulse waves
         for (let i = gameState.pulseWaves.length - 1; i >= 0; i--) {
@@ -2403,8 +2405,8 @@
           spawnBurst(p.x, p.y, isDouble ? "#f0c26b" : "#d9ecff", isDouble ? 10 : 6, 95);
         }
 
-        // Variable jump height cut
-        if (!keys.jump && p.vy < -240 && p.dashTimer <= 0) {
+        // Variable jump height cut (never dampens mushroom / snail trampoline bounces!)
+        if (!keys.jump && p.vy < -240 && p.dashTimer <= 0 && p.bounceLock <= 0) {
           p.vy *= 0.92;
         }
 
@@ -2414,6 +2416,7 @@
         p.x += p.vx * dt;
         p.x = Math.max(18, Math.min(lvl.worldWidth - 18, p.x));
         for (const s of solids) {
+          if (s.bouncy) continue; // Bouncy mushrooms are one-way caps so jumping up onto them never bonks
           if (p.dashTimer > 0 && s.kind === "gate") continue;
           const left = p.x - p.w / 2, right = p.x + p.w / 2;
           const top = p.y - p.h, bottom = p.y;
@@ -2434,19 +2437,21 @@
           const left = p.x - p.w / 2 + 2, right = p.x + p.w / 2 - 2;
           const top = p.y - p.h, bottom = p.y;
           if (right > s.x && left < s.x + s.w) {
-            if (p.vy >= 0 && prevBottom <= s.y + 14 && bottom >= s.y) {
+            if (p.vy >= 0 && prevBottom <= s.y + 18 && bottom >= s.y) {
               p.y = s.y;
               if (s.bouncy) {
-                p.vy = -790;
+                p.vy = keys.jump ? -900 : -850;
+                p.bounceLock = 0.55;
                 p.grounded = false;
+                p.jumpsLeft = hero.maxJumps;
                 sfx.bounce();
-                spawnBurst(p.x, p.y, "#5bf0d4", 12, 140);
+                spawnBurst(p.x, p.y, "#5bf0d4", 16, 160);
               } else {
                 p.vy = 0;
                 p.grounded = true;
                 standingPlat = s;
               }
-            } else if (p.vy < 0 && top < s.y + s.h && prevBottom - p.h >= s.y + s.h - 12 && s.h > 30) {
+            } else if (!s.bouncy && p.vy < 0 && top < s.y + s.h && prevBottom - p.h >= s.y + s.h - 12 && s.h > 30) {
               p.y = s.y + s.h + p.h;
               p.vy = 0;
             }
@@ -2463,7 +2468,8 @@
           const sn = gameState.summonedSnail;
           if (Math.abs(p.x - sn.x) < 34 && prevBottom <= sn.y + 14 && p.y >= sn.y - 24) {
             p.y = sn.y - 24;
-            p.vy = -805;
+            p.vy = keys.jump ? -880 : -835;
+            p.bounceLock = 0.55;
             p.grounded = false;
             p.jumpsLeft = hero.maxJumps;
             sn.bounceAnim = 1;
