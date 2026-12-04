@@ -1,0 +1,3447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>The Moonlit Spiral — Quest of Helix</title>
+  <meta name="description" content="Play as Orion Corsair, Zyla, or Quill in a magical 6-day Silver Moon adventure across the land of Helix, inspired by The Moonlit Spiral." />
+  <style>
+    :root {
+      --sky-deep: #091526;
+      --sky-mid: #10243d;
+      --panel-bg: rgba(12, 26, 45, 0.92);
+      --panel-solid: #102239;
+      --parchment: #f5edd9;
+      --parchment-dark: #e6d7b7;
+      --ink: #1e2430;
+      --gold: #f0c26b;
+      --gold-dim: #b88b3b;
+      --silver: #d9ecff;
+      --snail-glow: #5bf0d4;
+      --coral: #ee7d54;
+      --crimson: #d94646;
+      --emerald: #44c78e;
+      --border-subtle: rgba(217, 236, 255, 0.16);
+      --border-gold: rgba(240, 194, 107, 0.45);
+      --font-display: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--sky-deep);
+      color: var(--silver);
+      font-family: var(--font-ui);
+    }
+
+    #app {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 540px;
+      display: flex;
+      flex-direction: column;
+      background: radial-gradient(ellipse at 50% 15%, #163254 0%, #091526 72%);
+      overflow: hidden;
+    }
+
+    /* Top HUD Bar */
+    #hud {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 14px;
+      background: rgba(8, 18, 33, 0.92);
+      border-bottom: 1px solid var(--border-subtle);
+      z-index: 20;
+      flex-wrap: wrap;
+      min-height: 50px;
+    }
+
+    #hud.hidden {
+      display: none;
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--silver);
+      white-space: nowrap;
+    }
+
+    .hud-pill.moon-day {
+      background: rgba(240, 194, 107, 0.13);
+      border-color: var(--border-gold);
+      color: var(--gold);
+      font-family: var(--font-display);
+      letter-spacing: 0.02em;
+    }
+
+    .hearts-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .heart-full { color: #f06565; text-shadow: 0 0 6px rgba(240, 101, 101, 0.45); }
+    .heart-empty { color: rgba(255, 255, 255, 0.2); }
+
+    .hero-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .hero-tab {
+      border: none;
+      background: transparent;
+      color: rgba(217, 236, 255, 0.72);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .hero-tab:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .hero-tab.active {
+      background: var(--gold);
+      color: #161d29;
+    }
+
+    .hero-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .ability-bar-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--snail-glow);
+      font-weight: 600;
+    }
+
+    .ability-track {
+      width: 68px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .ability-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--snail-glow), var(--gold));
+      border-radius: 999px;
+      transition: width 0.08s linear;
+    }
+
+    .hud-btn {
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--silver);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .hud-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .hud-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Main Stage */
+    #stage-wrap {
+      position: relative;
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      width: 100%;
+      min-height: 0;
+    }
+
+    #game-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: #0a1729;
+      cursor: default;
+    }
+
+    /* Comic Speech Toast */
+    #dialogue-box {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      max-width: min(640px, calc(100% - 28px));
+      width: 92%;
+      background: var(--parchment);
+      color: var(--ink);
+      border: 2px solid #2b2318;
+      border-radius: 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 0 0 2px rgba(240, 194, 107, 0.35);
+      padding: 12px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 25;
+    }
+
+    #dialogue-box.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+
+    .dialogue-badge {
+      flex: 0 0 auto;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      color: #fff;
+      background: #1c3a5e;
+      text-transform: uppercase;
+    }
+
+    .dialogue-text {
+      font-size: 14px;
+      line-height: 1.45;
+      font-weight: 500;
+      margin: 0;
+      flex: 1 1 auto;
+    }
+
+    .dialogue-dismiss {
+      flex: 0 0 auto;
+      border: none;
+      background: rgba(30, 36, 48, 0.1);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* Fullscreen Overlays */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 30;
+      background: radial-gradient(circle at 50% 25%, rgba(16, 38, 66, 0.72), rgba(6, 14, 26, 0.88));
+      backdrop-filter: blur(4px);
+      overflow-y: auto;
+    }
+
+    .overlay.hidden {
+      display: none;
+    }
+
+    .title-panel {
+      width: 100%;
+      max-width: 920px;
+      background: rgba(11, 25, 44, 0.92);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 24px 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+
+    .book-kicker {
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--snail-glow);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .game-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4.6vw, 48px);
+      letter-spacing: 0.04em;
+      color: var(--parchment);
+      text-shadow: 0 4px 22px rgba(240, 194, 107, 0.25);
+      line-height: 1.1;
+    }
+
+    .game-subtitle {
+      margin: 10px auto 18px;
+      max-width: 650px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: rgba(217, 236, 255, 0.86);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 16px 0 20px;
+      text-align: left;
+    }
+
+    .hero-card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.04);
+      border: 2px solid rgba(217, 236, 255, 0.14);
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hero-card:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(240, 194, 107, 0.55);
+    }
+
+    .hero-card.selected {
+      background: rgba(240, 194, 107, 0.12);
+      border-color: var(--gold);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-card-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-portrait {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      background: rgba(9, 21, 38, 0.85);
+      border: 1px solid var(--border-subtle);
+      flex: 0 0 auto;
+    }
+
+    .hero-name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 18px;
+      color: var(--parchment);
+    }
+
+    .hero-role {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--snail-glow);
+      margin-top: 2px;
+    }
+
+    .hero-desc {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.42;
+      color: rgba(217, 236, 255, 0.84);
+    }
+
+    .hero-power {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid rgba(217, 236, 255, 0.1);
+      font-size: 12px;
+      color: var(--gold);
+      line-height: 1.38;
+    }
+
+    .cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      border: none;
+      background: linear-gradient(180deg, #f5cf7f 0%, #dda548 100%);
+      color: #171e2b;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.03em;
+      padding: 12px 28px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(240, 194, 107, 0.28);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--silver);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 11px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .controls-strip {
+      margin-top: 14px;
+      font-size: 12px;
+      color: rgba(217, 236, 255, 0.68);
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-family: monospace;
+      font-size: 12px;
+      color: var(--parchment);
+    }
+
+    /* Storybook Card (Chapter Intro / Victory / Journal) */
+    .story-card {
+      width: 100%;
+      max-width: 600px;
+      background: var(--parchment);
+      color: var(--ink);
+      border: 3px solid #2b2318;
+      border-radius: 18px;
+      padding: 24px 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 0 0 3px rgba(184, 139, 59, 0.35);
+      text-align: left;
+    }
+
+    .story-day {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #8c5a18;
+      margin-bottom: 4px;
+    }
+
+    .story-title {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: clamp(22px, 3.5vw, 30px);
+      color: #182334;
+    }
+
+    .story-riddle {
+      background: rgba(24, 35, 52, 0.06);
+      border-left: 4px solid #b88b3b;
+      padding: 10px 14px;
+      margin: 12px 0;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 15px;
+      line-height: 1.5;
+      color: #203147;
+      border-radius: 0 10px 10px 0;
+    }
+
+    .quill-note {
+      background: #fff8e6;
+      border: 1px dashed #c87a37;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #5c3214;
+      margin: 12px 0 18px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .stat-box {
+      background: rgba(24, 35, 52, 0.07);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: #163052;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: #4b5563;
+      font-weight: 600;
+    }
+
+    .chapter-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .chapter-btn {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 2px solid rgba(24, 35, 52, 0.18);
+      background: #fffaf0;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chapter-btn:hover {
+      border-color: #b88b3b;
+      transform: translateY(-1px);
+    }
+
+    .chapter-btn.current {
+      border-color: #1c4e80;
+      background: #eaf4ff;
+    }
+
+    .journal-entries {
+      max-height: 290px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 12px 0 16px;
+      padding-right: 4px;
+    }
+
+    .journal-entry {
+      background: #fffaf0;
+      border: 1px solid rgba(184, 139, 59, 0.4);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .journal-entry.locked {
+      opacity: 0.55;
+      font-style: italic;
+    }
+
+    /* Mobile Touch Controls */
+    #touch-controls {
+      position: absolute;
+      inset: auto 0 14px 0;
+      display: none;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 0 14px;
+      pointer-events: none;
+      z-index: 22;
+    }
+
+    #touch-controls.active {
+      display: flex;
+    }
+
+    .touch-pad {
+      display: flex;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .touch-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid rgba(217, 236, 255, 0.35);
+      background: rgba(11, 25, 44, 0.72);
+      color: var(--parchment);
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    .touch-btn.ability-touch {
+      background: rgba(91, 240, 212, 0.25);
+      border-color: var(--snail-glow);
+      color: var(--snail-glow);
+      font-size: 13px;
+      width: 62px;
+      height: 62px;
+    }
+
+    .touch-btn.jump-touch {
+      background: rgba(240, 194, 107, 0.28);
+      border-color: var(--gold);
+      color: var(--gold);
+      width: 64px;
+      height: 64px;
+      font-size: 14px;
+    }
+
+    .touch-btn:active, .touch-btn.pressed {
+      transform: scale(0.92);
+      background: rgba(240, 194, 107, 0.45);
+    }
+
+    @media (max-width: 760px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .chapter-list {
+        grid-template-columns: 1fr;
+      }
+      #hud {
+        padding: 6px 8px;
+        gap: 6px;
+      }
+      .hud-pill {
+        font-size: 12px;
+        padding: 3px 8px;
+      }
+      .title-panel {
+        padding: 16px;
+      }
+      .ability-bar-wrap span.ability-name {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- Top HUD -->
+    <header id="hud" class="hidden" aria-label="Game status">
+      <div class="hud-group">
+        <span id="hud-day" class="hud-pill moon-day">Day 1 / 6</span>
+        <span class="hud-pill" title="Health">
+          <span id="hud-hearts" class="hearts-wrap"></span>
+        </span>
+        <span class="hud-pill" title="Blume Snails rescued">
+          <span style="color: var(--snail-glow);">●</span>
+          <span id="hud-snails">0/0</span>
+        </span>
+        <span class="hud-pill" title="Spiral Shards">
+          <span style="color: var(--gold);">✦</span>
+          <span id="hud-shards">0</span>
+        </span>
+      </div>
+
+      <div class="hud-group">
+        <div class="hero-switcher" role="group" aria-label="Switch active hero">
+          <button id="swap-orion" class="hero-tab" data-hero="orion" title="Play as Orion Corsair (1)">
+            <span class="hero-dot" style="background:#56a8f5"></span>Orion
+          </button>
+          <button id="swap-zyla" class="hero-tab" data-hero="zyla" title="Play as Zyla (2)">
+            <span class="hero-dot" style="background:#5bf0d4"></span>Zyla
+          </button>
+          <button id="swap-quill" class="hero-tab" data-hero="quill" title="Play as Quill (3)">
+            <span class="hero-dot" style="background:#f28c52"></span>Quill
+          </button>
+        </div>
+
+        <div class="ability-bar-wrap" title="Special ability charge (E or Shift)">
+          <span id="hud-ability-name" class="ability-name">Journal Pulse</span>
+          <div class="ability-track"><div id="hud-ability-fill" class="ability-fill"></div></div>
+        </div>
+
+        <button id="btn-journal" class="hud-btn" title="Open Helix Journal (J)">Journal</button>
+        <button id="btn-chapters" class="hud-btn" title="Select Day">Days</button>
+        <button id="btn-restart" class="hud-btn" title="Restart Day (R)">Retry</button>
+        <button id="btn-audio" class="hud-btn" title="Toggle Sound">Sound: On</button>
+        <button id="btn-touch-toggle" class="hud-btn" title="Toggle On-Screen Controls">Touch</button>
+      </div>
+    </header>
+
+    <!-- Main Game Canvas -->
+    <main id="stage-wrap">
+      <canvas id="game-canvas" aria-label="The Moonlit Spiral interactive game canvas"></canvas>
+
+      <!-- Non-blocking comic speech bubble -->
+      <div id="dialogue-box" role="status" aria-live="polite">
+        <span id="dialogue-speaker" class="dialogue-badge">Rion</span>
+        <p id="dialogue-text" class="dialogue-text"></p>
+        <button id="dialogue-dismiss" class="dialogue-dismiss">OK</button>
+      </div>
+
+      <!-- Touch Controls -->
+      <div id="touch-controls">
+        <div class="touch-pad">
+          <button id="touch-left" class="touch-btn" aria-label="Move Left">◀</button>
+          <button id="touch-right" class="touch-btn" aria-label="Move Right">▶</button>
+        </div>
+        <div class="touch-pad">
+          <button id="touch-ability" class="touch-btn ability-touch" aria-label="Special Power">Power</button>
+          <button id="touch-jump" class="touch-btn jump-touch" aria-label="Jump">Jump</button>
+        </div>
+      </div>
+
+      <!-- Title & Hero Select Overlay -->
+      <section id="overlay-title" class="overlay">
+        <div class="title-panel">
+          <div class="book-kicker">A Fantasy Treasure-Hunt Adventure Across Helix</div>
+          <h1 class="game-title">The Moonlit Spiral</h1>
+          <p class="game-subtitle">
+            The once-in-a-lifetime <strong>Silver Moon</strong> has risen over Helix for just six nights!
+            Follow the hidden riddles in Rion's parents' journal, rescue glowing <strong>Blume Snails</strong>,
+            befriend <strong>Mango &amp; Globet</strong>, and outmaneuver the <strong>Red-Scarfed Man</strong>
+            to uncover Orion Flynn's final treasure and save Henry's bookstore.
+          </p>
+
+          <div class="hero-grid" id="hero-cards">
+            <div class="hero-card selected" data-hero="orion" tabindex="0" role="button" aria-pressed="true">
+              <div class="hero-card-top">
+                <canvas class="hero-portrait" data-portrait="orion" width="60" height="60"></canvas>
+                <div>
+                  <h2 class="hero-name">Orion Corsair</h2>
+                  <div class="hero-role">Reluctant Seeker · 4 Hearts</div>
+                </div>
+              </div>
+              <p class="hero-desc">
+                Named after legendary adventurer Orion T. Flynn. Carries his parents' cryptic journal and brass Spiral Compass.
+              </p>
+              <div class="hero-power">
+                <strong>Power — Journal Pulse (E):</strong> Materializes hidden Silver Moon bridges, reveals secret relics, and stuns threats.
+              </div>
+            </div>
+
+            <div class="hero-card" data-hero="zyla" tabindex="0" role="button" aria-pressed="false">
+              <div class="hero-card-top">
+                <canvas class="hero-portrait" data-portrait="zyla" width="60" height="60"></canvas>
+                <div>
+                  <h2 class="hero-name">Zyla</h2>
+                  <div class="hero-role">Blume Snail Whisperer · Fastest</div>
+                </div>
+              </div>
+              <p class="hero-desc">
+                Rion's fearless best friend and adventure enthusiast. Speaks fluent Blume Snail and never turns down a riddle.
+              </p>
+              <div class="hero-power">
+                <strong>Power — Blume Beacon (E):</strong> Summons a giant glowing Blume Snail trampoline that lights caves and charms beasts!
+              </div>
+            </div>
+
+            <div class="hero-card" data-hero="quill" tabindex="0" role="button" aria-pressed="false">
+              <div class="hero-card-top">
+                <canvas class="hero-portrait" data-portrait="quill" width="60" height="60"></canvas>
+                <div>
+                  <h2 class="hero-name">Quill</h2>
+                  <div class="hero-role">Spiral-Horn Fox · Double Jump</div>
+                </div>
+              </div>
+              <p class="hero-desc">
+                A mischievous magical fox girl with a luminous spiral horn who blew through Rion's window during a storm.
+              </p>
+              <div class="hero-power">
+                <strong>Power — Spiral Blink (E):</strong> Phase-dashes safely through hazards, lantern cones, and cracked stone gates!
+              </div>
+            </div>
+          </div>
+
+          <div class="cta-row">
+            <button id="btn-start-game" class="btn-primary">Begin the 6-Day Quest</button>
+            <button id="btn-title-chapters" class="btn-secondary">Choose Day (1–6)</button>
+          </div>
+
+          <div class="controls-strip">
+            <span><span class="kbd">A</span> <span class="kbd">D</span> or <span class="kbd">←</span> <span class="kbd">→</span> Move</span>
+            <span><span class="kbd">W</span> / <span class="kbd">↑</span> / <span class="kbd">Space</span> Jump</span>
+            <span><span class="kbd">E</span> / <span class="kbd">Shift</span> Hero Power</span>
+            <span><span class="kbd">1</span> <span class="kbd">2</span> <span class="kbd">3</span> Switch Hero Anytime</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter Intro / Modal Overlay -->
+      <section id="overlay-modal" class="overlay hidden">
+        <div id="modal-content" class="story-card"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      if (typeof CanvasRenderingContext2D !== "undefined" && !CanvasRenderingContext2D.prototype.roundRect) {
+        CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+          const rad = typeof r === "number" ? r : (Array.isArray(r) ? r[0] : 4);
+          this.moveTo(x + rad, y);
+          this.arcTo(x + w, y, x + w, y + h, rad);
+          this.arcTo(x + w, y + h, x, y + h, rad);
+          this.arcTo(x, y + h, x, y, rad);
+          this.arcTo(x, y, x + w, y, rad);
+          this.closePath();
+          return this;
+        };
+      }
+
+      /* =========================================================
+         HERO DEFINITIONS
+      ========================================================= */
+      const HEROES = {
+        orion: {
+          id: "orion",
+          name: "Orion Corsair",
+          shortName: "Orion",
+          nickname: "Rion",
+          role: "Reluctant Seeker",
+          maxHp: 4,
+          speed: 260,
+          jumpVel: -605,
+          maxJumps: 1,
+          gravityScale: 1.0,
+          abilityName: "Journal Pulse",
+          abilityCooldown: 2.2,
+          accent: "#56a8f5",
+          quip: "Okay, okay — Henry's bookstore is counting on us. Let's read the clues!"
+        },
+        zyla: {
+          id: "zyla",
+          name: "Zyla",
+          shortName: "Zyla",
+          nickname: "Zyla",
+          role: "Blume Snail Whisperer",
+          maxHp: 3,
+          speed: 298,
+          jumpVel: -635,
+          maxJumps: 1,
+          gravityScale: 0.98,
+          abilityName: "Blume Beacon",
+          abilityCooldown: 2.6,
+          accent: "#5bf0d4",
+          quip: "Six days of the Silver Moon? Best adventure ever — come on, little snails!"
+        },
+        quill: {
+          id: "quill",
+          name: "Quill",
+          shortName: "Quill",
+          nickname: "Quill",
+          role: "Spiral-Horn Fox",
+          maxHp: 3,
+          speed: 278,
+          jumpVel: -590,
+          maxJumps: 2,
+          gravityScale: 0.92,
+          abilityName: "Spiral Blink",
+          abilityCooldown: 1.9,
+          accent: "#f28c52",
+          quip: "*taps glowing forehead horn* Human legs are slow. Watch a fox do it!"
+        }
+      };
+
+      /* =========================================================
+         AUDIO SYNTHESIZER (Web Audio API — zero external files)
+      ========================================================= */
+      class SoundEngine {
+        constructor() {
+          this.enabled = true;
+          this.ctx = null;
+          this.musicTimer = null;
+          this.step = 0;
+        }
+        init() {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) this.ctx = new AC();
+          }
+          if (this.ctx && this.ctx.state === "suspended") {
+            this.ctx.resume().catch(() => {});
+          }
+        }
+        tone(freq, dur, type = "sine", vol = 0.08, slideTo = null) {
+          if (!this.enabled) return;
+          this.init();
+          if (!this.ctx) return;
+          const t = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, t);
+          if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+          gain.gain.setValueAtTime(0.0001, t);
+          gain.gain.linearRampToValueAtTime(vol, t + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(t);
+          osc.stop(t + dur + 0.02);
+        }
+        jump(isDouble = false) {
+          this.tone(isDouble ? 420 : 290, 0.14, "triangle", 0.09, isDouble ? 740 : 520);
+        }
+        snail() {
+          this.tone(587, 0.12, "sine", 0.09);
+          setTimeout(() => this.tone(880, 0.18, "sine", 0.09), 70);
+        }
+        shard() {
+          this.tone(740, 0.09, "triangle", 0.06, 988);
+        }
+        page() {
+          [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => this.tone(f, 0.18, "triangle", 0.08), i * 65));
+        }
+        ability(heroId) {
+          if (heroId === "orion") {
+            this.tone(330, 0.35, "sine", 0.1, 660);
+            setTimeout(() => this.tone(495, 0.3, "triangle", 0.07, 880), 60);
+          } else if (heroId === "zyla") {
+            this.tone(520, 0.16, "sine", 0.09, 780);
+            setTimeout(() => this.tone(660, 0.22, "sine", 0.08, 440), 90);
+          } else {
+            this.tone(680, 0.18, "sawtooth", 0.05, 1180);
+            setTimeout(() => this.tone(920, 0.16, "triangle", 0.07, 540), 60);
+          }
+        }
+        bounce() {
+          this.tone(240, 0.22, "sine", 0.11, 690);
+        }
+        hurt() {
+          this.tone(210, 0.24, "sawtooth", 0.08, 110);
+        }
+        checkpoint() {
+          this.tone(440, 0.14, "triangle", 0.08);
+          setTimeout(() => this.tone(659, 0.24, "triangle", 0.08), 90);
+        }
+        win() {
+          [392, 494, 587, 784, 988].forEach((f, i) => setTimeout(() => this.tone(f, 0.28, "triangle", 0.09), i * 95));
+        }
+        startAmbient() {
+          if (this.musicTimer) return;
+          const notes = [293.66, 349.23, 440.0, 523.25, 440.0, 392.0, 329.63, 293.66, 349.23, 440.0, 587.33, 523.25];
+          this.musicTimer = setInterval(() => {
+            if (!this.enabled || !this.ctx || this.ctx.state !== "running" || gameState.mode !== "playing") return;
+            const n = notes[this.step % notes.length];
+            this.step++;
+            this.tone(n, 0.55, "sine", 0.022);
+            if (this.step % 4 === 0) this.tone(n / 2, 0.85, "triangle", 0.016);
+          }, 680);
+        }
+      }
+      const sfx = new SoundEngine();
+
+      /* =========================================================
+         CHAPTER / LEVEL DEFINITIONS (6 Days of the Silver Moon)
+         Physics guarantees:
+         - Standard single jump height ≈ 122px, horizontal span ≈ 205px
+         - Mandatory step-ups <= 90px, mandatory flat gaps <= 135px
+         - Secret / bonus routes leverage Orion's Moon Bridges,
+           Zyla's Blume Snail Bounce, or Quill's Double Jump + Blink!
+      ========================================================= */
+      const LEVELS = [
+        {
+          day: 1,
+          title: "Town of Dahl & Henry's Bookstore",
+          biome: "dahl",
+          skyTop: "#0b1a30",
+          skyBottom: "#1f3e5c",
+          accentColor: "#f0c26b",
+          riddle: "\"When Silver Moon climbs over Dahl's tall spire, follow the softest lantern snails beyond the cobbled roofs to where the trail begins.\"",
+          quillNote: "Quill's Journal Entry #1: This 'bookstore' smells like old trees and snacks! Also I did NOT break Rion's bedroom window, the storm pushed me.",
+          worldWidth: 2700,
+          worldHeight: 760,
+          spawn: { x: 80, y: 520 },
+          platforms: [
+            // Ground & rooftops of Dahl
+            { x: 0, y: 600, w: 540, h: 160, kind: "cobble" },
+            { x: 180, y: 515, w: 150, h: 24, kind: "roof" },
+            { x: 370, y: 440, w: 150, h: 24, kind: "roof" },
+            // Secret high rooftop for bonus page (Zyla bounce / Quill double jump / Orion bridge)
+            { x: 520, y: 375, w: 120, h: 18, kind: "moonbridge" },
+            { x: 660, y: 315, w: 170, h: 24, kind: "roof" },
+            // Main path
+            { x: 630, y: 600, w: 470, h: 160, kind: "cobble" },
+            { x: 850, y: 520, w: 140, h: 24, kind: "wood" },
+            { x: 1185, y: 560, w: 320, h: 200, kind: "cobble" },
+            { x: 1320, y: 475, w: 140, h: 24, kind: "roof" },
+            { x: 1500, y: 420, w: 135, h: 18, kind: "moonbridge" },
+            { x: 1590, y: 560, w: 470, h: 200, kind: "cobble" },
+            { x: 1710, y: 475, w: 170, h: 24, kind: "roof" },
+            { x: 1930, y: 410, w: 140, h: 24, kind: "wood" },
+            { x: 2150, y: 530, w: 550, h: 230, kind: "cobble" },
+            { x: 2290, y: 450, w: 150, h: 24, kind: "roof" }
+          ],
+          crackedGates: [
+            { x: 1880, y: 470, w: 26, h: 90 }
+          ],
+          moonSwitches: [
+            { x: 465, y: 416 },
+            { x: 1420, y: 451 }
+          ],
+          checkpoints: [
+            { x: 1245, y: 560 }
+          ],
+          snails: [
+            { x: 255, y: 495 },
+            { x: 745, y: 295 },
+            { x: 920, y: 500 },
+            { x: 1790, y: 455 },
+            { x: 2365, y: 430 }
+          ],
+          shards: [
+            { x: 420, y: 405 }, { x: 470, y: 405 }, { x: 690, y: 560 }, { x: 750, y: 560 },
+            { x: 1260, y: 520 }, { x: 1370, y: 440 }, { x: 1560, y: 380 }, { x: 1970, y: 375 },
+            { x: 2010, y: 375 }, { x: 2220, y: 495 }, { x: 2460, y: 495 }
+          ],
+          pages: [
+            {
+              x: 790, y: 275,
+              title: "Parents' Journal — Page I",
+              text: "To our dearest Rion: Orion Flynn left more than gold. Beneath the centennial Silver Moon, follow the Spiral from Dahl to the Heart of Helix."
+            }
+          ],
+          npcs: [
+            {
+              x: 150, y: 600, id: "henry", name: "Henry", color: "#8c6d4f",
+              line: "Rion! Zyla! Who is your fox-eared friend? If you're truly following your parents' journal, stay safe — and bring back a good story for the bookshop!"
+            },
+            {
+              x: 1015, y: 600, id: "tolk", name: "Mr. Tolk", color: "#5e8c61",
+              line: "Fresh travel rations! Careful up ahead — a mysterious fellow in a tall hat and red scarf was asking about Orion Flynn's trail just minutes ago."
+            }
+          ],
+          enemies: [
+            { x: 760, y: 600, minX: 650, maxX: 930, speed: 75, kind: "beetle" }
+          ],
+          rivals: [
+            { x: 1770, y: 560, minX: 1620, maxX: 2020, speed: 92, vision: 150 }
+          ],
+          goal: { x: 2560, y: 530 }
+        },
+
+        {
+          day: 2,
+          title: "Technicolor Whispering Forest",
+          biome: "forest",
+          skyTop: "#0a2229",
+          skyBottom: "#174b4a",
+          accentColor: "#5bf0d4",
+          riddle: "\"Where emerald canopies glow like jewels and sweet-hearted monsters roam, bounce upon wild caps and listen to the Blume Snails.\"",
+          quillNote: "Quill's Journal Entry #2: We met a giant squishy creature named MANGO! He smells like summer fruit and tried to lick my horn. 10/10 new best friend.",
+          worldWidth: 2950,
+          worldHeight: 780,
+          spawn: { x: 70, y: 520 },
+          platforms: [
+            { x: 0, y: 600, w: 440, h: 180, kind: "moss" },
+            { x: 280, y: 520, w: 120, h: 24, kind: "mushroom", bouncy: true },
+            { x: 470, y: 420, w: 180, h: 26, kind: "branch" },
+            { x: 520, y: 610, w: 380, h: 170, kind: "moss" },
+            { x: 720, y: 525, w: 120, h: 24, kind: "mushroom", bouncy: true },
+            { x: 890, y: 390, w: 190, h: 26, kind: "branch" },
+            { x: 1120, y: 340, w: 140, h: 18, kind: "moonbridge" },
+            { x: 1300, y: 295, w: 200, h: 26, kind: "branch" },
+            // Lower forest floor
+            { x: 980, y: 610, w: 560, h: 170, kind: "moss" },
+            { x: 1200, y: 520, w: 150, h: 26, kind: "branch" },
+            { x: 1620, y: 575, w: 370, h: 205, kind: "moss" },
+            { x: 1760, y: 485, w: 125, h: 24, kind: "mushroom", bouncy: true },
+            { x: 1960, y: 370, w: 185, h: 26, kind: "branch" },
+            { x: 2070, y: 590, w: 340, h: 190, kind: "moss" },
+            { x: 2220, y: 500, w: 130, h: 18, kind: "moonbridge" },
+            { x: 2480, y: 540, w: 470, h: 240, kind: "moss" },
+            { x: 2560, y: 455, w: 150, h: 26, kind: "branch" }
+          ],
+          movingPlatforms: [
+            { x: 1440, y: 450, w: 120, h: 22, axis: "x", range: 110, speed: 1.4, kind: "branch" }
+          ],
+          crackedGates: [
+            { x: 1495, y: 520, w: 26, h: 90 }
+          ],
+          moonSwitches: [
+            { x: 1035, y: 366 },
+            { x: 2150, y: 566 }
+          ],
+          checkpoints: [
+            { x: 1660, y: 575 }
+          ],
+          snails: [
+            { x: 560, y: 400 },
+            { x: 1390, y: 275 },
+            { x: 1270, y: 500 },
+            { x: 2050, y: 350 },
+            { x: 2635, y: 435 }
+          ],
+          shards: [
+            { x: 335, y: 465 }, { x: 520, y: 385 }, { x: 600, y: 385 }, { x: 775, y: 460 },
+            { x: 965, y: 355 }, { x: 1190, y: 300 }, { x: 1360, y: 255 }, { x: 1820, y: 420 },
+            { x: 2010, y: 335 }, { x: 2280, y: 460 }, { x: 2540, y: 505 }, { x: 2710, y: 505 }
+          ],
+          pages: [
+            {
+              x: 1450, y: 255,
+              title: "Parents' Journal — Page II",
+              text: "The creatures of Helix aren't monsters at all — be kind to the Blume Snails and the Mango critters, and the forest itself will carry you forward."
+            }
+          ],
+          npcs: [
+            {
+              x: 620, y: 610, id: "mango", name: "Mango", color: "#f5a642", heals: true,
+              line: "Bloop-chirp! *Mango happily nudges a glowing fruit into your hands — Hearts restored!* The glowing snails love Zyla's whistle!"
+            }
+          ],
+          enemies: [
+            { x: 1120, y: 610, minX: 1000, maxX: 1380, speed: 88, kind: "beetle" },
+            { x: 2210, y: 590, minX: 2090, maxX: 2380, speed: 95, kind: "beetle" }
+          ],
+          rivals: [
+            { x: 1840, y: 575, minX: 1660, maxX: 1960, speed: 100, vision: 155 }
+          ],
+          goal: { x: 2820, y: 540 }
+        },
+
+        {
+          day: 3,
+          title: "Twisting Bioluminescent Caves",
+          biome: "caves",
+          skyTop: "#06101c",
+          skyBottom: "#0e283b",
+          accentColor: "#63e8ff",
+          riddle: "\"Beneath Helix's roots where lanterns flicker low, crystal stalactites guard the quiet tunnels that only moonlight can bridge.\"",
+          quillNote: "Quill's Journal Entry #3: Met Mango's cousin Globet in the dark caves! Note to self: glowing cave bats do NOT appreciate being booped.",
+          worldWidth: 3050,
+          worldHeight: 780,
+          spawn: { x: 75, y: 500 },
+          platforms: [
+            { x: 0, y: 590, w: 390, h: 190, kind: "stone" },
+            { x: 465, y: 540, w: 220, h: 240, kind: "stone" },
+            { x: 770, y: 495, w: 260, h: 285, kind: "stone" },
+            { x: 830, y: 405, w: 140, h: 22, kind: "crystal" },
+            { x: 1045, y: 345, w: 145, h: 18, kind: "moonbridge" },
+            { x: 1225, y: 315, w: 190, h: 22, kind: "crystal" },
+            // Lower cavern path
+            { x: 1120, y: 580, w: 460, h: 200, kind: "stone" },
+            { x: 1310, y: 490, w: 130, h: 22, kind: "crystal" },
+            { x: 1680, y: 540, w: 310, h: 240, kind: "stone" },
+            { x: 2085, y: 505, w: 240, h: 275, kind: "stone" },
+            { x: 2130, y: 410, w: 140, h: 22, kind: "crystal" },
+            { x: 2310, y: 360, w: 150, h: 18, kind: "moonbridge" },
+            { x: 2410, y: 575, w: 210, h: 205, kind: "stone" },
+            { x: 2665, y: 510, w: 385, h: 270, kind: "stone" }
+          ],
+          movingPlatforms: [
+            { x: 1525, y: 440, w: 125, h: 22, axis: "y", range: 75, speed: 1.5, kind: "crystal" },
+            { x: 2475, y: 430, w: 120, h: 22, axis: "y", range: 70, speed: 1.6, kind: "crystal" }
+          ],
+          crackedGates: [
+            { x: 1915, y: 450, w: 26, h: 90 }
+          ],
+          moonSwitches: [
+            { x: 940, y: 381 },
+            { x: 2235, y: 386 }
+          ],
+          checkpoints: [
+            { x: 1730, y: 540 }
+          ],
+          snails: [
+            { x: 575, y: 520 },
+            { x: 1320, y: 295 },
+            { x: 1375, y: 470 },
+            { x: 2200, y: 390 },
+            { x: 2780, y: 490 }
+          ],
+          shards: [
+            { x: 425, y: 505 }, { x: 550, y: 505 }, { x: 890, y: 370 }, { x: 1110, y: 310 },
+            { x: 1275, y: 280 }, { x: 1375, y: 280 }, { x: 1240, y: 545 }, { x: 1490, y: 545 },
+            { x: 2170, y: 470 }, { x: 2380, y: 325 }, { x: 2530, y: 535 }, { x: 2740, y: 475 }
+          ],
+          pages: [
+            {
+              x: 1375, y: 275,
+              title: "Parents' Journal — Page III",
+              text: "The cavern spirals mirror the stars above Helix. Every Blume Snail carries a speck of ancient Silver Moon dust inside its shell."
+            }
+          ],
+          npcs: [
+            {
+              x: 240, y: 590, id: "globet", name: "Globet", color: "#5ec2b7", heals: true,
+              line: "Wub-wub! *Globet waves two floppy ears and hands you a glowing cavern berry!* Watch the swooping cave-gliders — Orion's Journal Pulse freezes 'em right in midair!"
+            }
+          ],
+          enemies: [
+            { x: 920, y: 460, minX: 780, maxX: 1030, speed: 95, kind: "bat", baseY: 445 },
+            { x: 1340, y: 580, minX: 1150, maxX: 1540, speed: 98, kind: "beetle" },
+            { x: 2260, y: 440, minX: 2090, maxX: 2390, speed: 105, kind: "bat", baseY: 430 }
+          ],
+          rivals: [
+            { x: 1810, y: 540, minX: 1700, maxX: 1960, speed: 105, vision: 155 }
+          ],
+          goal: { x: 2925, y: 510 }
+        },
+
+        {
+          day: 4,
+          title: "Ruins of Julia Verne's Observatory",
+          biome: "ruins",
+          skyTop: "#131b30",
+          skyBottom: "#2e415e",
+          accentColor: "#f0c26b",
+          riddle: "\"At the brass astrolabe built by Julia Verne, align your footsteps with turning gears and slip past the Red-Scarfed Man's watch.\"",
+          quillNote: "Quill's Journal Entry #4: This museum-ruin has giant spinning brass wheels! Rion keeps reading plaques while the scarf guy is literally RIGHT THERE.",
+          worldWidth: 3150,
+          worldHeight: 780,
+          spawn: { x: 75, y: 510 },
+          platforms: [
+            { x: 0, y: 590, w: 370, h: 190, kind: "ruin" },
+            { x: 455, y: 530, w: 230, h: 250, kind: "ruin" },
+            { x: 760, y: 470, w: 190, h: 24, kind: "brass" },
+            { x: 1035, y: 550, w: 390, h: 230, kind: "ruin" },
+            { x: 1120, y: 455, w: 150, h: 24, kind: "brass" },
+            { x: 1295, y: 375, w: 140, h: 18, kind: "moonbridge" },
+            { x: 1470, y: 315, w: 180, h: 24, kind: "brass" },
+            { x: 1525, y: 560, w: 420, h: 220, kind: "ruin" },
+            { x: 2040, y: 510, w: 240, h: 270, kind: "ruin" },
+            { x: 2365, y: 455, w: 210, h: 24, kind: "brass" },
+            { x: 2630, y: 540, w: 520, h: 240, kind: "ruin" },
+            { x: 2700, y: 450, w: 150, h: 24, kind: "brass" }
+          ],
+          movingPlatforms: [
+            { x: 965, y: 420, w: 115, h: 22, axis: "y", range: 70, speed: 1.5, kind: "brass" },
+            { x: 1935, y: 430, w: 120, h: 22, axis: "x", range: 95, speed: 1.6, kind: "brass" },
+            { x: 2260, y: 380, w: 110, h: 22, axis: "y", range: 65, speed: 1.7, kind: "brass" }
+          ],
+          crackedGates: [
+            { x: 1380, y: 460, w: 26, h: 90 },
+            { x: 2680, y: 450, w: 26, h: 90 }
+          ],
+          moonSwitches: [
+            { x: 1245, y: 431 }
+          ],
+          checkpoints: [
+            { x: 1565, y: 560 }
+          ],
+          snails: [
+            { x: 565, y: 510 },
+            { x: 855, y: 450 },
+            { x: 1560, y: 295 },
+            { x: 2150, y: 490 },
+            { x: 2775, y: 430 }
+          ],
+          shards: [
+            { x: 490, y: 495 }, { x: 530, y: 495 }, { x: 820, y: 435 }, { x: 1185, y: 420 },
+            { x: 1360, y: 340 }, { x: 1510, y: 280 }, { x: 1610, y: 280 }, { x: 1740, y: 525 },
+            { x: 2430, y: 420 }, { x: 2500, y: 420 }, { x: 2760, y: 505 }, { x: 2910, y: 505 }
+          ],
+          pages: [
+            {
+              x: 1615, y: 275,
+              title: "Parents' Journal — Page IV",
+              text: "Scientist Julia Verne proved the Moonlit Spiral isn't just a legend — it's an ancient gateway that resonates with courage, wonder, and found family."
+            }
+          ],
+          npcs: [
+            {
+              x: 195, y: 590, id: "zyla_note", name: "Observatory Plaque", color: "#b88b3b",
+              line: "\"Dedicated to Orion Theodorus Flynn, North Star of Helix, and Dr. Julia Verne. Remember: true treasure is never won alone.\""
+            }
+          ],
+          enemies: [
+            { x: 1210, y: 550, minX: 1055, maxX: 1365, speed: 102, kind: "beetle" },
+            { x: 2460, y: 395, minX: 2350, maxX: 2600, speed: 110, kind: "bat", baseY: 395 }
+          ],
+          rivals: [
+            { x: 1740, y: 560, minX: 1595, maxX: 1915, speed: 112, vision: 165 },
+            { x: 2850, y: 540, minX: 2710, maxX: 2990, speed: 115, vision: 160 }
+          ],
+          goal: { x: 3040, y: 540 }
+        },
+
+        {
+          day: 5,
+          title: "The Mountainous Spires",
+          biome: "spires",
+          skyTop: "#0a1730",
+          skyBottom: "#2a496b",
+          accentColor: "#d9ecff",
+          riddle: "\"Climb the jagged spires above the clouds! With only one night left, race the wind and leap where moonlight kisses stone.\"",
+          quillNote: "Quill's Journal Entry #5: SO HIGH UP! My ears are super windblown! Also I think the Red-Scarfed Man might actually know Henry?? Wait—WHAT?!",
+          worldWidth: 3250,
+          worldHeight: 790,
+          spawn: { x: 75, y: 520 },
+          platforms: [
+            { x: 0, y: 600, w: 350, h: 190, kind: "spire" },
+            { x: 435, y: 530, w: 170, h: 260, kind: "spire" },
+            { x: 690, y: 455, w: 180, h: 335, kind: "spire" },
+            { x: 960, y: 390, w: 200, h: 400, kind: "spire" },
+            { x: 1245, y: 470, w: 250, h: 320, kind: "spire" },
+            { x: 1290, y: 365, w: 145, h: 18, kind: "moonbridge" },
+            { x: 1480, y: 305, w: 170, h: 24, kind: "spire" },
+            { x: 1590, y: 540, w: 390, h: 250, kind: "spire" },
+            { x: 2065, y: 465, w: 220, h: 325, kind: "spire" },
+            { x: 2370, y: 405, w: 190, h: 385, kind: "spire" },
+            { x: 2645, y: 485, w: 170, h: 305, kind: "spire" },
+            { x: 2895, y: 425, w: 355, h: 365, kind: "spire" }
+          ],
+          movingPlatforms: [
+            { x: 1165, y: 375, w: 105, h: 20, axis: "y", range: 65, speed: 1.7, kind: "spire" },
+            { x: 1965, y: 445, w: 110, h: 20, axis: "y", range: 70, speed: 1.8, kind: "spire" },
+            { x: 2545, y: 385, w: 110, h: 20, axis: "x", range: 70, speed: 1.8, kind: "spire" }
+          ],
+          crackedGates: [
+            { x: 1915, y: 450, w: 26, h: 90 }
+          ],
+          moonSwitches: [
+            { x: 1125, y: 366 }
+          ],
+          checkpoints: [
+            { x: 1640, y: 540 }
+          ],
+          snails: [
+            { x: 520, y: 510 },
+            { x: 1060, y: 370 },
+            { x: 1565, y: 285 },
+            { x: 2175, y: 445 },
+            { x: 2995, y: 405 }
+          ],
+          shards: [
+            { x: 485, y: 495 }, { x: 750, y: 420 }, { x: 810, y: 420 }, { x: 1015, y: 355 },
+            { x: 1365, y: 330 }, { x: 1525, y: 270 }, { x: 1605, y: 270 }, { x: 1755, y: 505 },
+            { x: 2135, y: 430 }, { x: 2445, y: 370 }, { x: 2720, y: 450 }, { x: 2960, y: 390 }
+          ],
+          pages: [
+            {
+              x: 1615, y: 265,
+              title: "Parents' Journal — Page V",
+              text: "Beyond the Mountainous Spires lies the Moonlit Spiral itself. Trust your friends — Zyla's bold heart, Quill's wild spark, and your own courage, Rion."
+            }
+          ],
+          npcs: [
+            {
+              x: 220, y: 600, id: "mango", name: "Mango", color: "#f5a642", heals: true,
+              line: "Chirp-bloop! *Mango somehow climbed all the way up here with a basket of warm snacks — Hearts restored!* The Moonlit Spiral is just past the next peak!"
+            }
+          ],
+          enemies: [
+            { x: 770, y: 395, minX: 660, maxX: 930, speed: 112, kind: "bat", baseY: 395 },
+            { x: 1360, y: 470, minX: 1265, maxX: 1475, speed: 108, kind: "beetle" },
+            { x: 2450, y: 350, minX: 2340, maxX: 2600, speed: 118, kind: "bat", baseY: 345 }
+          ],
+          rivals: [
+            { x: 1785, y: 540, minX: 1665, maxX: 1945, speed: 120, vision: 165 },
+            { x: 2165, y: 465, minX: 2075, maxX: 2270, speed: 112, vision: 150 }
+          ],
+          goal: { x: 3145, y: 425 }
+        },
+
+        {
+          day: 6,
+          title: "Heart of The Moonlit Spiral",
+          biome: "spiral",
+          skyTop: "#061124",
+          skyBottom: "#183959",
+          accentColor: "#f0c26b",
+          riddle: "\"On the sixth and final night of the Silver Moon, ignite all THREE Spiral Pedestals to awaken Orion Flynn's final treasure and restore Helix's faith in magic!\"",
+          quillNote: "Quill's Final Entry: THIS IS IT! Light all 3 pedestals! And remember — you can tap 1, 2, or 3 to combine Orion, Zyla, and Quill's powers whenever you want!",
+          worldWidth: 3350,
+          worldHeight: 800,
+          spawn: { x: 80, y: 530 },
+          pedestalsRequired: 3,
+          platforms: [
+            { x: 0, y: 610, w: 410, h: 190, kind: "spiral" },
+            { x: 495, y: 540, w: 260, h: 260, kind: "spiral" },
+            { x: 550, y: 445, w: 150, h: 24, kind: "brass" },
+            { x: 840, y: 480, w: 280, h: 320, kind: "spiral" },
+            // Pedestal 1 perch
+            { x: 910, y: 385, w: 155, h: 24, kind: "brass" },
+            { x: 1215, y: 545, w: 420, h: 255, kind: "spiral" },
+            { x: 1320, y: 450, w: 150, h: 18, kind: "moonbridge" },
+            { x: 1500, y: 380, w: 190, h: 24, kind: "brass" },
+            // Mid sanctuary
+            { x: 1730, y: 515, w: 360, h: 285, kind: "spiral" },
+            // Pedestal 2 high sanctuary
+            { x: 1825, y: 420, w: 175, h: 24, kind: "brass" },
+            { x: 2175, y: 560, w: 410, h: 240, kind: "spiral" },
+            { x: 2295, y: 465, w: 160, h: 24, kind: "brass" },
+            { x: 2475, y: 385, w: 145, h: 18, kind: "moonbridge" },
+            // Pedestal 3 & Finale Altar
+            { x: 2665, y: 480, w: 685, h: 320, kind: "spiral" },
+            { x: 2740, y: 390, w: 165, h: 24, kind: "brass" }
+          ],
+          movingPlatforms: [
+            { x: 1125, y: 455, w: 110, h: 20, axis: "y", range: 65, speed: 1.7, kind: "brass" },
+            { x: 2075, y: 465, w: 110, h: 20, axis: "y", range: 70, speed: 1.8, kind: "brass" },
+            { x: 2575, y: 440, w: 105, h: 20, axis: "y", range: 65, speed: 1.8, kind: "brass" }
+          ],
+          crackedGates: [
+            { x: 1595, y: 455, w: 26, h: 90 }
+          ],
+          moonSwitches: [
+            { x: 1275, y: 521 },
+            { x: 2415, y: 441 }
+          ],
+          checkpoints: [
+            { x: 1255, y: 545 },
+            { x: 2215, y: 560 }
+          ],
+          pedestals: [
+            { x: 985, y: 385, lit: false, label: "Past" },
+            { x: 1912, y: 420, lit: false, label: "Present" },
+            { x: 2822, y: 390, lit: false, label: "Future" }
+          ],
+          snails: [
+            { x: 625, y: 425 },
+            { x: 1595, y: 360 },
+            { x: 1910, y: 495 },
+            { x: 2375, y: 445 },
+            { x: 2985, y: 460 }
+          ],
+          shards: [
+            { x: 585, y: 410 }, { x: 660, y: 410 }, { x: 940, y: 350 }, { x: 1030, y: 350 },
+            { x: 1390, y: 415 }, { x: 1555, y: 345 }, { x: 1875, y: 385 }, { x: 1950, y: 385 },
+            { x: 2340, y: 430 }, { x: 2545, y: 350 }, { x: 2785, y: 355 }, { x: 2860, y: 355 },
+            { x: 3040, y: 445 }, { x: 3090, y: 445 }
+          ],
+          pages: [
+            {
+              x: 1645, y: 340,
+              title: "Orion T. Flynn's Final Note",
+              text: "The greatest treasure of Helix isn't locked in a chest — it is the light we kindle together when we dare to explore again!"
+            }
+          ],
+          npcs: [
+            {
+              x: 235, y: 610, id: "globet", name: "Mango & Globet", color: "#f5a642", heals: true,
+              line: "Bloop-wub! *Both critters cheer wildly and top up your Hearts!* Ignite all 3 Spiral Pedestals (Past, Present, Future) to open the Grand Spiral!"
+            }
+          ],
+          enemies: [
+            { x: 610, y: 540, minX: 510, maxX: 735, speed: 105, kind: "beetle" },
+            { x: 1470, y: 455, minX: 1310, maxX: 1620, speed: 115, kind: "bat", baseY: 440 },
+            { x: 2375, y: 560, minX: 2210, maxX: 2555, speed: 115, kind: "beetle" }
+          ],
+          rivals: [
+            { x: 1890, y: 515, minX: 1750, maxX: 2065, speed: 122, vision: 165 },
+            { x: 2940, y: 480, minX: 2710, maxX: 3100, speed: 126, vision: 165 }
+          ],
+          goal: { x: 3220, y: 480 }
+        }
+      ];
+
+      /* =========================================================
+         GAME STATE & PERSISTENCE
+      ========================================================= */
+      const SAVE_KEY = "moonlit_spiral_helix_save_v1";
+      function loadSave() {
+        try {
+          const raw = localStorage.getItem(SAVE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (_) {}
+        return { unlockedDay: 1, completedDays: [], foundPages: {}, bestShards: 0, totalSnailsRescued: 0 };
+      }
+      function writeSave() {
+        try { localStorage.setItem(SAVE_KEY, JSON.stringify(saveData)); } catch (_) {}
+      }
+      const saveData = loadSave();
+
+      const gameState = {
+        mode: "title", // title | intro | playing | modal | victory
+        selectedHero: "orion",
+        levelIndex: 0,
+        time: 0,
+        camX: 0,
+        camY: 0,
+        shake: 0,
+        moonPulseTimer: 0,
+        scoreShards: 0,
+        snailsCollected: 0,
+        totalSnailsInLevel: 0,
+        level: null,
+        player: null,
+        particles: [],
+        summonedSnail: null,
+        pulseWaves: [],
+        dialogueTimer: 0,
+        spokenNpcs: new Set(),
+        stars: Array.from({ length: 85 }, () => ({
+          x: Math.random(),
+          y: Math.random() * 0.68,
+          r: 0.7 + Math.random() * 1.9,
+          tw: Math.random() * Math.PI * 2
+        }))
+      };
+
+      const keys = { left: false, right: false, jump: false, jumpPressed: false, abilityPressed: false };
+      let jumpBuffer = 0;
+
+      /* =========================================================
+         DOM ELEMENTS
+      ========================================================= */
+      const canvas = document.getElementById("game-canvas");
+      const ctx = canvas.getContext("2d");
+      const hudEl = document.getElementById("hud");
+      const hudDayEl = document.getElementById("hud-day");
+      const hudHeartsEl = document.getElementById("hud-hearts");
+      const hudSnailsEl = document.getElementById("hud-snails");
+      const hudShardsEl = document.getElementById("hud-shards");
+      const hudAbilityNameEl = document.getElementById("hud-ability-name");
+      const hudAbilityFillEl = document.getElementById("hud-ability-fill");
+      const overlayTitle = document.getElementById("overlay-title");
+      const overlayModal = document.getElementById("overlay-modal");
+      const modalContent = document.getElementById("modal-content");
+      const dialogueBox = document.getElementById("dialogue-box");
+      const dialogueSpeaker = document.getElementById("dialogue-speaker");
+      const dialogueText = document.getElementById("dialogue-text");
+      const touchControls = document.getElementById("touch-controls");
+
+      /* =========================================================
+         CHARACTER ILLUSTRATED DRAWING (Canvas 2D)
+      ========================================================= */
+      function drawHeroSprite(c, heroId, x, y, facing, animT, opts = {}) {
+        c.save();
+        c.translate(x, y);
+        if (opts.blinkAlpha !== undefined) c.globalAlpha = opts.blinkAlpha;
+        c.scale(facing, 1);
+
+        const walk = opts.moving ? Math.sin(animT * 13) : 0;
+        const bob = opts.grounded ? Math.abs(walk) * 2.5 : -2;
+        c.translate(0, -bob);
+
+        if (heroId === "orion") {
+          // Cape / satchel strap
+          c.fillStyle = "#204068";
+          c.beginPath();
+          c.roundRect(-12, -16, 24, 24, 6);
+          c.fill();
+          // Warm explorer vest
+          c.fillStyle = "#c9853b";
+          c.beginPath();
+          c.roundRect(-10, -16, 20, 22, 5);
+          c.fill();
+          // Cream collar & spiral badge
+          c.fillStyle = "#f5edd9";
+          c.fillRect(-5, -16, 10, 5);
+          c.fillStyle = "#56a8f5";
+          c.beginPath();
+          c.arc(4, -7, 3.2, 0, Math.PI * 2);
+          c.fill();
+          // Legs
+          c.strokeStyle = "#1a283d";
+          c.lineWidth = 5;
+          c.lineCap = "round";
+          c.beginPath();
+          c.moveTo(-4, 7); c.lineTo(-5 - walk * 6, 18);
+          c.moveTo(4, 7); c.lineTo(5 + walk * 6, 18);
+          c.stroke();
+          // Head (warm brown skin as in graphic novel)
+          c.fillStyle = "#9c623d";
+          c.beginPath();
+          c.arc(0, -25, 11, 0, Math.PI * 2);
+          c.fill();
+          // Windswept dark hair
+          c.fillStyle = "#1c1f2e";
+          c.beginPath();
+          c.arc(-1, -28, 11.5, Math.PI * 0.92, Math.PI * 2.12);
+          c.lineTo(11, -33);
+          c.lineTo(4, -36);
+          c.lineTo(-7, -37);
+          c.closePath();
+          c.fill();
+          // Eyes
+          c.fillStyle = "#111827";
+          c.beginPath();
+          c.arc(4.5, -24.5, 1.8, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = "#ffffff";
+          c.fillRect(4.8, -25.4, 0.9, 0.9);
+          // Journal held at hip / glowing when pulsing
+          c.fillStyle = opts.glowing ? "#d9ecff" : "#7c4724";
+          c.strokeStyle = "#f0c26b";
+          c.lineWidth = 1.5;
+          c.beginPath();
+          c.roundRect(7, -10, 9, 12, 2);
+          c.fill();
+          c.stroke();
+        } else if (heroId === "zyla") {
+          // Energetic teal scarf fluttering behind
+          c.fillStyle = "#48d9be";
+          c.beginPath();
+          c.moveTo(-6, -15);
+          c.quadraticCurveTo(-18, -14 + Math.sin(animT * 10) * 4, -22, -6 + Math.cos(animT * 9) * 3);
+          c.lineTo(-14, -4);
+          c.closePath();
+          c.fill();
+          // Adventurer tunic
+          c.fillStyle = "#2b6f6a";
+          c.beginPath();
+          c.roundRect(-11, -16, 22, 23, 6);
+          c.fill();
+          // Gold belt
+          c.fillStyle = "#f0c26b";
+          c.fillRect(-11, -2, 22, 4);
+          // Legs
+          c.strokeStyle = "#202b3d";
+          c.lineWidth = 5;
+          c.lineCap = "round";
+          c.beginPath();
+          c.moveTo(-4, 7); c.lineTo(-6 - walk * 7, 18);
+          c.moveTo(4, 7); c.lineTo(6 + walk * 7, 18);
+          c.stroke();
+          // Head
+          c.fillStyle = "#8a5233";
+          c.beginPath();
+          c.arc(0, -25, 11, 0, Math.PI * 2);
+          c.fill();
+          // Fluffy dark curly hair & explorer goggles
+          c.fillStyle = "#1f1826";
+          c.beginPath();
+          c.arc(-3, -29, 10, 0, Math.PI * 2);
+          c.arc(-10, -24, 6.5, 0, Math.PI * 2);
+          c.arc(4, -32, 7, 0, Math.PI * 2);
+          c.fill();
+          // Brass explorer goggles on forehead
+          c.fillStyle = "#f0c26b";
+          c.beginPath();
+          c.roundRect(-5, -34, 13, 6, 3);
+          c.fill();
+          c.fillStyle = "#5bf0d4";
+          c.beginPath();
+          c.arc(4.5, -31, 2.3, 0, Math.PI * 2);
+          c.fill();
+          // Eye & big smile
+          c.fillStyle = "#111827";
+          c.beginPath();
+          c.arc(5, -24.5, 1.9, 0, Math.PI * 2);
+          c.fill();
+          c.strokeStyle = "#fff";
+          c.lineWidth = 1.4;
+          c.beginPath();
+          c.arc(4.5, -21, 3, 0.1, Math.PI * 0.85);
+          c.stroke();
+          // Tiny buddy Blume Snail orbiting her shoulder!
+          const sx = -15, sy = -28 + Math.sin(animT * 4.5) * 3;
+          c.fillStyle = "rgba(91, 240, 212, 0.25)";
+          c.beginPath(); c.arc(sx, sy, 8, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#5bf0d4";
+          c.beginPath(); c.arc(sx, sy, 4, 0, Math.PI * 2); c.fill();
+        } else {
+          // Quill — Magical Fox Girl with Spiral Horn!
+          // Fluffy swishing fox tail
+          const tailWag = Math.sin(animT * 8) * 4;
+          c.fillStyle = "#e67339";
+          c.beginPath();
+          c.moveTo(-8, 4);
+          c.quadraticCurveTo(-24, 0 + tailWag, -25, -13 + tailWag);
+          c.quadraticCurveTo(-16, -15 + tailWag, -9, -3);
+          c.closePath();
+          c.fill();
+          // White tail tip
+          c.fillStyle = "#fff5e6";
+          c.beginPath();
+          c.arc(-23, -11 + tailWag, 4.5, 0, Math.PI * 2);
+          c.fill();
+          // Cozy cloak
+          c.fillStyle = "#324d73";
+          c.beginPath();
+          c.moveTo(-12, -14);
+          c.lineTo(11, -14);
+          c.lineTo(13, 8);
+          c.lineTo(-13, 8);
+          c.closePath();
+          c.fill();
+          // Cloak trim
+          c.fillStyle = "#f0c26b";
+          c.fillRect(-13, 5, 26, 3);
+          // Nimble legs
+          c.strokeStyle = "#3a251c";
+          c.lineWidth = 4.5;
+          c.lineCap = "round";
+          c.beginPath();
+          c.moveTo(-4, 8); c.lineTo(-5 - walk * 6.5, 18);
+          c.moveTo(4, 8); c.lineTo(5 + walk * 6.5, 18);
+          c.stroke();
+          // Fox ears
+          c.fillStyle = "#e67339";
+          c.beginPath();
+          c.moveTo(-8, -31); c.lineTo(-12, -45); c.lineTo(-1, -35); c.closePath();
+          c.moveTo(2, -33); c.lineTo(7, -46); c.lineTo(10, -31); c.closePath();
+          c.fill();
+          c.fillStyle = "#ffe5cc";
+          c.beginPath();
+          c.moveTo(-7, -32); c.lineTo(-10, -41); c.lineTo(-3, -34); c.closePath();
+          c.moveTo(4, -33); c.lineTo(7, -42); c.lineTo(8.5, -32); c.closePath();
+          c.fill();
+          // Fox face (orange + cream cheeks)
+          c.fillStyle = "#e67339";
+          c.beginPath();
+          c.arc(0, -25, 11, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = "#fff5e6";
+          c.beginPath();
+          c.ellipse(3, -21, 9, 6, 0, 0, Math.PI * 2);
+          c.fill();
+          // Luminous Spiral Horn on forehead!
+          c.fillStyle = "#f7f0c6";
+          c.strokeStyle = "#f0c26b";
+          c.lineWidth = 1.4;
+          c.beginPath();
+          c.moveTo(6, -32);
+          c.lineTo(15, -43);
+          c.lineTo(10, -29);
+          c.closePath();
+          c.fill();
+          c.stroke();
+          // Horn sparkle
+          c.fillStyle = "rgba(240, 194, 107, 0.45)";
+          c.beginPath();
+          c.arc(14, -42, 4 + Math.sin(animT * 7) * 1.5, 0, Math.PI * 2);
+          c.fill();
+          // Bright eyes & tiny nose
+          c.fillStyle = "#18202e";
+          c.beginPath();
+          c.arc(5, -25.5, 2, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = "#2b1d17";
+          c.beginPath();
+          c.arc(10.5, -22, 1.8, 0, Math.PI * 2);
+          c.fill();
+        }
+        c.restore();
+      }
+
+      function renderHeroPortraits() {
+        document.querySelectorAll("canvas[data-portrait]").forEach(pc => {
+          const pctx = pc.getContext("2d");
+          const id = pc.dataset.portrait;
+          pctx.clearRect(0, 0, pc.width, pc.height);
+          const grad = pctx.createRadialGradient(30, 26, 4, 30, 30, 34);
+          grad.addColorStop(0, "rgba(240, 194, 107, 0.24)");
+          grad.addColorStop(1, "rgba(10, 22, 40, 0.95)");
+          pctx.fillStyle = grad;
+          pctx.fillRect(0, 0, pc.width, pc.height);
+          drawHeroSprite(pctx, id, 31, 46, 1, 0.5, { grounded: true, moving: false });
+        });
+      }
+
+      /* =========================================================
+         LEVEL LOADING & RESET
+      ========================================================= */
+      function deepClone(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function loadLevel(idx, showIntro = true) {
+        gameState.levelIndex = Math.max(0, Math.min(LEVELS.length - 1, idx));
+        const lvl = deepClone(LEVELS[gameState.levelIndex]);
+        lvl.movingPlatforms = (lvl.movingPlatforms || []).map(mp => ({
+          ...mp,
+          baseX: mp.x,
+          baseY: mp.y,
+          vx: 0,
+          vy: 0
+        }));
+        lvl.crackedGates = (lvl.crackedGates || []).map(g => ({ ...g, broken: false }));
+        lvl.moonSwitches = (lvl.moonSwitches || []).map(sw => ({ ...sw, active: false }));
+        lvl.checkpoints = (lvl.checkpoints || []).map(cp => ({ ...cp, lit: false }));
+        lvl.snails = lvl.snails.map(s => ({ ...s, collected: false, bob: Math.random() * 6 }));
+        lvl.shards = lvl.shards.map(s => ({ ...s, collected: false, bob: Math.random() * 6 }));
+        lvl.pages = (lvl.pages || []).map((p, i) => ({
+          ...p,
+          id: `day${lvl.day}_p${i}`,
+          collected: false
+        }));
+        lvl.enemies = (lvl.enemies || []).map(e => ({
+          ...e,
+          dir: 1,
+          stunTimer: 0,
+          charmedTimer: 0
+        }));
+        lvl.rivals = (lvl.rivals || []).map(r => ({
+          ...r,
+          dir: 1,
+          stunTimer: 0,
+          alertTimer: 0
+        }));
+        lvl.pedestals = (lvl.pedestals || []).map(p => ({ ...p, lit: false }));
+
+        gameState.level = lvl;
+        gameState.snailsCollected = 0;
+        gameState.totalSnailsInLevel = lvl.snails.length;
+        gameState.moonPulseTimer = 0;
+        gameState.summonedSnail = null;
+        gameState.pulseWaves = [];
+        gameState.particles = [];
+        gameState.spokenNpcs = new Set();
+
+        const hero = HEROES[gameState.selectedHero];
+        gameState.player = {
+          x: lvl.spawn.x,
+          y: lvl.spawn.y,
+          vx: 0,
+          vy: 0,
+          w: 28,
+          h: 42,
+          facing: 1,
+          grounded: false,
+          coyote: 0,
+          jumpsLeft: hero.maxJumps,
+          hp: hero.maxHp,
+          maxHp: hero.maxHp,
+          invuln: 0,
+          abilityCd: 0,
+          dashTimer: 0,
+          dashDir: 1,
+          checkpoint: { x: lvl.spawn.x, y: lvl.spawn.y }
+        };
+
+        gameState.camX = Math.max(0, lvl.spawn.x - 240);
+        gameState.camY = 0;
+        hideDialogue();
+        updateHud();
+
+        if (showIntro) {
+          showChapterIntro(lvl);
+        } else {
+          gameState.mode = "playing";
+          overlayTitle.classList.add("hidden");
+          overlayModal.classList.add("hidden");
+          hudEl.classList.remove("hidden");
+        }
+      }
+
+      function switchHero(heroId, announce = true) {
+        if (!HEROES[heroId]) return;
+        gameState.selectedHero = heroId;
+        const hero = HEROES[heroId];
+        if (gameState.player) {
+          const hpRatio = gameState.player.hp / Math.max(1, gameState.player.maxHp);
+          gameState.player.maxHp = hero.maxHp;
+          gameState.player.hp = Math.max(1, Math.min(hero.maxHp, Math.round(hpRatio * hero.maxHp)));
+          gameState.player.jumpsLeft = gameState.player.grounded ? hero.maxJumps : Math.min(gameState.player.jumpsLeft, hero.maxJumps);
+          gameState.player.abilityCd = Math.min(gameState.player.abilityCd, 0.25);
+          spawnBurst(gameState.player.x, gameState.player.y - 10, hero.accent, 14);
+          if (announce && gameState.mode === "playing") {
+            sfx.checkpoint();
+            showDialogue(hero.name, hero.quip, 3.6);
+          }
+        }
+        updateHeroCardSelection();
+        updateHud();
+      }
+
+      /* =========================================================
+         UI & MODALS
+      ========================================================= */
+      function updateHeroCardSelection() {
+        document.querySelectorAll(".hero-card").forEach(card => {
+          const sel = card.dataset.hero === gameState.selectedHero;
+          card.classList.toggle("selected", sel);
+          card.setAttribute("aria-pressed", sel ? "true" : "false");
+        });
+      }
+
+      function updateHud() {
+        const lvl = gameState.level;
+        const p = gameState.player;
+        if (!lvl || !p) return;
+        const hero = HEROES[gameState.selectedHero];
+        hudDayEl.textContent = window.innerWidth < 640 ? `Day ${lvl.day}/6` : `Day ${lvl.day}/6 · ${lvl.title}`;
+        let heartsHtml = "";
+        for (let i = 0; i < p.maxHp; i++) {
+          heartsHtml += `<span class="${i < p.hp ? "heart-full" : "heart-empty"}">♥</span>`;
+        }
+        hudHeartsEl.innerHTML = heartsHtml;
+        hudSnailsEl.textContent = `${gameState.snailsCollected}/${gameState.totalSnailsInLevel}`;
+        hudShardsEl.textContent = String(gameState.scoreShards);
+        hudAbilityNameEl.textContent = hero.abilityName;
+        const pct = Math.max(0, Math.min(100, (1 - p.abilityCd / hero.abilityCooldown) * 100));
+        hudAbilityFillEl.style.width = `${pct}%`;
+
+        document.querySelectorAll(".hero-tab").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.hero === gameState.selectedHero);
+        });
+      }
+
+      function showDialogue(speaker, text, duration = 5.2) {
+        dialogueSpeaker.textContent = speaker;
+        dialogueText.textContent = text;
+        dialogueBox.classList.add("visible");
+        gameState.dialogueTimer = duration;
+      }
+
+      function hideDialogue() {
+        dialogueBox.classList.remove("visible");
+        gameState.dialogueTimer = 0;
+      }
+
+      function showChapterIntro(lvl) {
+        gameState.mode = "intro";
+        overlayTitle.classList.add("hidden");
+        hudEl.classList.remove("hidden");
+        const hero = HEROES[gameState.selectedHero];
+        modalContent.innerHTML = `
+          <div class="story-day">Silver Moon · Day ${lvl.day} of 6</div>
+          <h2 class="story-title">${lvl.title}</h2>
+          <div class="story-riddle">${lvl.riddle}</div>
+          <div class="quill-note"><strong>🦊 ${lvl.quillNote}</strong></div>
+          <p style="margin:0 0 16px;font-size:13px;color:#334155;">
+            Leading as <strong>${hero.name}</strong> (${hero.abilityName} on <code>E</code> / <code>Shift</code>).
+            You can switch heroes anytime with <code>1</code>, <code>2</code>, <code>3</code>!
+          </p>
+          <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">
+            <button id="modal-back-title" class="btn-secondary" style="color:#1e2430;border-color:rgba(30,36,48,0.25);">Heroes</button>
+            <button id="modal-go" class="btn-primary">Set Out!</button>
+          </div>
+        `;
+        overlayModal.classList.remove("hidden");
+        document.getElementById("modal-go").onclick = () => {
+          sfx.init();
+          sfx.startAmbient();
+          overlayModal.classList.add("hidden");
+          gameState.mode = "playing";
+          showDialogue(hero.name, hero.quip, 3.8);
+        };
+        document.getElementById("modal-back-title").onclick = () => {
+          overlayModal.classList.add("hidden");
+          hudEl.classList.add("hidden");
+          overlayTitle.classList.remove("hidden");
+          gameState.mode = "title";
+        };
+      }
+
+      function showJournalModal() {
+        const prevMode = gameState.mode;
+        gameState.mode = "modal";
+        const entries = LEVELS.map((lvl, i) => {
+          const page = lvl.pages && lvl.pages[0];
+          const pid = `day${lvl.day}_p0`;
+          const found = !!saveData.foundPages[pid];
+          return `
+            <div class="journal-entry ${found ? "" : "locked"}">
+              <div style="font-weight:700;color:#8c5a18;margin-bottom:3px;">
+                Day ${lvl.day} · ${found && page ? page.title : "Hidden Journal Page"}
+              </div>
+              <div>${found && page ? page.text : "Explore the secret moonlight paths in " + lvl.title + " to reveal this hidden page."}</div>
+            </div>
+          `;
+        }).join("");
+        modalContent.innerHTML = `
+          <div class="story-day">Rion's Parents' Cryptic Journal</div>
+          <h2 class="story-title">Helix Explorer's Codex</h2>
+          <div class="journal-entries">${entries}</div>
+          <div style="display:flex;justify-content:flex-end;">
+            <button id="modal-close" class="btn-primary">Back to Adventure</button>
+          </div>
+        `;
+        overlayModal.classList.remove("hidden");
+        document.getElementById("modal-close").onclick = () => {
+          overlayModal.classList.add("hidden");
+          gameState.mode = prevMode === "title" ? "title" : "playing";
+        };
+      }
+
+      function showChaptersModal(fromTitle = false) {
+        const prevMode = gameState.mode;
+        gameState.mode = "modal";
+        const buttons = LEVELS.map((lvl, idx) => {
+          const done = saveData.completedDays.includes(lvl.day);
+          const isCur = idx === gameState.levelIndex && !fromTitle;
+          return `
+            <button class="chapter-btn ${isCur ? "current" : ""}" data-day-idx="${idx}">
+              <div style="font-size:11px;font-weight:800;color:#8c5a18;text-transform:uppercase;">
+                Day ${lvl.day} ${done ? "★ Cleared" : ""}
+              </div>
+              <div style="font-family:var(--font-display);font-weight:700;font-size:15px;margin-top:2px;">
+                ${lvl.title}
+              </div>
+            </button>
+          `;
+        }).join("");
+
+        modalContent.innerHTML = `
+          <div class="story-day">The Six Nights of the Silver Moon</div>
+          <h2 class="story-title">Choose Your Chapter</h2>
+          <p style="margin:0 0 10px;font-size:13px;color:#475569;">Jump into any chapter across Helix as Orion Corsair, Zyla, or Quill!</p>
+          <div class="chapter-list">${buttons}</div>
+          <div style="display:flex;justify-content:flex-end;">
+            <button id="modal-close" class="btn-secondary" style="color:#1e2430;border-color:rgba(30,36,48,0.25);">Close</button>
+          </div>
+        `;
+        overlayModal.classList.remove("hidden");
+        modalContent.querySelectorAll("[data-day-idx]").forEach(btn => {
+          btn.onclick = () => {
+            sfx.init();
+            loadLevel(Number(btn.dataset.dayIdx), true);
+          };
+        });
+        document.getElementById("modal-close").onclick = () => {
+          overlayModal.classList.add("hidden");
+          gameState.mode = fromTitle ? "title" : prevMode;
+        };
+      }
+
+      function showLevelComplete() {
+        const lvl = gameState.level;
+        if (!saveData.completedDays.includes(lvl.day)) saveData.completedDays.push(lvl.day);
+        saveData.unlockedDay = Math.max(saveData.unlockedDay, Math.min(6, lvl.day + 1));
+        saveData.bestShards = Math.max(saveData.bestShards, gameState.scoreShards);
+        saveData.totalSnailsRescued += gameState.snailsCollected;
+        writeSave();
+        sfx.win();
+
+        const isFinal = gameState.levelIndex === LEVELS.length - 1;
+        gameState.mode = isFinal ? "victory" : "modal";
+        const hero = HEROES[gameState.selectedHero];
+
+        if (isFinal) {
+          modalContent.innerHTML = `
+            <div class="story-day">Silver Moon Complete · Legend Restored!</div>
+            <h2 class="story-title">The Moonlit Spiral Awakens!</h2>
+            <div class="story-riddle">
+              Beneath the sixth Silver Moon, <strong>Orion Corsair, Zyla, and Quill</strong> unlocked
+              Orion T. Flynn's final sanctuary! Magic glows once more across Helix, Henry's dusty bookstore
+              is saved and bustling with new explorers, and Mango &amp; Globet threw a giant mango feast!
+            </div>
+            <div class="quill-note">
+              <strong>🦊 Quill's Epilogue:</strong> "Finished leading as <strong>${hero.name}</strong>!
+              Best treasure ever — though I still say my spiral horn deserves its own statue in Dahl."
+            </div>
+            <div class="stats-grid">
+              <div class="stat-box"><div class="stat-val">${gameState.snailsCollected}/${gameState.totalSnailsInLevel}</div><div class="stat-label">Finale Snails</div></div>
+              <div class="stat-box"><div class="stat-val">${gameState.scoreShards}</div><div class="stat-label">Spiral Shards</div></div>
+              <div class="stat-box"><div class="stat-val">${Object.keys(saveData.foundPages).length}/6</div><div class="stat-label">Journal Pages</div></div>
+            </div>
+            <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">
+              <button id="win-journal" class="btn-secondary" style="color:#1e2430;border-color:rgba(30,36,48,0.25);">Read Journal</button>
+              <button id="win-title" class="btn-primary">Play Again / Switch Hero</button>
+            </div>
+          `;
+          overlayModal.classList.remove("hidden");
+          document.getElementById("win-journal").onclick = () => showJournalModal();
+          document.getElementById("win-title").onclick = () => {
+            overlayModal.classList.add("hidden");
+            hudEl.classList.add("hidden");
+            overlayTitle.classList.remove("hidden");
+            gameState.mode = "title";
+          };
+        } else {
+          modalContent.innerHTML = `
+            <div class="story-day">Day ${lvl.day} Complete!</div>
+            <h2 class="story-title">${lvl.title} Cleared</h2>
+            <p style="margin:0 0 10px;font-size:14px;color:#2b3648;">
+              The Silver Moon shines brighter as <strong>${hero.name}</strong> and friends push deeper into Helix.
+            </p>
+            <div class="stats-grid">
+              <div class="stat-box"><div class="stat-val">${gameState.snailsCollected}/${gameState.totalSnailsInLevel}</div><div class="stat-label">Blume Snails</div></div>
+              <div class="stat-box"><div class="stat-val">${gameState.scoreShards}</div><div class="stat-label">Total Shards</div></div>
+              <div class="stat-box"><div class="stat-val">${Object.keys(saveData.foundPages).length}/6</div><div class="stat-label">Journal Pages</div></div>
+            </div>
+            <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">
+              <button id="next-replay" class="btn-secondary" style="color:#1e2430;border-color:rgba(30,36,48,0.25);">Replay Day</button>
+              <button id="next-day" class="btn-primary">Continue to Day ${lvl.day + 1}</button>
+            </div>
+          `;
+          overlayModal.classList.remove("hidden");
+          document.getElementById("next-replay").onclick = () => loadLevel(gameState.levelIndex, false);
+          document.getElementById("next-day").onclick = () => loadLevel(gameState.levelIndex + 1, true);
+        }
+      }
+
+      /* =========================================================
+         PARTICLES & SPECIAL ABILITIES
+      ========================================================= */
+      function spawnBurst(x, y, color, count = 12, speed = 140) {
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+          const spd = speed * (0.4 + Math.random() * 0.7);
+          gameState.particles.push({
+            x, y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 35,
+            r: 2 + Math.random() * 3,
+            color,
+            life: 0.45 + Math.random() * 0.35,
+            maxLife: 0.8
+          });
+        }
+      }
+
+      function triggerHeroAbility() {
+        const p = gameState.player;
+        const lvl = gameState.level;
+        const hero = HEROES[gameState.selectedHero];
+        if (!p || !lvl || p.abilityCd > 0) return;
+
+        p.abilityCd = hero.abilityCooldown;
+        sfx.ability(hero.id);
+
+        if (hero.id === "orion") {
+          // Journal Pulse: solidifies Moon Bridges for 8.5s, reveals/stuns nearby foes & rivals
+          gameState.moonPulseTimer = 8.5;
+          gameState.pulseWaves.push({ x: p.x, y: p.y - 16, r: 16, maxR: 280, color: "#d9ecff", life: 0.55 });
+          gameState.shake = 5;
+          spawnBurst(p.x, p.y - 14, "#d9ecff", 18, 190);
+          for (const e of lvl.enemies) {
+            if (Math.hypot(e.x - p.x, e.y - p.y) < 260) {
+              e.stunTimer = 4.5;
+              spawnBurst(e.x, e.y - 14, "#d9ecff", 8, 90);
+            }
+          }
+          for (const r of lvl.rivals) {
+            if (Math.hypot(r.x - p.x, r.y - p.y) < 280) {
+              r.stunTimer = 4.0;
+              spawnBurst(r.x, r.y - 20, "#f0c26b", 12, 110);
+            }
+          }
+          // Also lights pedestals from a wider radius!
+          for (const ped of lvl.pedestals) {
+            if (!ped.lit && Math.hypot(ped.x - p.x, ped.y - p.y) < 170) {
+              ignitePedestal(ped);
+            }
+          }
+        } else if (hero.id === "zyla") {
+          // Summon giant glowing Blume Snail trampoline + charm nearby beetles + shatter cracked gates!
+          const sx = p.x + p.facing * 52;
+          const sy = p.y - 4;
+          gameState.summonedSnail = {
+            x: sx, y: sy, w: 48, h: 28,
+            life: 9.0, maxLife: 9.0, bounceAnim: 0
+          };
+          gameState.pulseWaves.push({ x: sx, y: sy - 10, r: 10, maxR: 185, color: "#5bf0d4", life: 0.45 });
+          spawnBurst(sx, sy - 8, "#5bf0d4", 18, 160);
+          for (const e of lvl.enemies) {
+            if (Math.hypot(e.x - sx, e.y - sy) < 220) {
+              e.charmedTimer = 6.5;
+              spawnBurst(e.x, e.y - 12, "#5bf0d4", 10, 90);
+            }
+          }
+          for (const r of lvl.rivals) {
+            if (Math.hypot(r.x - sx, r.y - sy) < 185) {
+              r.stunTimer = 3.2;
+            }
+          }
+          for (const g of lvl.crackedGates) {
+            if (!g.broken && Math.hypot(g.x - sx, g.y - sy) < 120) {
+              g.broken = true;
+              gameState.shake = 6;
+              spawnBurst(g.x + g.w / 2, g.y + g.h / 2, "#f0c26b", 18, 180);
+            }
+          }
+        } else if (hero.id === "quill") {
+          // Spiral Horn Blink: fast phase-dash that passes safely through hazards & breaks cracked gates!
+          p.dashTimer = 0.22;
+          p.dashDir = p.facing;
+          p.vy = -85;
+          p.invuln = Math.max(p.invuln, 0.38);
+          gameState.shake = 4;
+          gameState.pulseWaves.push({ x: p.x, y: p.y - 16, r: 10, maxR: 110, color: "#f28c52", life: 0.3 });
+          spawnBurst(p.x, p.y - 14, "#f0c26b", 16, 175);
+        }
+      }
+
+      function ignitePedestal(ped) {
+        ped.lit = true;
+        sfx.page();
+        gameState.shake = 6;
+        spawnBurst(ped.x, ped.y - 26, "#f0c26b", 24, 190);
+        const litCount = gameState.level.pedestals.filter(x => x.lit).length;
+        showDialogue(
+          "The Moonlit Spiral",
+          `Pedestal of the ${ped.label} ignited! (${litCount}/${gameState.level.pedestals.length})${litCount === 3 ? " The Grand Spiral Portal is now open!" : ""}`,
+          4.2
+        );
+      }
+
+      /* =========================================================
+         COLLISION & PHYSICS UPDATE
+      ========================================================= */
+      function getSolidRects(lvl) {
+        const solids = [];
+        for (const plat of lvl.platforms) {
+          if (plat.kind === "moonbridge" && gameState.moonPulseTimer <= 0) continue;
+          solids.push(plat);
+        }
+        for (const mp of lvl.movingPlatforms) {
+          solids.push(mp);
+        }
+        for (const g of lvl.crackedGates) {
+          if (!g.broken) solids.push({ x: g.x, y: g.y, w: g.w, h: g.h, kind: "gate", ref: g });
+        }
+        return solids;
+      }
+
+      function hurtPlayer(reason) {
+        const p = gameState.player;
+        if (!p || p.invuln > 0) return;
+        p.hp -= 1;
+        p.invuln = 1.45;
+        p.vy = -360;
+        p.vx = -p.facing * 180;
+        gameState.shake = 8;
+        sfx.hurt();
+        spawnBurst(p.x, p.y - 16, "#ee7d54", 16, 170);
+        if (reason) showDialogue(HEROES[gameState.selectedHero].shortName, reason, 2.8);
+        if (p.hp <= 0) {
+          // Gentle respawn at last checkpoint with full hearts!
+          p.hp = p.maxHp;
+          p.x = p.checkpoint.x;
+          p.y = p.checkpoint.y - 24;
+          p.vx = 0;
+          p.vy = 0;
+          showDialogue("Moonlit Lantern", "Back to the last Moonlit Lantern — let's try that again!", 3.2);
+        }
+        updateHud();
+      }
+
+      function update(dt) {
+        gameState.time += dt;
+        if (gameState.shake > 0) gameState.shake = Math.max(0, gameState.shake - dt * 24);
+
+        // Update particles even on title screen
+        for (let i = gameState.particles.length - 1; i >= 0; i--) {
+          const pt = gameState.particles[i];
+          pt.x += pt.vx * dt;
+          pt.y += pt.vy * dt;
+          pt.vy += 260 * dt;
+          pt.life -= dt;
+          if (pt.life <= 0) gameState.particles.splice(i, 1);
+        }
+
+        if (gameState.mode !== "playing") return;
+
+        const lvl = gameState.level;
+        const p = gameState.player;
+        const hero = HEROES[gameState.selectedHero];
+
+        if (gameState.dialogueTimer > 0) {
+          gameState.dialogueTimer -= dt;
+          if (gameState.dialogueTimer <= 0) hideDialogue();
+        }
+        if (gameState.moonPulseTimer > 0) {
+          gameState.moonPulseTimer = Math.max(0, gameState.moonPulseTimer - dt);
+        }
+        if (p.invuln > 0) p.invuln = Math.max(0, p.invuln - dt);
+        if (p.abilityCd > 0) p.abilityCd = Math.max(0, p.abilityCd - dt);
+
+        // Pulse waves
+        for (let i = gameState.pulseWaves.length - 1; i >= 0; i--) {
+          const w = gameState.pulseWaves[i];
+          w.r += (w.maxR - w.r) * Math.min(1, dt * 10);
+          w.life -= dt;
+          if (w.life <= 0) gameState.pulseWaves.splice(i, 1);
+        }
+
+        // Summoned Blume Snail
+        if (gameState.summonedSnail) {
+          gameState.summonedSnail.life -= dt;
+          if (gameState.summonedSnail.bounceAnim > 0) {
+            gameState.summonedSnail.bounceAnim = Math.max(0, gameState.summonedSnail.bounceAnim - dt * 4);
+          }
+          if (gameState.summonedSnail.life <= 0) gameState.summonedSnail = null;
+        }
+
+        // Moving platforms
+        for (const mp of lvl.movingPlatforms) {
+          const prevX = mp.x, prevY = mp.y;
+          const off = Math.sin(gameState.time * mp.speed) * mp.range;
+          if (mp.axis === "x") mp.x = mp.baseX + off;
+          else mp.y = mp.baseY + off;
+          mp.vx = (mp.x - prevX) / Math.max(0.001, dt);
+          mp.vy = (mp.y - prevY) / Math.max(0.001, dt);
+        }
+
+        // Input & ability
+        if (keys.abilityPressed) {
+          keys.abilityPressed = false;
+          triggerHeroAbility();
+        }
+        if (keys.jumpPressed) {
+          keys.jumpPressed = false;
+          jumpBuffer = 0.13;
+        } else if (jumpBuffer > 0) {
+          jumpBuffer = Math.max(0, jumpBuffer - dt);
+        }
+
+        // Horizontal movement / Quill Dash
+        if (p.dashTimer > 0) {
+          p.dashTimer -= dt;
+          p.vx = p.dashDir * 660;
+          p.vy = -18;
+          if (Math.random() < 0.7) {
+            gameState.particles.push({
+              x: p.x, y: p.y - 16 + (Math.random() - 0.5) * 18,
+              vx: -p.dashDir * 60, vy: (Math.random() - 0.5) * 40,
+              r: 3.5, color: "#f0c26b", life: 0.3, maxLife: 0.3
+            });
+          }
+          // Quill's Horn Blink shatters cracked gates on contact!
+          for (const g of lvl.crackedGates) {
+            if (!g.broken && Math.abs(p.x - (g.x + g.w / 2)) < 34 && Math.abs((p.y - 20) - (g.y + g.h / 2)) < 55) {
+              g.broken = true;
+              gameState.shake = 6;
+              sfx.bounce();
+              spawnBurst(g.x + g.w / 2, g.y + g.h / 2, "#f28c52", 18, 190);
+            }
+          }
+        } else {
+          const moveDir = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+          if (moveDir !== 0) p.facing = moveDir;
+          const targetVx = moveDir * hero.speed;
+          const accel = p.grounded ? 19 : 12;
+          p.vx += (targetVx - p.vx) * Math.min(1, dt * accel);
+          if (Math.abs(p.vx) < 4 && moveDir === 0) p.vx = 0;
+
+          // Gravity (Quill gently glides slightly when holding jump while falling!)
+          let grav = 1480 * hero.gravityScale;
+          if (hero.id === "quill" && p.vy > 0 && keys.jump) grav *= 0.52;
+          p.vy = Math.min(820, p.vy + grav * dt);
+        }
+
+        // Jump execution with coyote time & jump buffer
+        if (p.grounded) {
+          p.coyote = 0.12;
+          p.jumpsLeft = hero.maxJumps;
+        } else if (p.coyote > 0) {
+          p.coyote = Math.max(0, p.coyote - dt);
+        }
+
+        if (jumpBuffer > 0 && (p.coyote > 0 || p.jumpsLeft > 0)) {
+          const isDouble = p.coyote <= 0 && !p.grounded;
+          p.vy = isDouble ? hero.jumpVel * 0.92 : hero.jumpVel;
+          if (p.coyote > 0) {
+            p.coyote = 0;
+            p.jumpsLeft = Math.max(0, hero.maxJumps - 1);
+          } else {
+            p.jumpsLeft = Math.max(0, p.jumpsLeft - 1);
+          }
+          p.grounded = false;
+          jumpBuffer = 0;
+          sfx.jump(isDouble);
+          spawnBurst(p.x, p.y, isDouble ? "#f0c26b" : "#d9ecff", isDouble ? 10 : 6, 95);
+        }
+
+        // Variable jump height cut
+        if (!keys.jump && p.vy < -240 && p.dashTimer <= 0) {
+          p.vy *= 0.92;
+        }
+
+        const solids = getSolidRects(lvl);
+
+        // Move X & resolve collisions
+        p.x += p.vx * dt;
+        p.x = Math.max(18, Math.min(lvl.worldWidth - 18, p.x));
+        for (const s of solids) {
+          if (p.dashTimer > 0 && s.kind === "gate") continue;
+          const left = p.x - p.w / 2, right = p.x + p.w / 2;
+          const top = p.y - p.h, bottom = p.y;
+          if (right > s.x && left < s.x + s.w && bottom > s.y + 4 && top < s.y + s.h - 2) {
+            if (p.vx > 0) p.x = s.x - p.w / 2;
+            else if (p.vx < 0) p.x = s.x + s.w + p.w / 2;
+            p.vx = 0;
+          }
+        }
+
+        // Move Y & resolve collisions
+        const prevBottom = p.y;
+        p.y += p.vy * dt;
+        p.grounded = false;
+        let standingPlat = null;
+
+        for (const s of solids) {
+          const left = p.x - p.w / 2 + 2, right = p.x + p.w / 2 - 2;
+          const top = p.y - p.h, bottom = p.y;
+          if (right > s.x && left < s.x + s.w) {
+            if (p.vy >= 0 && prevBottom <= s.y + 14 && bottom >= s.y) {
+              p.y = s.y;
+              if (s.bouncy) {
+                p.vy = -790;
+                p.grounded = false;
+                sfx.bounce();
+                spawnBurst(p.x, p.y, "#5bf0d4", 12, 140);
+              } else {
+                p.vy = 0;
+                p.grounded = true;
+                standingPlat = s;
+              }
+            } else if (p.vy < 0 && top < s.y + s.h && prevBottom - p.h >= s.y + s.h - 12 && s.h > 30) {
+              p.y = s.y + s.h + p.h;
+              p.vy = 0;
+            }
+          }
+        }
+
+        // Carry player on moving platform
+        if (standingPlat && standingPlat.vx) {
+          p.x += standingPlat.vx * dt;
+        }
+
+        // Summoned Blume Snail Trampoline Bounce!
+        if (gameState.summonedSnail && p.vy >= 0) {
+          const sn = gameState.summonedSnail;
+          if (Math.abs(p.x - sn.x) < 34 && prevBottom <= sn.y + 14 && p.y >= sn.y - 24) {
+            p.y = sn.y - 24;
+            p.vy = -805;
+            p.grounded = false;
+            p.jumpsLeft = hero.maxJumps;
+            sn.bounceAnim = 1;
+            sfx.bounce();
+            spawnBurst(sn.x, sn.y - 12, "#5bf0d4", 14, 150);
+          }
+        }
+
+        // Fall below world pit
+        if (p.y > lvl.worldHeight + 80) {
+          hurtPlayer("Whoa! Good thing that Moonlit Lantern caught us.");
+          if (p.hp > 0) {
+            p.x = p.checkpoint.x;
+            p.y = p.checkpoint.y - 20;
+            p.vx = 0;
+            p.vy = 0;
+          }
+        }
+
+        // Moon Switches (allows Zyla & Quill to also activate Moon Bridges!)
+        for (const sw of lvl.moonSwitches) {
+          if (Math.hypot(p.x - sw.x, (p.y - 16) - sw.y) < 34) {
+            if (gameState.moonPulseTimer < 3) {
+              gameState.moonPulseTimer = 9.0;
+              sw.active = true;
+              sfx.checkpoint();
+              spawnBurst(sw.x, sw.y, "#d9ecff", 14, 130);
+              showDialogue("Silver Moon Switch", "A hidden Silver Moon bridge shimmers into solid starlight!", 3.0);
+            }
+          }
+        }
+
+        // Checkpoints
+        for (const cp of lvl.checkpoints) {
+          if (!cp.lit && Math.hypot(p.x - cp.x, p.y - cp.y) < 42) {
+            cp.lit = true;
+            p.checkpoint = { x: cp.x, y: cp.y };
+            p.hp = p.maxHp;
+            sfx.checkpoint();
+            spawnBurst(cp.x, cp.y - 36, "#f0c26b", 16, 130);
+            showDialogue("Moonlit Lantern", "Checkpoint lit & Hearts restored!", 2.5);
+            updateHud();
+          }
+        }
+
+        // Collect Blume Snails
+        for (const s of lvl.snails) {
+          if (!s.collected && Math.hypot(p.x - s.x, (p.y - 16) - s.y) < 34) {
+            s.collected = true;
+            gameState.snailsCollected++;
+            gameState.scoreShards += 5;
+            sfx.snail();
+            spawnBurst(s.x, s.y, "#5bf0d4", 16, 145);
+            updateHud();
+          }
+        }
+
+        // Collect Spiral Shards (Quill has passive magnetic pull!)
+        for (const sh of lvl.shards) {
+          if (sh.collected) continue;
+          const dist = Math.hypot(p.x - sh.x, (p.y - 18) - sh.y);
+          if (hero.id === "quill" && dist < 115) {
+            sh.x += (p.x - sh.x) * Math.min(1, dt * 8);
+            sh.y += ((p.y - 18) - sh.y) * Math.min(1, dt * 8);
+          }
+          if (dist < 28) {
+            sh.collected = true;
+            gameState.scoreShards += 1;
+            sfx.shard();
+            spawnBurst(sh.x, sh.y, "#f0c26b", 7, 90);
+            updateHud();
+          }
+        }
+
+        // Collect Parents' Journal Pages
+        for (const pg of lvl.pages) {
+          if (!pg.collected && Math.hypot(p.x - pg.x, (p.y - 18) - pg.y) < 34) {
+            pg.collected = true;
+            saveData.foundPages[pg.id] = true;
+            writeSave();
+            gameState.scoreShards += 10;
+            sfx.page();
+            spawnBurst(pg.x, pg.y, "#f5edd9", 22, 175);
+            showDialogue(pg.title, pg.text, 6.2);
+            updateHud();
+          }
+        }
+
+        // NPCs (Henry, Mr. Tolk, Mango, Globet)
+        for (const npc of lvl.npcs) {
+          if (Math.hypot(p.x - npc.x, p.y - npc.y) < 58 && !gameState.spokenNpcs.has(npc.id + "_" + npc.x)) {
+            gameState.spokenNpcs.add(npc.id + "_" + npc.x);
+            if (npc.heals && p.hp < p.maxHp) {
+              p.hp = p.maxHp;
+              sfx.snail();
+              spawnBurst(p.x, p.y - 20, "#f5a642", 16, 130);
+              updateHud();
+            } else {
+              sfx.shard();
+            }
+            showDialogue(npc.name, npc.line, 5.8);
+          }
+        }
+
+        // Day 6 Pedestals
+        for (const ped of lvl.pedestals) {
+          if (!ped.lit && Math.hypot(p.x - ped.x, p.y - ped.y) < 46) {
+            ignitePedestal(ped);
+          }
+        }
+
+        // Enemies (Bramble Beetles & Cave Gliders)
+        for (const e of lvl.enemies) {
+          if (e.stunTimer > 0) {
+            e.stunTimer = Math.max(0, e.stunTimer - dt);
+            continue;
+          }
+          if (e.charmedTimer > 0) {
+            e.charmedTimer = Math.max(0, e.charmedTimer - dt);
+          } else {
+            e.x += e.dir * e.speed * dt;
+            if (e.x <= e.minX) { e.x = e.minX; e.dir = 1; }
+            if (e.x >= e.maxX) { e.x = e.maxX; e.dir = -1; }
+            if (e.kind === "bat") {
+              e.y = e.baseY + Math.sin(gameState.time * 3.8 + e.minX) * 26;
+            }
+          }
+
+          const ey = e.kind === "bat" ? e.y : e.y - 14;
+          const dx = Math.abs(p.x - e.x);
+          const dy = Math.abs((p.y - 18) - ey);
+          if (dx < 26 && dy < 24) {
+            // Bounce on top of beetle or charmed enemy!
+            if (p.vy > 0 && p.y - 8 < ey + 8) {
+              p.vy = e.charmedTimer > 0 ? -740 : -520;
+              e.stunTimer = 2.6;
+              sfx.bounce();
+              spawnBurst(e.x, ey, "#5bf0d4", 10, 120);
+            } else if (e.charmedTimer <= 0 && p.dashTimer <= 0) {
+              hurtPlayer("Ouch! Try jumping on it or using your Hero Power!");
+            }
+          }
+        }
+
+        // The Red-Scarfed Hatted Man (Rival Patrol & Lantern Cone)
+        for (const r of lvl.rivals) {
+          if (r.stunTimer > 0) {
+            r.stunTimer = Math.max(0, r.stunTimer - dt);
+            continue;
+          }
+          r.x += r.dir * r.speed * dt;
+          if (r.x <= r.minX) { r.x = r.minX; r.dir = 1; }
+          if (r.x >= r.maxX) { r.x = r.maxX; r.dir = -1; }
+
+          // Check lantern searchlight cone
+          const relX = (p.x - r.x) * r.dir;
+          const relY = Math.abs((p.y - 20) - (r.y - 26));
+          const inBeam = relX > 14 && relX < r.vision && relY < 32;
+          const touching = Math.abs(p.x - r.x) < 24 && Math.abs((p.y - 20) - (r.y - 26)) < 34;
+          if ((inBeam || touching) && p.dashTimer <= 0) {
+            if (p.vy > 0 && p.y < r.y - 34) {
+              // Vaulting right over his wide-brimmed hat!
+              p.vy = -560;
+              r.stunTimer = 2.2;
+              sfx.bounce();
+              showDialogue("Red-Scarfed Man", "Hey! Watch the hat, kids!", 2.4);
+            } else {
+              hurtPlayer("Spotted by the Red-Scarfed Man! Slip past, stun him, or leap over his beam!");
+            }
+          }
+        }
+
+        // Goal Spiral Gate
+        const goalDist = Math.hypot(p.x - lvl.goal.x, p.y - lvl.goal.y);
+        if (goalDist < 54) {
+          const req = lvl.pedestalsRequired || 0;
+          const lit = (lvl.pedestals || []).filter(x => x.lit).length;
+          if (lit < req) {
+            if (gameState.dialogueTimer <= 0) {
+              showDialogue("The Moonlit Spiral", `Ignite all ${req} Spiral Pedestals first! (${lit}/${req} lit)`, 3.2);
+            }
+          } else {
+            showLevelComplete();
+          }
+        }
+
+        // Smooth camera follow
+        const viewW = canvas.clientWidth || 960;
+        const viewH = canvas.clientHeight || 540;
+        const targetCamX = Math.max(0, Math.min(lvl.worldWidth - viewW, p.x - viewW * 0.38 + p.facing * 65));
+        const targetCamY = Math.max(0, Math.min(Math.max(0, lvl.worldHeight - viewH), p.y - viewH * 0.62));
+        gameState.camX += (targetCamX - gameState.camX) * Math.min(1, dt * 7);
+        gameState.camY += (targetCamY - gameState.camY) * Math.min(1, dt * 6);
+
+        updateHud();
+      }
+
+      /* =========================================================
+         ILLUSTRATED CANVAS RENDERING
+      ========================================================= */
+      function drawBackground(w, h, lvl, camX) {
+        const sky = ctx.createLinearGradient(0, 0, 0, h);
+        sky.addColorStop(0, lvl ? lvl.skyTop : "#091526");
+        sky.addColorStop(1, lvl ? lvl.skyBottom : "#1a3c5c");
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h);
+
+        // Twinkling stars
+        for (const st of gameState.stars) {
+          const alpha = 0.35 + 0.55 * Math.sin(gameState.time * 1.8 + st.tw);
+          ctx.fillStyle = `rgba(225, 242, 255, ${alpha.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(((st.x * w - camX * 0.04) % w + w) % w, st.y * h, st.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Iconic Giant Silver Moon with subtle spiral motif!
+        const moonX = w * 0.78 - (camX * 0.03) % 120;
+        const moonY = Math.min(130, h * 0.22);
+        const moonR = Math.min(62, Math.max(38, w * 0.058));
+        const glow = ctx.createRadialGradient(moonX, moonY, moonR * 0.4, moonX, moonY, moonR * 2.5);
+        glow.addColorStop(0, "rgba(217, 236, 255, 0.32)");
+        glow.addColorStop(0.5, "rgba(140, 198, 255, 0.10)");
+        glow.addColorStop(1, "rgba(9, 21, 38, 0)");
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(moonX, moonY, moonR * 2.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#eaf4ff";
+        ctx.beginPath();
+        ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Delicate engraved spiral inside the Silver Moon
+        ctx.save();
+        ctx.translate(moonX, moonY);
+        ctx.rotate(gameState.time * 0.08);
+        ctx.strokeStyle = "rgba(130, 168, 209, 0.35)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let a = 0; a < Math.PI * 4.5; a += 0.2) {
+          const rr = (a / (Math.PI * 4.5)) * (moonR * 0.78);
+          const px = Math.cos(a) * rr, py = Math.sin(a) * rr;
+          if (a === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        // Distant Parallax Silhouettes of Helix
+        const biome = lvl ? lvl.biome : "dahl";
+        ctx.fillStyle = biome === "forest" ? "rgba(11, 46, 48, 0.75)" :
+                        biome === "caves" ? "rgba(8, 22, 36, 0.8)" :
+                        "rgba(13, 30, 52, 0.72)";
+        ctx.beginPath();
+        ctx.moveTo(0, h);
+        for (let x = -60; x <= w + 80; x += 60) {
+          const wx = x + camX * 0.16;
+          const ridge = Math.sin(wx * 0.0045) * 48 + Math.cos(wx * 0.011) * 26;
+          ctx.lineTo(x, h * 0.66 - ridge);
+        }
+        ctx.lineTo(w, h);
+        ctx.closePath();
+        ctx.fill();
+
+        // Midground spires / trees / Dahl rooftops
+        ctx.fillStyle = biome === "forest" ? "rgba(18, 68, 62, 0.55)" :
+                        biome === "caves" ? "rgba(15, 42, 62, 0.55)" :
+                        "rgba(20, 44, 72, 0.58)";
+        for (let i = -1; i < 16; i++) {
+          const bx = ((i * 190 - camX * 0.32) % (w + 380) + (w + 380)) % (w + 380) - 120;
+          if (biome === "forest") {
+            ctx.beginPath();
+            ctx.arc(bx + 40, h * 0.78, 56, 0, Math.PI * 2);
+            ctx.arc(bx + 85, h * 0.74, 44, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillRect(bx + 54, h * 0.76, 16, h * 0.24);
+          } else if (biome === "dahl") {
+            const rh = 70 + (i % 3) * 35;
+            ctx.fillRect(bx, h - rh, 76, rh);
+            ctx.beginPath();
+            ctx.moveTo(bx - 8, h - rh);
+            ctx.lineTo(bx + 38, h - rh - 36);
+            ctx.lineTo(bx + 84, h - rh);
+            ctx.closePath();
+            ctx.fill();
+            // Warm lit Dahl window
+            ctx.fillStyle = "rgba(240, 194, 107, 0.45)";
+            ctx.fillRect(bx + 26, h - rh + 18, 12, 16);
+            ctx.fillStyle = "rgba(20, 44, 72, 0.58)";
+          } else {
+            // Mountainous spires / cavern pillars
+            ctx.beginPath();
+            ctx.moveTo(bx, h);
+            ctx.lineTo(bx + 42, h * 0.48 + (i % 3) * 45);
+            ctx.lineTo(bx + 92, h);
+            ctx.closePath();
+            ctx.fill();
+          }
+        }
+      }
+
+      function drawPlatform(p) {
+        if (p.kind === "moonbridge") {
+          const solid = gameState.moonPulseTimer > 0;
+          ctx.save();
+          if (solid) {
+            const flash = gameState.moonPulseTimer < 1.8 ? (0.5 + 0.5 * Math.sin(gameState.time * 18)) : 1;
+            ctx.globalAlpha = flash;
+            const g = ctx.createLinearGradient(p.x, p.y, p.x + p.w, p.y);
+            g.addColorStop(0, "rgba(180, 224, 255, 0.85)");
+            g.addColorStop(0.5, "rgba(240, 248, 255, 0.96)");
+            g.addColorStop(1, "rgba(180, 224, 255, 0.85)");
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.roundRect(p.x, p.y, p.w, p.h, 8);
+            ctx.fill();
+            ctx.strokeStyle = "#f0c26b";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          } else {
+            ctx.setLineDash([7, 7]);
+            ctx.strokeStyle = "rgba(217, 236, 255, 0.45)";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(p.x, p.y, p.w, p.h, 8);
+            ctx.stroke();
+            ctx.fillStyle = "rgba(217, 236, 255, 0.08)";
+            ctx.fill();
+          }
+          ctx.restore();
+          return;
+        }
+
+        if (p.kind === "mushroom") {
+          // Bouncy technicolor forest mushroom!
+          ctx.fillStyle = "#e8dcc4";
+          ctx.fillRect(p.x + p.w * 0.38, p.y + 12, p.w * 0.24, 42);
+          ctx.fillStyle = "#e35d5b";
+          ctx.beginPath();
+          ctx.ellipse(p.x + p.w / 2, p.y + 12, p.w / 2 + 4, 15, 0, Math.PI, Math.PI * 2);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = "#fff4d9";
+          ctx.beginPath();
+          ctx.arc(p.x + p.w * 0.3, p.y + 5, 4, 0, Math.PI * 2);
+          ctx.arc(p.x + p.w * 0.55, p.y + 3, 5, 0, Math.PI * 2);
+          ctx.arc(p.x + p.w * 0.76, p.y + 7, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+          return;
+        }
+
+        const palette = {
+          cobble: { body: "#26384f", top: "#5c7a96", trim: "#f0c26b" },
+          roof: { body: "#5c3932", top: "#9e5544", trim: "#e6b873" },
+          wood: { body: "#593e28", top: "#8c613b", trim: "#d4a96a" },
+          moss: { body: "#1d3b38", top: "#3fb385", trim: "#5bf0d4" },
+          branch: { body: "#4f3624", top: "#389c72", trim: "#84e8b4" },
+          stone: { body: "#1a2b3d", top: "#3b5d78", trim: "#63e8ff" },
+          crystal: { body: "#1f495e", top: "#5ce0f0", trim: "#d9ecff" },
+          ruin: { body: "#333d4f", top: "#6f7d94", trim: "#f0c26b" },
+          brass: { body: "#6b5027", top: "#c79a48", trim: "#fae2a0" },
+          spire: { body: "#24344d", top: "#5d7ba1", trim: "#d9ecff" },
+          spiral: { body: "#1b2c47", top: "#4f77a3", trim: "#f0c26b" }
+        }[p.kind] || { body: "#26384f", top: "#5c7a96", trim: "#f0c26b" };
+
+        ctx.fillStyle = palette.body;
+        ctx.beginPath();
+        ctx.roundRect(p.x, p.y, p.w, p.h, 6);
+        ctx.fill();
+
+        // Top ledge highlight
+        ctx.fillStyle = palette.top;
+        ctx.beginPath();
+        ctx.roundRect(p.x, p.y, p.w, Math.min(11, p.h), [6, 6, 2, 2]);
+        ctx.fill();
+
+        // Subtle texture bricks / inlays
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
+        ctx.lineWidth = 1;
+        for (let bx = p.x + 28; bx < p.x + p.w - 10; bx += 36) {
+          ctx.beginPath();
+          ctx.moveTo(bx, p.y + 11);
+          ctx.lineTo(bx, p.y + Math.min(p.h, 36));
+          ctx.stroke();
+        }
+      }
+
+      function drawBlumeSnail(x, y, scale = 1, t = 0) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(scale, scale);
+        // Bioluminescent aura
+        const aura = ctx.createRadialGradient(0, -6, 2, 0, -6, 22);
+        aura.addColorStop(0, "rgba(91, 240, 212, 0.48)");
+        aura.addColorStop(1, "rgba(91, 240, 212, 0)");
+        ctx.fillStyle = aura;
+        ctx.beginPath();
+        ctx.arc(0, -6, 22, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Soft snail body
+        ctx.fillStyle = "#b8fff0";
+        ctx.beginPath();
+        ctx.ellipse(2, 0, 12, 5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // Cute antennae
+        ctx.strokeStyle = "#b8fff0";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(10, -3); ctx.lineTo(14, -10 + Math.sin(t * 5) * 1.5);
+        ctx.moveTo(7, -3); ctx.lineTo(10, -11 + Math.cos(t * 5) * 1.5);
+        ctx.stroke();
+        // Glowing spiral shell!
+        ctx.fillStyle = "#3dd9be";
+        ctx.beginPath();
+        ctx.arc(-2, -7, 8.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#fff8d6";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(-2, -7, 5, 0, Math.PI * 1.6);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawNpc(npc) {
+        ctx.save();
+        ctx.translate(npc.x, npc.y);
+        const bob = Math.sin(gameState.time * 3.5 + npc.x) * 2.5;
+        if (npc.id === "mango" || npc.id === "globet") {
+          // Adorable friendly Mango / Globet critter!
+          ctx.fillStyle = npc.color;
+          ctx.beginPath();
+          ctx.ellipse(0, -20 + bob, 18, 21, 0, 0, Math.PI * 2);
+          ctx.fill();
+          // Floppy ears
+          ctx.beginPath();
+          ctx.ellipse(-18, -26 + bob, 6, 13, 0.35, 0, Math.PI * 2);
+          ctx.ellipse(18, -26 + bob, 6, 13, -0.35, 0, Math.PI * 2);
+          ctx.fill();
+          // Big cheerful eyes
+          ctx.fillStyle = "#18202e";
+          ctx.beginPath();
+          ctx.arc(-6, -24 + bob, 3, 0, Math.PI * 2);
+          ctx.arc(6, -24 + bob, 3, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.arc(-5, -25 + bob, 1.1, 0, Math.PI * 2);
+          ctx.arc(7, -25 + bob, 1.1, 0, Math.PI * 2);
+          ctx.fill();
+          // Happy smile
+          ctx.strokeStyle = "#4d260f";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(0, -18 + bob, 6, 0.15, Math.PI - 0.15);
+          ctx.stroke();
+        } else if (npc.id === "zyla_note") {
+          // Ancient stone observatory plaque
+          ctx.fillStyle = "#5c6c82";
+          ctx.beginPath();
+          ctx.roundRect(-14, -42, 28, 42, [8, 8, 2, 2]);
+          ctx.fill();
+          ctx.strokeStyle = "#f0c26b";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        } else {
+          // Human townsfolk (Henry / Mr. Tolk)
+          ctx.fillStyle = npc.color;
+          ctx.beginPath();
+          ctx.roundRect(-12, -32 + bob * 0.4, 24, 32, 6);
+          ctx.fill();
+          ctx.fillStyle = "#e8c09c";
+          ctx.beginPath();
+          ctx.arc(0, -40 + bob * 0.4, 10, 0, Math.PI * 2);
+          ctx.fill();
+          // Glasses for Henry!
+          if (npc.id === "henry") {
+            ctx.strokeStyle = "#f0c26b";
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(-7, -43 + bob * 0.4, 6, 5);
+            ctx.strokeRect(1, -43 + bob * 0.4, 6, 5);
+          }
+        }
+        // Name tag
+        ctx.fillStyle = "rgba(9, 21, 38, 0.78)";
+        ctx.font = "bold 12px -apple-system, sans-serif";
+        const tw = ctx.measureText(npc.name).width + 12;
+        ctx.beginPath();
+        ctx.roundRect(-tw / 2, -66, tw, 18, 6);
+        ctx.fill();
+        ctx.fillStyle = "#f5edd9";
+        ctx.textAlign = "center";
+        ctx.fillText(npc.name, 0, -53);
+        ctx.restore();
+      }
+
+      function drawRival(r) {
+        ctx.save();
+        ctx.translate(r.x, r.y);
+        // Lantern searchlight cone (when not stunned)
+        if (r.stunTimer <= 0) {
+          const grad = ctx.createLinearGradient(0, -28, r.dir * r.vision, -28);
+          grad.addColorStop(0, "rgba(240, 185, 80, 0.44)");
+          grad.addColorStop(1, "rgba(240, 185, 80, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.moveTo(r.dir * 12, -26);
+          ctx.lineTo(r.dir * r.vision, -56);
+          ctx.lineTo(r.dir * r.vision, 4);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        ctx.scale(r.dir, 1);
+        // Long dark explorer coat
+        ctx.fillStyle = "#1f2433";
+        ctx.beginPath();
+        ctx.roundRect(-12, -38, 24, 38, 6);
+        ctx.fill();
+        // Iconic flowing RED SCARF!
+        ctx.fillStyle = "#d93838";
+        ctx.fillRect(-12, -36, 24, 7);
+        ctx.beginPath();
+        ctx.moveTo(-10, -33);
+        ctx.quadraticCurveTo(-24, -30 + Math.sin(gameState.time * 9) * 5, -28, -18);
+        ctx.lineTo(-18, -16);
+        ctx.closePath();
+        ctx.fill();
+        // Shadowed face & wide-brimmed hat
+        ctx.fillStyle = "#2d3447";
+        ctx.beginPath();
+        ctx.arc(0, -45, 9, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#161a24";
+        ctx.fillRect(-19, -51, 38, 5);
+        ctx.beginPath();
+        ctx.roundRect(-11, -63, 22, 13, 3);
+        ctx.fill();
+        // Amber lantern held in front
+        ctx.fillStyle = "#f0c26b";
+        ctx.beginPath();
+        ctx.arc(15, -26, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Stun stars if stunned
+        if (r.stunTimer > 0) {
+          ctx.fillStyle = "#f0c26b";
+          for (let i = 0; i < 3; i++) {
+            const a = gameState.time * 5 + i * 2.1;
+            ctx.beginPath();
+            ctx.arc(Math.cos(a) * 14, -68 + Math.sin(a) * 4, 2.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.restore();
+      }
+
+      function drawGoalGate(goal, locked) {
+        ctx.save();
+        ctx.translate(goal.x, goal.y);
+        // Stone spiral arch
+        ctx.strokeStyle = locked ? "#5a6b82" : "#f0c26b";
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.arc(0, -44, 36, Math.PI, Math.PI * 2);
+        ctx.moveTo(-36, -44); ctx.lineTo(-36, 0);
+        ctx.moveTo(36, -44); ctx.lineTo(36, 0);
+        ctx.stroke();
+
+        // Swirling Moonlit Spiral vortex!
+        ctx.save();
+        ctx.translate(0, -42);
+        const vg = ctx.createRadialGradient(0, 0, 4, 0, 0, 32);
+        if (locked) {
+          vg.addColorStop(0, "rgba(120, 140, 165, 0.35)");
+          vg.addColorStop(1, "rgba(20, 35, 55, 0)");
+        } else {
+          vg.addColorStop(0, "rgba(245, 240, 210, 0.92)");
+          vg.addColorStop(0.5, "rgba(91, 240, 212, 0.45)");
+          vg.addColorStop(1, "rgba(14, 35, 62, 0)");
+        }
+        ctx.fillStyle = vg;
+        ctx.beginPath();
+        ctx.arc(0, 0, 32, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (!locked) {
+          ctx.rotate(gameState.time * 1.8);
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          for (let a = 0; a < Math.PI * 5; a += 0.2) {
+            const rr = (a / (Math.PI * 5)) * 26;
+            const px = Math.cos(a) * rr, py = Math.sin(a) * rr;
+            if (a === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        ctx.fillStyle = "#f5edd9";
+        ctx.font = "bold 12px Georgia, serif";
+        ctx.textAlign = "center";
+        ctx.fillText(locked ? "Ignite 3 Pedestals" : "Moonlit Gate", 0, -90);
+        ctx.restore();
+      }
+
+      function render() {
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        const w = canvas.clientWidth || 960;
+        const h = canvas.clientHeight || 540;
+        if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const lvl = gameState.level;
+        drawBackground(w, h, lvl, gameState.camX);
+
+        if (!lvl || !gameState.player) {
+          // Animated title screen drifting Blume Snails!
+          for (let i = 0; i < 6; i++) {
+            const sx = ((gameState.time * (18 + i * 5) + i * 210) % (w + 80)) - 40;
+            const sy = h * 0.72 + Math.sin(gameState.time * 1.5 + i * 1.7) * 35;
+            drawBlumeSnail(sx, sy, 0.9, gameState.time + i);
+          }
+          return;
+        }
+
+        const shakeX = gameState.shake > 0 ? (Math.random() - 0.5) * gameState.shake * 1.8 : 0;
+        const shakeY = gameState.shake > 0 ? (Math.random() - 0.5) * gameState.shake * 1.8 : 0;
+
+        ctx.save();
+        ctx.translate(-Math.round(gameState.camX + shakeX), -Math.round(gameState.camY + shakeY));
+
+        // Platforms
+        for (const p of lvl.platforms) drawPlatform(p);
+        for (const mp of lvl.movingPlatforms) drawPlatform(mp);
+
+        // Cracked stone gates
+        for (const g of lvl.crackedGates) {
+          if (g.broken) continue;
+          ctx.fillStyle = "#5c4a3d";
+          ctx.beginPath();
+          ctx.roundRect(g.x, g.y, g.w, g.h, 4);
+          ctx.fill();
+          ctx.strokeStyle = "#f0c26b";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(g.x + 5, g.y + 12);
+          ctx.lineTo(g.x + g.w - 6, g.y + 42);
+          ctx.lineTo(g.x + 7, g.y + 72);
+          ctx.stroke();
+        }
+
+        // Silver Moon Switches
+        for (const sw of lvl.moonSwitches) {
+          ctx.save();
+          ctx.translate(sw.x, sw.y);
+          ctx.fillStyle = gameState.moonPulseTimer > 0 ? "#d9ecff" : "#4b6787";
+          ctx.beginPath();
+          ctx.arc(0, 0, 12, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "#f0c26b";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Moonlit Lantern Checkpoints
+        for (const cp of lvl.checkpoints) {
+          ctx.fillStyle = "#3a4b63";
+          ctx.fillRect(cp.x - 3, cp.y - 46, 6, 46);
+          ctx.fillStyle = cp.lit ? "#f0c26b" : "#5a6c82";
+          ctx.beginPath();
+          ctx.arc(cp.x, cp.y - 48, 9, 0, Math.PI * 2);
+          ctx.fill();
+          if (cp.lit) {
+            ctx.fillStyle = "rgba(240, 194, 107, 0.28)";
+            ctx.beginPath();
+            ctx.arc(cp.x, cp.y - 48, 24, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Day 6 Spiral Pedestals
+        for (const ped of lvl.pedestals) {
+          ctx.save();
+          ctx.translate(ped.x, ped.y);
+          ctx.fillStyle = "#394d66";
+          ctx.fillRect(-16, -26, 32, 26);
+          ctx.fillStyle = ped.lit ? "#f0c26b" : "#58708d";
+          ctx.beginPath();
+          ctx.arc(0, -34, 12, 0, Math.PI * 2);
+          ctx.fill();
+          if (ped.lit) {
+            ctx.fillStyle = "rgba(240, 194, 107, 0.35)";
+            ctx.beginPath();
+            ctx.arc(0, -34, 28 + Math.sin(gameState.time * 6) * 4, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.fillStyle = "#f5edd9";
+          ctx.font = "bold 12px Georgia, serif";
+          ctx.textAlign = "center";
+          ctx.fillText(ped.label, 0, -54);
+          ctx.restore();
+        }
+
+        // Goal Portal
+        const reqPed = lvl.pedestalsRequired || 0;
+        const litPed = (lvl.pedestals || []).filter(x => x.lit).length;
+        drawGoalGate(lvl.goal, litPed < reqPed);
+
+        // NPCs
+        for (const npc of lvl.npcs) drawNpc(npc);
+
+        // Blume Snails
+        for (const s of lvl.snails) {
+          if (s.collected) continue;
+          drawBlumeSnail(s.x, s.y + Math.sin(gameState.time * 3 + s.bob) * 3, 1.0, gameState.time + s.bob);
+        }
+
+        // Summoned Giant Blume Snail (Zyla's ability!)
+        if (gameState.summonedSnail) {
+          const sn = gameState.summonedSnail;
+          const sc = 1.65 + sn.bounceAnim * 0.25;
+          drawBlumeSnail(sn.x, sn.y, sc, gameState.time * 1.5);
+        }
+
+        // Spiral Shards
+        for (const sh of lvl.shards) {
+          if (sh.collected) continue;
+          const sy = sh.y + Math.sin(gameState.time * 4 + sh.bob) * 4;
+          ctx.save();
+          ctx.translate(sh.x, sy);
+          ctx.rotate(gameState.time * 1.6 + sh.bob);
+          ctx.fillStyle = "#f0c26b";
+          ctx.beginPath();
+          ctx.moveTo(0, -8); ctx.lineTo(6, 0); ctx.lineTo(0, 8); ctx.lineTo(-6, 0);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = "#fff8dc";
+          ctx.beginPath();
+          ctx.arc(0, 0, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Parents' Journal Pages
+        for (const pg of lvl.pages) {
+          if (pg.collected) continue;
+          const py = pg.y + Math.sin(gameState.time * 3.2) * 5;
+          ctx.save();
+          ctx.translate(pg.x, py);
+          ctx.fillStyle = "rgba(240, 194, 107, 0.35)";
+          ctx.beginPath();
+          ctx.arc(0, 0, 22, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#f5edd9";
+          ctx.strokeStyle = "#8c5a18";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(-10, -13, 20, 26, 3);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#8c5a18";
+          ctx.fillRect(-6, -7, 12, 2);
+          ctx.fillRect(-6, -2, 10, 2);
+          ctx.fillRect(-6, 3, 12, 2);
+          ctx.restore();
+        }
+
+        // Enemies
+        for (const e of lvl.enemies) {
+          ctx.save();
+          const ey = e.kind === "bat" ? e.y : e.y - 12;
+          ctx.translate(e.x, ey);
+          if (e.kind === "bat") {
+            const flap = Math.sin(gameState.time * 14) * 7;
+            ctx.fillStyle = e.charmedTimer > 0 ? "#5bf0d4" : "#405273";
+            ctx.beginPath();
+            ctx.moveTo(0, 0); ctx.lineTo(-18, -8 + flap); ctx.lineTo(-10, 8);
+            ctx.moveTo(0, 0); ctx.lineTo(18, -8 + flap); ctx.lineTo(10, 8);
+            ctx.fill();
+            ctx.beginPath(); ctx.arc(0, 0, 9, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#f0c26b";
+            ctx.beginPath(); ctx.arc(-3, -2, 2, 0, Math.PI * 2); ctx.arc(3, -2, 2, 0, Math.PI * 2); ctx.fill();
+          } else {
+            // Bramble Beetle
+            ctx.fillStyle = e.charmedTimer > 0 ? "#5bf0d4" : "#5e3c47";
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 17, 12, 0, Math.PI, Math.PI * 2);
+            ctx.lineTo(17, 10); ctx.lineTo(-17, 10);
+            ctx.closePath();
+            ctx.fill();
+            ctx.fillStyle = "#f0c26b";
+            ctx.beginPath();
+            ctx.arc(e.dir * 8, -2, 2.6, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          if (e.charmedTimer > 0) {
+            ctx.fillStyle = "#5bf0d4";
+            ctx.font = "bold 12px sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("♥", 0, -18);
+          }
+          ctx.restore();
+        }
+
+        // Red-Scarfed Man Rival(s)
+        for (const r of lvl.rivals) drawRival(r);
+
+        // Pulse waves
+        for (const wv of gameState.pulseWaves) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, wv.life * 1.6);
+          ctx.strokeStyle = wv.color;
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          ctx.arc(wv.x, wv.y, wv.r, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Orion's Compass Radar arrow pointing to unfound Journal Page!
+        const p = gameState.player;
+        if (gameState.selectedHero === "orion") {
+          const unfound = lvl.pages.find(pg => !pg.collected);
+          if (unfound) {
+            const ang = Math.atan2(unfound.y - (p.y - 24), unfound.x - p.x);
+            ctx.save();
+            ctx.translate(p.x + Math.cos(ang) * 38, (p.y - 24) + Math.sin(ang) * 38);
+            ctx.rotate(ang);
+            ctx.fillStyle = "#f0c26b";
+            ctx.beginPath();
+            ctx.moveTo(8, 0); ctx.lineTo(-5, -5); ctx.lineTo(-5, 5);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        // Draw Active Hero!
+        const blinkAlpha = p.invuln > 0 && Math.floor(gameState.time * 16) % 2 === 0 ? 0.45 : 1;
+        drawHeroSprite(ctx, gameState.selectedHero, p.x, p.y - 18, p.facing, gameState.time, {
+          grounded: p.grounded,
+          moving: Math.abs(p.vx) > 25,
+          glowing: gameState.moonPulseTimer > 6.5,
+          blinkAlpha
+        });
+
+        // Particles
+        for (const pt of gameState.particles) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+          ctx.fillStyle = pt.color;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        ctx.restore();
+      }
+
+      /* =========================================================
+         INPUT & EVENT BINDING
+      ========================================================= */
+      window.addEventListener("keydown", e => {
+        const k = e.key.toLowerCase();
+        if (["arrowleft", "arrowright", "arrowup", "arrowdown", " "].includes(k)) {
+          if (gameState.mode === "playing") e.preventDefault();
+        }
+        if (k === "arrowleft" || k === "a") keys.left = true;
+        if (k === "arrowright" || k === "d") keys.right = true;
+        if (k === "arrowup" || k === "w" || k === " ") {
+          if (!keys.jump) keys.jumpPressed = true;
+          keys.jump = true;
+        }
+        if (k === "e" || k === "shift" || k === "k") {
+          keys.abilityPressed = true;
+        }
+        if (gameState.mode === "playing") {
+          if (k === "1") switchHero("orion");
+          if (k === "2") switchHero("zyla");
+          if (k === "3") switchHero("quill");
+          if (k === "r") loadLevel(gameState.levelIndex, false);
+          if (k === "j") showJournalModal();
+        } else if (gameState.mode === "intro" && (k === "enter" || k === " ")) {
+          const go = document.getElementById("modal-go");
+          if (go) go.click();
+        }
+      });
+
+      window.addEventListener("keyup", e => {
+        const k = e.key.toLowerCase();
+        if (k === "arrowleft" || k === "a") keys.left = false;
+        if (k === "arrowright" || k === "d") keys.right = false;
+        if (k === "arrowup" || k === "w" || k === " ") keys.jump = false;
+      });
+
+      // Title hero card clicks
+      document.querySelectorAll(".hero-card").forEach(card => {
+        const select = () => {
+          sfx.init();
+          sfx.shard();
+          gameState.selectedHero = card.dataset.hero;
+          updateHeroCardSelection();
+        };
+        card.addEventListener("click", select);
+        card.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(); }
+        });
+      });
+
+      document.getElementById("btn-start-game").addEventListener("click", () => {
+        sfx.init();
+        loadLevel(0, true);
+      });
+      document.getElementById("btn-title-chapters").addEventListener("click", () => {
+        sfx.init();
+        showChaptersModal(true);
+      });
+      document.querySelectorAll(".hero-tab").forEach(btn => {
+        btn.addEventListener("click", () => switchHero(btn.dataset.hero, true));
+      });
+      document.getElementById("btn-journal").addEventListener("click", () => showJournalModal());
+      document.getElementById("btn-chapters").addEventListener("click", () => showChaptersModal(false));
+      document.getElementById("btn-restart").addEventListener("click", () => loadLevel(gameState.levelIndex, false));
+      document.getElementById("btn-audio").addEventListener("click", e => {
+        sfx.enabled = !sfx.enabled;
+        e.currentTarget.textContent = sfx.enabled ? "Sound: On" : "Sound: Off";
+        if (sfx.enabled) { sfx.init(); sfx.shard(); }
+      });
+      document.getElementById("btn-touch-toggle").addEventListener("click", () => {
+        touchControls.classList.toggle("active");
+      });
+      document.getElementById("dialogue-dismiss").addEventListener("click", hideDialogue);
+
+      // Touch button wiring
+      function bindTouch(id, onDown, onUp) {
+        const el = document.getElementById(id);
+        const start = e => { e.preventDefault(); el.classList.add("pressed"); onDown(); };
+        const end = e => { e.preventDefault(); el.classList.remove("pressed"); if (onUp) onUp(); };
+        el.addEventListener("touchstart", start, { passive: false });
+        el.addEventListener("touchend", end, { passive: false });
+        el.addEventListener("touchcancel", end, { passive: false });
+        el.addEventListener("mousedown", start);
+        window.addEventListener("mouseup", () => { if (el.classList.contains("pressed")) { el.classList.remove("pressed"); if (onUp) onUp(); } });
+      }
+      bindTouch("touch-left", () => { keys.left = true; }, () => { keys.left = false; });
+      bindTouch("touch-right", () => { keys.right = true; }, () => { keys.right = false; });
+      bindTouch("touch-jump", () => { keys.jumpPressed = true; keys.jump = true; }, () => { keys.jump = false; });
+      bindTouch("touch-ability", () => { keys.abilityPressed = true; });
+
+      if ("ontouchstart" in window || navigator.maxTouchPoints > 0) {
+        touchControls.classList.add("active");
+      }
+
+      /* =========================================================
+         MAIN LOOP
+      ========================================================= */
+      renderHeroPortraits();
+      let lastTs = performance.now();
+      function loop(ts) {
+        const dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
+        lastTs = ts;
+        update(dt);
+        render();
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>
