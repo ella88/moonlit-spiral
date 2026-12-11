@@ -17,14 +17,15 @@ A self-contained HTML5 fantasy treasure-hunt adventure game inspired by **The Mo
 
 You can play an entire solo run with your favorite hero, or press **`1`**, **`2`**, or **`3`** anytime to swap between Orion, Zyla, and Quill on the fly.
 
-## The Six Nights of the Silver Moon
+## The Seven Levels of the Silver Moon
 
-1. **Day 1 — Town of Dahl & Henry's Bookstore**
-2. **Day 2 — Technicolor Whispering Forest** (featuring Mango!)
-3. **Day 3 — Twisting Bioluminescent Caves** (featuring Globet!)
-4. **Day 4 — Ruins of Julia Verne's Observatory**
-5. **Day 5 — The Mountainous Spires**
-6. **Day 6 — Heart of The Moonlit Spiral** (ignite the 3 Pedestals of Past, Present, and Future!)
+1. **Level 1 — Town of Dahl & Henry's Bookstore**
+2. **Level 2 — Technicolor Whispering Forest** (featuring Mango!)
+3. **Level 3 — Twisting Bioluminescent Caves** (featuring Globet!)
+4. **Level 4 — Ruins of Julia Verne's Observatory**
+5. **Level 5 — The Mountainous Spires**
+6. **Level 6 — Heart of The Moonlit Spiral** (ignite the 3 Pedestals of Past, Present, and Future!)
+7. **Level 7 — Astral Vault of Orion Flynn** (Seventh-Night Silver Eclipse finale — ignite Courage, Wonder, and Family!)
 
 ## Controls
 

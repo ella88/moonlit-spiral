@@ -781,7 +781,7 @@
     <!-- Top HUD -->
     <header id="hud" class="hidden" aria-label="Game status">
       <div class="hud-group">
-        <span id="hud-day" class="hud-pill moon-day">Day 1 / 6</span>
+        <span id="hud-day" class="hud-pill moon-day">Level 1 / 7</span>
         <span class="hud-pill" title="Health">
           <span id="hud-hearts" class="hearts-wrap"></span>
         </span>
@@ -814,8 +814,8 @@
         </div>
 
         <button id="btn-journal" class="hud-btn" title="Open Helix Journal (J)">Journal</button>
-        <button id="btn-chapters" class="hud-btn" title="Select Day">Days</button>
-        <button id="btn-restart" class="hud-btn" title="Restart Day (R)">Retry</button>
+        <button id="btn-chapters" class="hud-btn" title="Select Level (1–7)">Levels</button>
+        <button id="btn-restart" class="hud-btn" title="Restart Level (R)">Retry</button>
         <button id="btn-audio" class="hud-btn" title="Toggle Sound">Sound: On</button>
         <button id="btn-touch-toggle" class="hud-btn" title="Toggle On-Screen Controls">Touch</button>
       </div>
@@ -850,10 +850,10 @@
           <div class="book-kicker">A Fantasy Treasure-Hunt Adventure Across Helix</div>
           <h1 class="game-title">The Moonlit Spiral</h1>
           <p class="game-subtitle">
-            The once-in-a-lifetime <strong>Silver Moon</strong> has risen over Helix for just six nights!
+            The once-in-a-lifetime <strong>Silver Moon</strong> has risen over Helix for seven enchanted nights!
             Follow the hidden riddles in Rion's parents' journal, rescue glowing <strong>Blume Snails</strong>,
             befriend <strong>Mango &amp; Globet</strong>, and outmaneuver the <strong>Red-Scarfed Man</strong>
-            to uncover Orion Flynn's final treasure and save Henry's bookstore.
+            across <strong>7 levels</strong> to unlock Orion Flynn's Astral Vault and save Henry's bookstore.
           </p>
 
           <div class="hero-grid" id="hero-cards">
@@ -907,8 +907,8 @@
           </div>
 
           <div class="cta-row">
-            <button id="btn-start-game" class="btn-primary">Begin the 6-Day Quest</button>
-            <button id="btn-title-chapters" class="btn-secondary">Choose Day (1–6)</button>
+            <button id="btn-start-game" class="btn-primary">Begin the 7-Level Quest</button>
+            <button id="btn-title-chapters" class="btn-secondary">Choose Level (1–7)</button>
           </div>
 
           <div class="controls-strip">
@@ -1580,6 +1580,103 @@
             { x: 2940, y: 480, minX: 2710, maxX: 3100, speed: 126, vision: 165 }
           ],
           goal: { x: 3220, y: 480 }
+        },
+
+        {
+          day: 7,
+          title: "Astral Vault of Orion Flynn",
+          biome: "vault",
+          skyTop: "#040c1f",
+          skyBottom: "#1d3861",
+          accentColor: "#f0c26b",
+          riddle: "\"Beneath the Seventh-Night Silver Eclipse, soar across Orion T. Flynn's floating Astral Vault and ignite Courage, Wonder, and Family to claim the ultimate secret of Helix!\"",
+          quillNote: "Quill's Grand Finale Entry: WHOA — a secret SEVENTH level floating right below the Silver Moon!! My spiral horn is glowing like crazy! Let's finish this together!",
+          worldWidth: 3450,
+          worldHeight: 800,
+          spawn: { x: 80, y: 540 },
+          pedestalsRequired: 3,
+          platforms: [
+            { x: 0, y: 615, w: 390, h: 185, kind: "spiral" },
+            { x: 470, y: 575, w: 290, h: 225, kind: "spiral" },
+            { x: 605, y: 515, w: 125, h: 24, kind: "mushroom", bouncy: true },
+            // Pedestal 1 balcony (Courage)
+            { x: 830, y: 375, w: 190, h: 24, kind: "brass" },
+            { x: 845, y: 585, w: 360, h: 215, kind: "spiral" },
+            { x: 1295, y: 550, w: 390, h: 250, kind: "spiral" },
+            { x: 1365, y: 455, w: 145, h: 18, kind: "moonbridge" },
+            { x: 1545, y: 350, w: 175, h: 24, kind: "crystal" },
+            // Mid Astral Span + Pedestal 2 (Wonder)
+            { x: 1850, y: 365, w: 185, h: 24, kind: "crystal" },
+            { x: 1810, y: 560, w: 390, h: 240, kind: "spiral" },
+            { x: 2285, y: 565, w: 430, h: 235, kind: "spiral" },
+            { x: 2545, y: 510, w: 125, h: 24, kind: "mushroom", bouncy: true },
+            // Pedestal 3 balcony (Family)
+            { x: 2770, y: 380, w: 190, h: 24, kind: "brass" },
+            { x: 2800, y: 525, w: 240, h: 275, kind: "spiral" },
+            { x: 2990, y: 475, w: 460, h: 325, kind: "spiral" }
+          ],
+          movingPlatforms: [
+            { x: 1170, y: 450, w: 115, h: 22, axis: "y", range: 70, speed: 1.7, kind: "brass" },
+            { x: 1705, y: 445, w: 115, h: 22, axis: "y", range: 75, speed: 1.8, kind: "crystal" },
+            { x: 2180, y: 465, w: 115, h: 22, axis: "x", range: 85, speed: 1.7, kind: "brass" }
+          ],
+          crackedGates: [
+            { x: 1580, y: 460, w: 26, h: 90 },
+            { x: 2430, y: 475, w: 26, h: 90 }
+          ],
+          moonSwitches: [
+            { x: 1320, y: 526 },
+            { x: 2330, y: 541 }
+          ],
+          checkpoints: [
+            { x: 1345, y: 550 },
+            { x: 2355, y: 565 }
+          ],
+          pedestals: [
+            { x: 925, y: 375, lit: false, label: "Courage" },
+            { x: 1942, y: 365, lit: false, label: "Wonder" },
+            { x: 2865, y: 380, lit: false, label: "Family" }
+          ],
+          snails: [
+            { x: 540, y: 555 },
+            { x: 970, y: 355 },
+            { x: 1625, y: 330 },
+            { x: 2000, y: 540 },
+            { x: 3130, y: 455 }
+          ],
+          shards: [
+            { x: 515, y: 535 }, { x: 665, y: 450 }, { x: 880, y: 340 }, { x: 970, y: 340 },
+            { x: 1435, y: 415 }, { x: 1585, y: 315 }, { x: 1900, y: 330 }, { x: 1985, y: 330 },
+            { x: 2225, y: 430 }, { x: 2605, y: 445 }, { x: 2820, y: 345 }, { x: 2910, y: 345 },
+            { x: 3085, y: 440 }, { x: 3175, y: 440 }
+          ],
+          pages: [
+            {
+              x: 1665, y: 310,
+              title: "Orion T. Flynn's Secret Compass",
+              text: "Seven nights beneath the Silver Moon! To whoever unlocks my Astral Vault: keep Helix's stories alive, treasure your companions, and never stop looking up."
+            }
+          ],
+          npcs: [
+            {
+              x: 220, y: 615, id: "henry", name: "Henry", color: "#8c6d4f", heals: true,
+              line: "I followed your Blume Snail trail all the way up! Ignite Courage, Wonder, and Family across the Astral Vault — your parents would be so proud, Rion!"
+            },
+            {
+              x: 1475, y: 550, id: "mango", name: "Mango & Globet", color: "#f5a642", heals: true,
+              line: "Bloop-wub!! *Both critters hand you a radiant star-mango — Hearts restored!* Bounce on the glowing forest caps and light the final pedestals!"
+            }
+          ],
+          enemies: [
+            { x: 990, y: 585, minX: 865, maxX: 1180, speed: 112, kind: "beetle" },
+            { x: 1640, y: 410, minX: 1490, maxX: 1810, speed: 118, kind: "bat", baseY: 405 },
+            { x: 2480, y: 425, minX: 2320, maxX: 2660, speed: 120, kind: "bat", baseY: 420 }
+          ],
+          rivals: [
+            { x: 1980, y: 560, minX: 1830, maxX: 2175, speed: 125, vision: 165 },
+            { x: 3120, y: 475, minX: 3010, maxX: 3245, speed: 128, vision: 160 }
+          ],
+          goal: { x: 3340, y: 475 }
         }
       ];
 
@@ -2001,7 +2098,7 @@
         const p = gameState.player;
         if (!lvl || !p) return;
         const hero = HEROES[gameState.selectedHero];
-        hudDayEl.textContent = window.innerWidth < 640 ? `Day ${lvl.day}/6` : `Day ${lvl.day}/6 · ${lvl.title}`;
+        hudDayEl.textContent = window.innerWidth < 640 ? `Lv ${lvl.day}/${LEVELS.length}` : `Level ${lvl.day}/${LEVELS.length} · ${lvl.title}`;
         let heartsHtml = "";
         for (let i = 0; i < p.maxHp; i++) {
           heartsHtml += `<span class="${i < p.hp ? "heart-full" : "heart-empty"}">♥</span>`;
@@ -2036,7 +2133,7 @@
         hudEl.classList.remove("hidden");
         const hero = HEROES[gameState.selectedHero];
         modalContent.innerHTML = `
-          <div class="story-day">Silver Moon · Day ${lvl.day} of 6</div>
+          <div class="story-day">Silver Moon · Level ${lvl.day} of ${LEVELS.length}</div>
           <h2 class="story-title">${lvl.title}</h2>
           <div class="story-riddle">${lvl.riddle}</div>
           <div class="quill-note"><strong>🦊 ${lvl.quillNote}</strong></div>
@@ -2075,7 +2172,7 @@
           return `
             <div class="journal-entry ${found ? "" : "locked"}">
               <div style="font-weight:700;color:#8c5a18;margin-bottom:3px;">
-                Day ${lvl.day} · ${found && page ? page.title : "Hidden Journal Page"}
+                Level ${lvl.day} · ${found && page ? page.title : "Hidden Journal Page"}
               </div>
               <div>${found && page ? page.text : "Explore the secret moonlight paths in " + lvl.title + " to reveal this hidden page."}</div>
             </div>
@@ -2105,7 +2202,7 @@
           return `
             <button class="chapter-btn ${isCur ? "current" : ""}" data-day-idx="${idx}">
               <div style="font-size:11px;font-weight:800;color:#8c5a18;text-transform:uppercase;">
-                Day ${lvl.day} ${done ? "★ Cleared" : ""}
+                Level ${lvl.day} ${done ? "★ Cleared" : ""}
               </div>
               <div style="font-family:var(--font-display);font-weight:700;font-size:15px;margin-top:2px;">
                 ${lvl.title}
@@ -2115,9 +2212,9 @@
         }).join("");
 
         modalContent.innerHTML = `
-          <div class="story-day">The Six Nights of the Silver Moon</div>
-          <h2 class="story-title">Choose Your Chapter</h2>
-          <p style="margin:0 0 10px;font-size:13px;color:#475569;">Jump into any chapter across Helix as Orion Corsair, Zyla, or Quill!</p>
+          <div class="story-day">The Seven Chapters of the Silver Moon</div>
+          <h2 class="story-title">Choose Your Level (1–${LEVELS.length})</h2>
+          <p style="margin:0 0 10px;font-size:13px;color:#475569;">Jump into any of the 7 levels across Helix as Orion Corsair, Zyla, or Quill!</p>
           <div class="chapter-list">${buttons}</div>
           <div style="display:flex;justify-content:flex-end;">
             <button id="modal-close" class="btn-secondary" style="color:#1e2430;border-color:rgba(30,36,48,0.25);">Close</button>
@@ -2139,7 +2236,7 @@
       function showLevelComplete() {
         const lvl = gameState.level;
         if (!saveData.completedDays.includes(lvl.day)) saveData.completedDays.push(lvl.day);
-        saveData.unlockedDay = Math.max(saveData.unlockedDay, Math.min(6, lvl.day + 1));
+        saveData.unlockedDay = Math.max(saveData.unlockedDay, Math.min(LEVELS.length, lvl.day + 1));
         saveData.bestShards = Math.max(saveData.bestShards, gameState.scoreShards);
         saveData.totalSnailsRescued += gameState.snailsCollected;
         writeSave();
@@ -2151,21 +2248,21 @@
 
         if (isFinal) {
           modalContent.innerHTML = `
-            <div class="story-day">Silver Moon Complete · Legend Restored!</div>
-            <h2 class="story-title">The Moonlit Spiral Awakens!</h2>
+            <div class="story-day">All 7 Levels Complete · Legend Restored!</div>
+            <h2 class="story-title">The Astral Vault Awakens!</h2>
             <div class="story-riddle">
-              Beneath the sixth Silver Moon, <strong>Orion Corsair, Zyla, and Quill</strong> unlocked
-              Orion T. Flynn's final sanctuary! Magic glows once more across Helix, Henry's dusty bookstore
-              is saved and bustling with new explorers, and Mango &amp; Globet threw a giant mango feast!
+              Beneath the Seventh-Night Silver Eclipse, <strong>Orion Corsair, Zyla, and Quill</strong> unlocked
+              Orion T. Flynn's Astral Vault! Magic shines once more across Helix, Henry's dusty bookstore
+              is saved and bustling with new explorers, and Mango &amp; Globet threw a giant star-mango feast!
             </div>
             <div class="quill-note">
-              <strong>🦊 Quill's Epilogue:</strong> "Finished leading as <strong>${hero.name}</strong>!
+              <strong>🦊 Quill's Epilogue:</strong> "Finished all 7 levels leading as <strong>${hero.name}</strong>!
               Best treasure ever — though I still say my spiral horn deserves its own statue in Dahl."
             </div>
             <div class="stats-grid">
-              <div class="stat-box"><div class="stat-val">${gameState.snailsCollected}/${gameState.totalSnailsInLevel}</div><div class="stat-label">Finale Snails</div></div>
+              <div class="stat-box"><div class="stat-val">${gameState.snailsCollected}/${gameState.totalSnailsInLevel}</div><div class="stat-label">Vault Snails</div></div>
               <div class="stat-box"><div class="stat-val">${gameState.scoreShards}</div><div class="stat-label">Spiral Shards</div></div>
-              <div class="stat-box"><div class="stat-val">${Object.keys(saveData.foundPages).length}/6</div><div class="stat-label">Journal Pages</div></div>
+              <div class="stat-box"><div class="stat-val">${Object.keys(saveData.foundPages).length}/${LEVELS.length}</div><div class="stat-label">Journal Pages</div></div>
             </div>
             <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">
               <button id="win-journal" class="btn-secondary" style="color:#1e2430;border-color:rgba(30,36,48,0.25);">Read Journal</button>
@@ -2182,7 +2279,7 @@
           };
         } else {
           modalContent.innerHTML = `
-            <div class="story-day">Day ${lvl.day} Complete!</div>
+            <div class="story-day">Level ${lvl.day} Complete!</div>
             <h2 class="story-title">${lvl.title} Cleared</h2>
             <p style="margin:0 0 10px;font-size:14px;color:#2b3648;">
               The Silver Moon shines brighter as <strong>${hero.name}</strong> and friends push deeper into Helix.
@@ -2190,11 +2287,11 @@
             <div class="stats-grid">
               <div class="stat-box"><div class="stat-val">${gameState.snailsCollected}/${gameState.totalSnailsInLevel}</div><div class="stat-label">Blume Snails</div></div>
               <div class="stat-box"><div class="stat-val">${gameState.scoreShards}</div><div class="stat-label">Total Shards</div></div>
-              <div class="stat-box"><div class="stat-val">${Object.keys(saveData.foundPages).length}/6</div><div class="stat-label">Journal Pages</div></div>
+              <div class="stat-box"><div class="stat-val">${Object.keys(saveData.foundPages).length}/${LEVELS.length}</div><div class="stat-label">Journal Pages</div></div>
             </div>
             <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">
-              <button id="next-replay" class="btn-secondary" style="color:#1e2430;border-color:rgba(30,36,48,0.25);">Replay Day</button>
-              <button id="next-day" class="btn-primary">Continue to Day ${lvl.day + 1}</button>
+              <button id="next-replay" class="btn-secondary" style="color:#1e2430;border-color:rgba(30,36,48,0.25);">Replay Level</button>
+              <button id="next-day" class="btn-primary">Continue to Level ${lvl.day + 1}</button>
             </div>
           `;
           overlayModal.classList.remove("hidden");
