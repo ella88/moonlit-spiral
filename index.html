@@ -623,18 +623,18 @@
         </div>
         <div class="touch-pad">
           <button id="touch-ability" class="touch-btn ability-touch" aria-label="Special Power">Power</button>
-          <button id="touch-jump" class="touch-btn jump-touch" aria-label="Hop">Hop</button>
+          <button id="touch-jump" class="touch-btn jump-touch" aria-label="Hop or Board Ship">Hop/Ship</button>
         </div>
       </div>
 
       <section id="overlay-title" class="overlay">
         <div class="title-panel">
-          <div class="book-kicker">Bird's-Eye Treasure-Hunt Adventure Across Helix</div>
+          <div class="book-kicker">Bird's-Eye Sailing &amp; Treasure-Hunt Adventure Across Helix</div>
           <h1 class="game-title">The Moonlit Spiral</h1>
           <p class="game-subtitle">
             Explore Helix from a lush <strong>bird's-eye view</strong> across <strong>7 enchanted nights</strong> of the Silver Moon!
-            Follow Rion's parents' journal, rescue glowing <strong>Blume Snails</strong>, bounce off giant forest mushrooms,
-            befriend <strong>Mango &amp; Globet</strong>, and slip past the <strong>Red-Scarfed Man's</strong> lantern patrols.
+            <strong>Board sailing ships</strong> at wooden docks to cross harbors, rivers, and starlit seas, rescue glowing <strong>Blume Snails</strong>,
+            bounce off giant mushrooms, befriend <strong>Mango &amp; Globet</strong>, and outmaneuver the <strong>Red-Scarfed Man's</strong> patrols &amp; corsair ships!
           </p>
 
           <div class="hero-grid" id="hero-cards">
@@ -647,7 +647,7 @@
                 </div>
               </div>
               <p class="hero-desc">Carries his parents' cryptic journal and a golden Spiral Compass pointing toward hidden pages and pedestals.</p>
-              <div class="hero-power"><strong>Power — Journal Pulse (E):</strong> Materializes Silver Moon bridges over water &amp; chasms and stuns nearby foes!</div>
+              <div class="hero-power"><strong>Power — Journal Pulse (E):</strong> Materializes Silver Moon bridges over water &amp; stuns patrol guards and rival ships!</div>
             </div>
 
             <div class="hero-card" data-hero="zyla" tabindex="0" role="button" aria-pressed="false">
@@ -681,8 +681,8 @@
           </div>
 
           <div class="controls-strip">
-            <span><span class="kbd">W</span> <span class="kbd">A</span> <span class="kbd">S</span> <span class="kbd">D</span> or <span class="kbd">Arrows</span> Move (Bird's-Eye)</span>
-            <span><span class="kbd">Space</span> Hop</span>
+            <span><span class="kbd">W</span> <span class="kbd">A</span> <span class="kbd">S</span> <span class="kbd">D</span> or <span class="kbd">Arrows</span> Move / Sail</span>
+            <span><span class="kbd">Space</span> Hop / Board &amp; Dock Ship</span>
             <span><span class="kbd">E</span> / <span class="kbd">Shift</span> Hero Power</span>
             <span><span class="kbd">1</span> <span class="kbd">2</span> <span class="kbd">3</span> Switch Hero</span>
           </div>
@@ -790,49 +790,50 @@
       ========================================================= */
       const BIOMES = {
         dahl: {
-          groundA: "#2a3f57", groundB: "#25384e", path: "#425973",
+          groundA: "#2d435c", groundB: "#273b52", path: "#425973",
           wallTop: "#6d453b", wallFace: "#442a24", wallTrim: "#c99a5b",
-          waterA: "#112b4a", waterB: "#183b63", accent: "#f0c26b"
+          waterA: "#16527d", waterB: "#1c6394", waterFoam: "rgba(210, 240, 255, 0.52)", accent: "#f0c26b"
         },
         forest: {
-          groundA: "#1c4a3e", groundB: "#184136", path: "#3b5e46",
+          groundA: "#1c4d40", groundB: "#184237", path: "#3b5e46",
           wallTop: "#287a58", wallFace: "#144734", wallTrim: "#5bf0d4",
-          waterA: "#103a4f", waterB: "#19526b", accent: "#5bf0d4"
+          waterA: "#125c6b", waterB: "#187082", waterFoam: "rgba(180, 252, 242, 0.5)", accent: "#5bf0d4"
         },
         caves: {
-          groundA: "#17273b", groundB: "#132133", path: "#253e59",
+          groundA: "#18293d", groundB: "#132234", path: "#253e59",
           wallTop: "#2d4c6b", wallFace: "#17293d", wallTrim: "#63e8ff",
-          waterA: "#0a1f36", waterB: "#123252", accent: "#63e8ff"
+          waterA: "#0e436e", waterB: "#155587", waterFoam: "rgba(145, 232, 255, 0.48)", accent: "#63e8ff"
         },
         ruins: {
           groundA: "#303a4c", groundB: "#293242", path: "#4d596e",
           wallTop: "#7d6033", wallFace: "#4d391c", wallTrim: "#f0c26b",
-          waterA: "#14233b", waterB: "#1e3557", accent: "#f0c26b"
+          waterA: "#174b75", waterB: "#1f5f91", waterFoam: "rgba(218, 242, 255, 0.5)", accent: "#f0c26b"
         },
         spires: {
           groundA: "#273b56", groundB: "#21334c", path: "#466287",
           wallTop: "#5c7ca3", wallFace: "#314663", wallTrim: "#d9ecff",
-          waterA: "#091529", waterB: "#122542", accent: "#d9ecff"
+          waterA: "#134273", waterB: "#1a548f", waterFoam: "rgba(220, 242, 255, 0.52)", accent: "#d9ecff"
         },
         spiral: {
           groundA: "#1b2e4c", groundB: "#162640", path: "#32517d",
           wallTop: "#496f9c", wallFace: "#243b59", wallTrim: "#f0c26b",
-          waterA: "#071226", waterB: "#102447", accent: "#f0c26b"
+          waterA: "#103a6e", waterB: "#164c8c", waterFoam: "rgba(195, 236, 255, 0.55)", accent: "#f0c26b"
         },
         vault: {
           groundA: "#162442", groundB: "#121d38", path: "#3c4f7a",
           wallTop: "#9e7732", wallFace: "#594017", wallTrim: "#fae29e",
-          waterA: "#050b1c", waterB: "#0c1a3d", accent: "#fae29e"
+          waterA: "#112f66", waterB: "#184085", waterFoam: "rgba(245, 230, 175, 0.52)", accent: "#fae29e"
         }
       };
 
       /* =========================================================
-         7 HAND-CRAFTED TOP-DOWN BIRD'S-EYE LEVELS
+         7 HAND-CRAFTED BIRD'S-EYE LEVELS WITH SHIPS & WATER
          Legend:
            # = Solid wall / trees / buildings / cliffs
            . = Open walkable ground
-           ~ = Water / Chasm (leap over with B mushroom / Quill Blink / Moon Bridge)
-           M = Silver Moon Bridge (solidifies via Orion Pulse or S Moon Switch!)
+           ~ = Sparkling navigable Water (sail ships across, or leap via B / Blink / Moon Bridge!)
+           D = Wooden Harbor Dock (walkable pier — board & dock ships right here!)
+           M = Silver Moon Bridge over water (solidifies via Orion Pulse or S Moon Switch!)
            S = Silver Moon Switch (activates all M bridges for 10s!)
            B = Bouncy Mushroom (high bird's-eye leap arc over water/hedges!)
            C = Cracked Stone Barrier (Zyla/Quill smash shortcut; always optional)
@@ -842,87 +843,106 @@
       ========================================================= */
       const LEVELS = [
         {
-          day: 1, title: "Town of Dahl & Henry's Bookstore", biome: "dahl",
-          riddle: "\"From Henry's lantern-lit bookshop in Dahl, wander the cobbled squares, light the Moon Switch by the canal, and reach the Moonlit Gate.\"",
-          quillNote: "Quill's Journal Entry #1: Looking down over Dahl from above, everything looks like a tiny snack board! Stay out of that scarf guy's lantern beam!",
-          page: { title: "Parents' Journal — Page I", text: "To our dearest Rion: Orion Flynn left more than gold. Beneath the Silver Moon, follow the Spiral from Dahl all the way to his Astral Vault." },
+          day: 1, title: "Town of Dahl & Harbor Canal", biome: "dahl",
+          riddle: "\"From Henry's bookshop by Dahl Harbor, step onto the wooden dock to board your sailing ship, glide down the lantern-lit canal, and reach the Moonlit Gate!\"",
+          quillNote: "Quill's Journal Entry #1: WE GET A REAL SAILING SHIP!! Walk onto the dock (or press Space near a boat) to hop aboard and steer across the water!",
+          page: { title: "Parents' Journal — Page I", text: "To our dearest Rion: Orion Flynn sailed every river and sea of Helix. Beneath the Silver Moon, set sail from Dahl Harbor toward his Astral Vault." },
           map: [
             "############################",
-            "#P...*...#....n...*...#....#",
-            "#........#..####......#..J.#",
-            "#...###..#..#..#..*...#....#",
-            "#...#.#.....#..#......C....#",
-            "#.*.#.#..#.....#..###.#..* #",
-            "#...###..#######..#.#......#",
-            "#....n.....*......#.#..~~..#",
-            "#####.#######..####.#..~~..#",
-            "#..*..#.....#..S..M....~~..#",
-            "#..K..#..n..#.....M.*..~~..#",
-            "#.....#.....####..M....~~..#",
-            "#..#..C..*.....#..#..n.~~..#",
-            "#..#..######...#..#....~~..#",
-            "#..*.....*.....#..#..B.~~..#",
-            "#........###...#..######..##",
-            "#..n.....#.#.*..........*..#",
-            "#........#.#.....####...G..#",
+            "#P..*..D~~~~~~~...n..*..#J.#",
+            "#......D~~~~~~~..####...#..#",
+            "#..##..~~~~~~~~..#..#.*....#",
+            "#..##..~~~*~~~~..#..#...C..#",
+            "#.*....~~~~~~~~.....#.##...#",
+            "#..##..~~~~~~~~..###..#....#",
+            "#...n..~~~~~~~~D..*.....~~~~",
+            "#####..~~~~~~~~....###..~~~~",
+            "#..*..D~~~~~~~~.S..M....~~~~",
+            "#..K..D~~~~~~~~....M.*..~~~~",
+            "#......~~~~~~~~##..M...D~~~~",
+            "#..#..C~~~~~~~~.#..#.n.D~~~~",
+            "#..#...~~~*~~~~.#..#....~~~~",
+            "#..*...~~~n~~~~.#..#.B..~~~~",
+            "#......~~~~~~~~.#..###..~~~~",
+            "#..n..D~~~~~~~~D..*....D~~~~",
+            "#......~~~~~~~~....###..G..#",
             "############################"
           ],
+          ships: [
+            { tx: 8, ty: 1, name: "North Star", hull: "#8f562e", sail: "#fff6dc" },
+            { tx: 24, ty: 11, name: "Harbor Skiff", hull: "#6d4830", sail: "#d9ecff" }
+          ],
+          ambientShips: [
+            { tx: 12, ty: 4, dx: 0, dy: 1, range: 2.5, speed: 58, hull: "#594335", sail: "#e6d8bd" }
+          ],
+          rivalShips: [
+            { tx: 11, ty: 14, dx: 0, dy: 1, range: 2.5, speed: 78, vision: 145 }
+          ],
           npcs: [
-            { tx: 4, ty: 1, id: "henry", name: "Henry", color: "#8c6d4f", heals: true, line: "Rion! Zyla! Who is your fox-eared friend? Take this lantern charm and follow the cobbled plaza past Mr. Tolk's stall!" },
-            { tx: 10, ty: 7, id: "tolk", name: "Mr. Tolk", color: "#5e8c61", line: "Watch out by the east canal! A mysterious hatted man in a red scarf is sweeping the plaza with his amber lantern!" }
+            { tx: 3, ty: 1, id: "henry", name: "Henry", color: "#8c6d4f", heals: true, line: "Rion! Zyla! Quill! My old sloop The North Star is moored right at the wooden dock! Walk up to it (or press Space) to set sail across Dahl Harbor!" },
+            { tx: 16, ty: 7, id: "tolk", name: "Mr. Tolk", color: "#5e8c61", line: "Watch the harbor waters! The Red-Scarfed Man launched a dark crimson corsair boat south of here — sail around it or stun it with Orion's Pulse!" }
           ],
           enemies: [
-            { tx: 8, ty: 14, dx: 1, dy: 0, range: 3.5, speed: 90, kind: "beetle" },
-            { tx: 14, ty: 5, dx: 0, dy: 1, range: 2.5, speed: 85, kind: "beetle" }
+            { tx: 20, ty: 6, dx: 1, dy: 0, range: 2.2, speed: 85, kind: "beetle" }
           ],
           rivals: [
-            { tx: 20, ty: 10, dx: 0, dy: 1, range: 3.2, speed: 95, vision: 155 }
+            { tx: 20, ty: 10, dx: 0, dy: 1, range: 2.4, speed: 92, vision: 145 }
           ]
         },
 
         {
-          day: 2, title: "Technicolor Whispering Forest", biome: "forest",
-          riddle: "\"Step onto the giant glowing mushrooms to soar high above the Whispering Forest rivers and meet sweet-hearted Mango!\"",
-          quillNote: "Quill's Journal Entry #2: BOING!! Stepping on a giant mushroom launches you RIGHT OVER the river! And Mango smells like ripe fruit!!",
-          page: { title: "Parents' Journal — Page II", text: "The creatures of Helix aren't monsters at all — befriend Mango and the Blume Snails, and the forest canopy itself will carry you forward." },
+          day: 2, title: "Whispering Forest & Emerald River", biome: "forest",
+          riddle: "\"Sail the winding Emerald River in your forest skiff or bound off giant red mushrooms to visit Mango and cross the lily-lit bay!\"",
+          quillNote: "Quill's Journal Entry #2: You can sail straight down the Emerald River OR bounce right over it on giant mushrooms! Mango waved at our ship!!",
+          page: { title: "Parents' Journal — Page II", text: "The creatures of Helix aren't monsters at all — sail peacefully alongside the Blume Snails and Mango, and the emerald river will guide you." },
           map: [
             "############################",
-            "#P...*...~~.....n...*...J..#",
-            "#.....B..~~..B....####.....#",
-            "#...*....~~.......#..#..*..#",
-            "#####....~~..###..#..#.....#",
-            "#..n..#..~~..#.#.....#..####",
-            "#.....#..~~..#.#####.C.....#",
-            "#..*..S..MM..#.....#....*..#",
-            "#.....#..MM..#..K..#..n....#",
-            "####..#..~~..#.....#.......#",
-            "#..*.....~~..###.###..######",
-            "#....###.~~......*....~~...#",
-            "#..n.#.#.~~..B..~~..B.~~.*.#",
-            "#....#.#.~~.....~~....~~...#",
-            "#..*...#.~~..*..~~..n.~~...#",
-            "#####..#.~~.....~~....MM.S.#",
-            "#...B..#.~~..####.....MM...#",
-            "#......*.....#..*.....~~.G.#",
+            "#P...*.D~~~~~~~....n..*..J.#",
+            "#....B.D~~~~~~~.B...####...#",
+            "#..*...~~~~~~~~.....#..#.*.#",
+            "#####..~~~*~~~~.###.#..#...#",
+            "#..n..D~~~~~~~~.#.#....#.###",
+            "#.....D~~~~~~~~.#.####.C...#",
+            "#..*..S.MMMMMMM.#....#...*.#",
+            "#.....#.~~~~~~~.#..K.#..n..#",
+            "####..#.~~~~~~~.#....#.....#",
+            "#..*....~~~~~~~.###.##.#####",
+            "#...###.~~~~~~~....*..D~~~~#",
+            "#..n#.#.~~~*~~~.B..B..D~~~~#",
+            "#...#.#.~~~~~~~.......~~~~~#",
+            "#..*..#.~~~~~~~.*..n..~~~~~#",
+            "#####.#.~~~~~~~.......MM.S.#",
+            "#..B..D.~~~~~~~D###...MM...#",
+            "#.....*~~~~~~~~~..*..D~~~G.#",
             "############################"
           ],
+          ships: [
+            { tx: 8, ty: 1, name: "Lily Skiff", hull: "#59703b", sail: "#e6fff7" },
+            { tx: 24, ty: 11, name: "River Reed", hull: "#6b4b2b", sail: "#fff6dc" }
+          ],
+          ambientShips: [
+            { tx: 12, ty: 12, dx: 0, dy: 1, range: 2.6, speed: 55, hull: "#594335", sail: "#d8f7ec" }
+          ],
+          rivalShips: [
+            { tx: 11, ty: 5, dx: 0, dy: 1, range: 2.4, speed: 80, vision: 145 }
+          ],
           npcs: [
-            { tx: 3, ty: 6, id: "mango", name: "Mango", color: "#f5a642", heals: true, line: "Bloop-chirp! *Mango tosses a glowing forest mango — Hearts restored!* Walk onto any giant red Mushroom to launch right across the river!" }
+            { tx: 3, ty: 6, id: "mango", name: "Mango", color: "#f5a642", heals: true, line: "Bloop-chirp! *Mango tosses a glowing forest mango — Hearts restored!* Sail down the Emerald River from the dock OR bounce across on the giant mushrooms!" }
           ],
           enemies: [
-            { tx: 14, ty: 3, dx: 1, dy: 0, range: 3, speed: 95, kind: "beetle" },
-            { tx: 22, ty: 8, dx: 0, dy: 1, range: 2.5, speed: 98, kind: "beetle" }
+            { tx: 17, ty: 3, dx: 1, dy: 0, range: 2.5, speed: 92, kind: "beetle" },
+            { tx: 22, ty: 8, dx: 0, dy: 1, range: 2.0, speed: 95, kind: "beetle" }
           ],
           rivals: [
-            { tx: 14, ty: 15, dx: 1, dy: 0, range: 3.5, speed: 100, vision: 160 }
+            { tx: 18, ty: 14, dx: 1, dy: 0, range: 2.5, speed: 98, vision: 150 }
           ]
         },
 
         {
-          day: 3, title: "Twisting Bioluminescent Caves", biome: "caves",
-          riddle: "\"Through glowing crystal tunnels beneath Helix, follow Globet's echoes and shimmer across the subterranean lake.\"",
-          quillNote: "Quill's Journal Entry #3: Cave bats swoop everywhere! Tip: Orion's Journal Pulse freezes them, and my Spiral Blink zips right past!",
-          page: { title: "Parents' Journal — Page III", text: "The underground rivers mirror the constellations above Helix. Every Blume Snail carries a spark of Silver Moon dust inside its shell." },
+          day: 3, title: "Bioluminescent Cavern Sea", biome: "caves",
+          riddle: "\"Launch a lantern boat across Helix's glowing subterranean sea, weave between crystal islands, and follow Globet's echoes!\"",
+          quillNote: "Quill's Journal Entry #3: An underground ocean!! The water glows bright cyan underneath our boat — watch out for the Red-Scarfed Man's cavern cutter!",
+          page: { title: "Parents' Journal — Page III", text: "The subterranean lakes mirror the constellations above Helix. Sail with a glowing Blume Snail at the bow and no cavern can hide its secrets." },
           map: [
             "############################",
             "#P...*...#.....n...*.....J.#",
@@ -930,38 +950,47 @@
             "#..#..#.....#...#..#...#.*.#",
             "#..#..####..#.*.#..#...#...#",
             "#..*.....#..#...C..#..n....#",
-            "#######..#..#####..#####...#",
-            "#..n..#..*..........*..#...#",
-            "#.....####..~~~~~..###.#...#",
-            "#..K..S..M..~~~~~..#.#.#...#",
-            "#.....#..M..~~~~~..#.#...* #",
-            "####..#..M..~~*~~..#.####..#",
-            "#..*..#..B..~~~~~..#....#..#",
-            "#.....#.....~~~~~..#..n.#..#",
-            "#..#..######..MM.S.#....#..#",
-            "#..#....*.....MM...#..###..#",
-            "#..n....###...~~...*....*..#",
-            "#.......#.#...~~......B..G.#",
+            "#######..D..#####..#####...#",
+            "#..n..#..D~~~~~~~..*...#...#",
+            "#.....###~~~~~~~~~~###.#...#",
+            "#..K..S.M~~~~~~~~~~#.#.#...#",
+            "#.....#.M~~~~*~~~~~#.#...*.#",
+            "####..#.M~~~~~~~~~~#.####..#",
+            "#..*..#.D~~~~~~~~~~D....#..#",
+            "#.....#..~~~~~~~~~~#..n.#..#",
+            "#..#..###~~~~~~~~~~#....#..#",
+            "#..#...*.~~~MM.S~~~#..###..#",
+            "#..n...#.~~~MM..~~~*....*..#",
+            "#......D~~~~~~~....D..B..G.#",
             "############################"
           ],
+          ships: [
+            { tx: 10, ty: 7, name: "Glow Lantern", hull: "#3a5678", sail: "#bdf7ff" },
+            { tx: 9, ty: 17, name: "Crystal Skiff", hull: "#3a5678", sail: "#fff6dc" }
+          ],
+          ambientShips: [
+            { tx: 15, ty: 10, dx: 1, dy: 0, range: 2.2, speed: 54, hull: "#4c627d", sail: "#d9ecff" }
+          ],
+          rivalShips: [
+            { tx: 13, ty: 13, dx: 1, dy: 0, range: 2.8, speed: 86, vision: 150 }
+          ],
           npcs: [
-            { tx: 4, ty: 5, id: "globet", name: "Globet", color: "#5ec2b7", heals: true, line: "Wub-wub! *Globet hands you a glowing crystal berry — Hearts restored!* Hit the Silver Moon switches (or use Orion's Pulse) to cross the lake!" }
+            { tx: 4, ty: 5, id: "globet", name: "Globet", color: "#5ec2b7", heals: true, line: "Wub-wub! *Globet hands you a glowing crystal berry — Hearts restored!* Board the Glow Lantern boat at the cavern pier to sail the underground sea!" }
           ],
           enemies: [
-            { tx: 12, ty: 7, dx: 1, dy: 0, range: 4, speed: 105, kind: "bat" },
-            { tx: 22, ty: 13, dx: 0, dy: 1, range: 2.5, speed: 100, kind: "beetle" },
-            { tx: 6, ty: 16, dx: 1, dy: 0, range: 3, speed: 108, kind: "bat" }
+            { tx: 22, ty: 13, dx: 0, dy: 1, range: 2.2, speed: 98, kind: "beetle" },
+            { tx: 5, ty: 16, dx: 0, dy: 1, range: 1.5, speed: 95, kind: "bat" }
           ],
           rivals: [
-            { tx: 20, ty: 16, dx: 1, dy: 0, range: 3.2, speed: 108, vision: 165 }
+            { tx: 21, ty: 16, dx: 1, dy: 0, range: 2.5, speed: 102, vision: 150 }
           ]
         },
 
         {
-          day: 4, title: "Ruins of Julia Verne's Observatory", biome: "ruins",
-          riddle: "\"Inside Dr. Julia Verne's grand brass courtyard, outsmart twin Red-Scarfed patrols and unlock the ancient star gallery.\"",
-          quillNote: "Quill's Journal Entry #4: Fancy gold hallways! Use the alcoves and pillars to dodge the Red-Scarfed Man's lantern cones!",
-          page: { title: "Parents' Journal — Page IV", text: "Scientist Julia Verne proved the Moonlit Spiral isn't just a myth — it is a living compass forged from courage, wonder, and found family." },
+          day: 4, title: "Flooded Ruins of Julia Verne", biome: "ruins",
+          riddle: "\"Sail Dr. Julia Verne's brass-trimmed cutter across the sunken observatory moat and dock at the grand star gallery!\"",
+          quillNote: "Quill's Journal Entry #4: Dr. Verne built a whole flooded courtyard with brass piers! Sailing past those marble columns feels SO epic!",
+          page: { title: "Parents' Journal — Page IV", text: "Scientist Julia Verne engineered brass cutters able to glide over both moonlit tides and sunken temple basins." },
           map: [
             "############################",
             "#P...*...#.....*.....#...J.#",
@@ -970,76 +999,95 @@
             "#..###...#..##...##..C.....#",
             "#....n...#.....*.....#..####",
             "#####.######..###.####.....#",
-            "#..*.......#..#.#....#..n..#",
-            "#....####..#..#.#.S..M.....#",
-            "#..K.#..#..*..#.#....M..*..#",
-            "#....#..#..#..###....M.....#",
-            "###..####..#.........###.###",
-            "#....*.....#..~~~~~..#.....#",
-            "#..n...###.#..~~~~~..#..*..#",
-            "#......#.#.#..~~*~~..#.....#",
-            "#####..#.#.B..~~~~~..B..n..#",
-            "#..*..........~~~~~........#",
-            "#.......*.....#####.....G..#",
+            "#..*......D#..#.#....#..n..#",
+            "#....###..D~~~#.#.S..M.....#",
+            "#..K.#.#..~~~~#.#....M..*..#",
+            "#....#.#..~~~~###....M.....#",
+            "###..###..~~~~~~~~~~~###.###",
+            "#....*...D~~~~~~~~~~~D.....#",
+            "#..n..##.#~~~~~~~~~~~#..*..#",
+            "#.....##.#~~~~~*~~~~~#.....#",
+            "#####.##.B~~~~~~~~~~~B..n..#",
+            "#..*......~~~~~~~~~~~......#",
+            "#.......*D~~~~~~~~~~~D..G..#",
             "############################"
           ],
+          ships: [
+            { tx: 11, ty: 8, name: "Verne Cutter", hull: "#8f6a2e", sail: "#fae8b4" },
+            { tx: 19, ty: 12, name: "Astrolabe", hull: "#7d5b28", sail: "#fff6dc" }
+          ],
+          ambientShips: [
+            { tx: 15, ty: 16, dx: 1, dy: 0, range: 3.0, speed: 58, hull: "#69553b", sail: "#f5edd9" }
+          ],
+          rivalShips: [
+            { tx: 15, ty: 13, dx: 1, dy: 0, range: 3.2, speed: 92, vision: 155 }
+          ],
           npcs: [
-            { tx: 6, ty: 1, id: "plaque", name: "Verne Plaque", color: "#b88b3b", heals: true, line: "\"Dedicated to Orion Theodorus Flynn, North Star of Helix. May his brass halls grant strength to all young seekers!\" (Hearts restored!)" }
+            { tx: 6, ty: 1, id: "plaque", name: "Verne Plaque", color: "#b88b3b", heals: true, line: "\"Dedicated to Orion Theodorus Flynn, North Star of Helix. Board the Verne Cutter at the central pier to sail the Flooded Observatory!\" (Hearts restored!)" }
           ],
           enemies: [
-            { tx: 14, ty: 5, dx: 1, dy: 0, range: 3.5, speed: 105, kind: "beetle" },
-            { tx: 5, ty: 16, dx: 1, dy: 0, range: 3.5, speed: 112, kind: "bat" }
+            { tx: 14, ty: 5, dx: 1, dy: 0, range: 3.0, speed: 100, kind: "beetle" },
+            { tx: 5, ty: 16, dx: 1, dy: 0, range: 2.5, speed: 105, kind: "bat" }
           ],
           rivals: [
-            { tx: 15, ty: 11, dx: 1, dy: 0, range: 3.5, speed: 112, vision: 165 },
-            { tx: 24, ty: 14, dx: 0, dy: 1, range: 2.8, speed: 112, vision: 160 }
+            { tx: 24, ty: 14, dx: 0, dy: 1, range: 2.4, speed: 105, vision: 155 }
           ]
         },
 
         {
-          day: 5, title: "The Mountainous Spires", biome: "spires",
-          riddle: "\"High above the clouds of Helix, bound across floating stone peaks with wind-mushrooms and starlight bridges!\"",
-          quillNote: "Quill's Journal Entry #5: DON'T LOOK DOWN!! Actually wait — this whole game IS looking down! Good thing these cloud bridges hold us!",
-          page: { title: "Parents' Journal — Page V", text: "Beyond the Mountainous Spires stands the Heart of the Moonlit Spiral. Trust Zyla's bold spirit, Quill's wild spark, and your own courage, Rion." },
+          day: 5, title: "Mountainous Spires & Sky-Sea", biome: "spires",
+          riddle: "\"Launch a sky-galleon across the twin alpine straits between the Mountainous Spires, weaving past cloud-peaks and corsair patrols!\"",
+          quillNote: "Quill's Journal Entry #5: SAILING IN THE CLOUDS!! Two giant blue mountain straits with ships waiting right at the stone docks!",
+          page: { title: "Parents' Journal — Page V", text: "High above Helix, alpine reservoirs form gleaming sky-straits connecting the Mountainous Spires to the Spiral Sea." },
           map: [
             "############################",
-            "#P..*...~~~.....n....~~~.J.#",
-            "#....B..~~~..B.....*.~~~...#",
-            "#..*....~~~....###...~~~.*.#",
-            "~~~~....~~~....#.#...~~~...#",
-            "~~~~.S..MMM....#.#...MMM.S.#",
-            "~~~~....~~~..*.###...~~~...#",
-            "#..n....~~~..........~~~...#",
-            "#....###~~~..K....*..~~~.n.#",
-            "#.*..#.#~~~....###...~~~...#",
-            "#....###~~~..n.#.#...~~~...#",
-            "~~~.....~~~....###...~~~...#",
-            "~~~.B...~~~..*.......~~~.*.#",
-            "~~~.....~~~..######..~~~...#",
-            "~~~..*..~~~..#....#..~~~...#",
-            "~~~.....MMM.S#..n.#..MMM.S.#",
-            "#..n....~~~..#.*..#..~~~...#",
-            "#....*.......#....*....B.G.#",
+            "#P..*..D~~~~.....n...D~~~J.#",
+            "#....B.D~~~~.B.....*.D~~~..#",
+            "#..*...~~~~~...###...~~~~*.#",
+            "~~~~...~~~~~...#.#...~~~~..#",
+            "~~~~.S.MMMMM...#.#...MMMM.S#",
+            "~~~~...~~~~~.*.###...~~~~..#",
+            "#..n...~~~~~.........~~~~..#",
+            "#...###~~~~~D.K...*.D~~~~n.#",
+            "#.*.#.#~~~~~...###...~~~~..#",
+            "#...###~~~~~n..#.#...~~~~..#",
+            "~~~....~~~~~...###...~~~~..#",
+            "~~~.B..~~~~~.*.......~~~~*.#",
+            "~~~....~~~~~..#####..~~~~..#",
+            "~~~..*.~~~~~..#...#..~~~~..#",
+            "~~~....MMMMMS.#.n.#..MMMM.S#",
+            "#..n..D~~~~~..#.*.#..~~~~..#",
+            "#....*D~~~~~D.#...*.D~~~BG.#",
             "############################"
           ],
+          ships: [
+            { tx: 8, ty: 1, name: "Cloud Sloop", hull: "#4c6c94", sail: "#eef6ff" },
+            { tx: 22, ty: 8, name: "Windrunner", hull: "#7a5330", sail: "#fff6dc" }
+          ],
+          ambientShips: [
+            { tx: 10, ty: 12, dx: 0, dy: 1, range: 3.0, speed: 60, hull: "#526a87", sail: "#d9ecff" }
+          ],
+          rivalShips: [
+            { tx: 9, ty: 7, dx: 0, dy: 1, range: 2.8, speed: 94, vision: 155 },
+            { tx: 23, ty: 11, dx: 0, dy: 1, range: 2.8, speed: 94, vision: 150 }
+          ],
           npcs: [
-            { tx: 2, ty: 7, id: "mango", name: "Mango", color: "#f5a642", heals: true, line: "Chirp-bloop! *Mango climbed all the way up the Mountainous Spires with warm snacks — Hearts restored!* Leap over the cloud chasms with mushrooms or Moon Bridges!" }
+            { tx: 2, ty: 7, id: "mango", name: "Mango", color: "#f5a642", heals: true, line: "Chirp-bloop! *Mango brought a picnic basket to the mountain harbor — Hearts restored!* Sail the Cloud Sloop right through the alpine straits!" }
           ],
           enemies: [
-            { tx: 15, ty: 7, dx: 1, dy: 0, range: 3.5, speed: 115, kind: "bat" },
-            { tx: 16, ty: 12, dx: 1, dy: 0, range: 3, speed: 112, kind: "beetle" }
+            { tx: 15, ty: 7, dx: 1, dy: 0, range: 2.8, speed: 108, kind: "bat" },
+            { tx: 16, ty: 12, dx: 1, dy: 0, range: 2.5, speed: 105, kind: "beetle" }
           ],
           rivals: [
-            { tx: 15, ty: 17, dx: 1, dy: 0, range: 3.5, speed: 118, vision: 165 },
-            { tx: 25, ty: 10, dx: 0, dy: 1, range: 3.2, speed: 115, vision: 155 }
+            { tx: 16, ty: 17, dx: 1, dy: 0, range: 2.5, speed: 108, vision: 155 }
           ]
         },
 
         {
-          day: 6, title: "Heart of The Moonlit Spiral", biome: "spiral",
-          riddle: "\"At the grand concentric sanctuary of Helix, ignite the THREE Spiral Pedestals — Past, Present, and Future — to open the gateway to Orion Flynn's Vault!\"",
-          quillNote: "Quill's Entry #6: A giant real-life spiral maze from above!! Light Past (1), Present (2), and Future (3) — watch the mini-map in the corner!",
-          page: { title: "Orion T. Flynn's Final Note", text: "The greatest treasure of Helix isn't locked inside a chest — it is the light we kindle together when we dare to explore again!" },
+          day: 6, title: "Heart of The Moonlit Spiral Sea", biome: "spiral",
+          riddle: "\"Sail the shimmering Spiral Sea encircling the central Present Isle! Ignite Past, Present, and Future to open the route to Orion Flynn's Astral Vault!\"",
+          quillNote: "Quill's Entry #6: A giant Spiral Ocean wrapping around the center island!! Sail right up to Present Isle or cross via Moon Bridges!",
+          page: { title: "Orion T. Flynn's Final Note", text: "The greatest treasure of Helix isn't locked inside a chest — it is the voyage we share when we hoist our sails together!" },
           pedestalsRequired: 3,
           pedestalLabels: { "1": "Past", "2": "Present", "3": "Future" },
           map: [
@@ -1048,75 +1096,92 @@
             "#..#######..#..*.*..#..##..#",
             "#..#..n..#..#.......#..#...#",
             "#..#.....C..###...###..#.*.#",
-            "#..#..*..#.....*.......#...#",
-            "#..#####.###..~~~~~..###...#",
-            "#......#...S..MM*MM..#..n..#",
-            "####...#...#..~~M~~..#.....#",
-            "#..*...#.K.#..~~2~~..#..####",
-            "#..n...#...#..~~M~~..#.....#",
-            "#......#.###..MM.MM..###...#",
-            "###..###.....S~~~~~....C...#",
-            "#....*....####~~~~~####....#",
-            "#..####...#...*...*...#..n.#",
+            "#..#..*..#....D.*.D....#...#",
+            "#..#####.###~~~~~~~~~###...#",
+            "#......#...SMMM~~~MMM#..n..#",
+            "####...#...#~~~.D.~~~#.....#",
+            "#..*...#.K.D~~~.2.~~~D..####",
+            "#..n...#...#~~~.D.~~~#.....#",
+            "#......#.###MMM~~~MMM###...#",
+            "###..###....S~~~~~~~~..C...#",
+            "#....*....##~~~~~~~~~##....#",
+            "#..####...#D..*...*..D#..n.#",
             "#..#..#...#..B..~..B..#....#",
             "#..#..n...#.....~.....#..3.#",
             "#..*......*.....~.*......G.#",
             "############################"
           ],
+          ships: [
+            { tx: 13, ty: 6, name: "Moonlit Sloop", hull: "#426691", sail: "#fff6dc" },
+            { tx: 19, ty: 12, name: "Helix Star", hull: "#7d532b", sail: "#b8fff0" }
+          ],
+          ambientShips: [
+            { tx: 16, ty: 12, dx: 1, dy: 0, range: 2.0, speed: 55, hull: "#594335", sail: "#e6d8bd" }
+          ],
+          rivalShips: [
+            { tx: 19, ty: 8, dx: 0, dy: 1, range: 2.2, speed: 96, vision: 150 }
+          ],
           npcs: [
-            { tx: 5, ty: 1, id: "globet", name: "Mango & Globet", color: "#f5a642", heals: true, line: "Bloop-wub! *Both critters cheer and top up your Hearts!* Ignite Past, Present (in the glowing spiral center!), and Future to unlock the Gate!" }
+            { tx: 5, ty: 1, id: "globet", name: "Mango & Globet", color: "#f5a642", heals: true, line: "Bloop-wub! *Both critters cheer and top up your Hearts!* Sail the Spiral Sea to reach Present Isle (2), plus light Past (1) and Future (3)!" }
           ],
           enemies: [
-            { tx: 14, ty: 5, dx: 1, dy: 0, range: 4, speed: 112, kind: "bat" },
-            { tx: 6, ty: 17, dx: 1, dy: 0, range: 3.5, speed: 112, kind: "beetle" },
-            { tx: 23, ty: 8, dx: 0, dy: 1, range: 3, speed: 115, kind: "bat" }
+            { tx: 6, ty: 17, dx: 1, dy: 0, range: 3.0, speed: 106, kind: "beetle" },
+            { tx: 23, ty: 8, dx: 0, dy: 1, range: 2.4, speed: 108, kind: "bat" }
           ],
           rivals: [
-            { tx: 14, ty: 14, dx: 1, dy: 0, range: 3.5, speed: 120, vision: 165 },
-            { tx: 24, ty: 15, dx: 0, dy: 1, range: 2.2, speed: 118, vision: 155 }
+            { tx: 15, ty: 14, dx: 1, dy: 0, range: 2.5, speed: 112, vision: 155 }
           ]
         },
 
         {
-          day: 7, title: "Astral Vault of Orion Flynn", biome: "vault",
-          riddle: "\"Beneath the Seventh-Night Silver Eclipse, traverse Orion T. Flynn's celestial sky-vault and ignite Courage, Wonder, and Family to complete the Moonlit Spiral!\"",
-          quillNote: "Quill's Grand Finale Entry: LEVEL SEVEN!! A gleaming golden star-vault floating right beneath the Silver Moon! Let's light all 3 Astral Pedestals!",
-          page: { title: "Orion T. Flynn's Secret Compass", text: "Seven nights beneath the Silver Moon! To whoever unlocks my Astral Vault: keep Helix's stories alive, treasure your companions, and never stop looking up." },
+          day: 7, title: "Astral Vault & Starlight Sea", biome: "vault",
+          riddle: "\"Board Orion T. Flynn's Golden Star-Ship on the Seventh-Night Silver Eclipse! Sail the Starlight Sea to ignite Courage, Wonder, and Family!\"",
+          quillNote: "Quill's Grand Finale Entry: LEVEL SEVEN!! Orion T. Flynn's own GOLDEN STAR-SHIP is moored right beside Henry's dock! Hoist the sails!!",
+          page: { title: "Orion T. Flynn's Secret Compass", text: "Seven nights beneath the Silver Moon! My Golden Star-Ship is yours now — keep sailing Helix's horizons and never stop looking up." },
           pedestalsRequired: 3,
           pedestalLabels: { "1": "Courage", "2": "Wonder", "3": "Family" },
           map: [
             "############################",
-            "#P..*...~~~..1..*..~~~...J.#",
-            "#....B..~~~....n...~~~..*..#",
-            "#.*.....~~~..####..~~~.....#",
-            "#####...~~~..#..#..~~~..####",
-            "#..n..S.MMM..#..#..MMM.S...#",
-            "#.....#.~~~..#..C..~~~.#.n.#",
-            "#..*..#.~~~........~~~.#...#",
-            "###...#.~~~~..**..~~~~.#.*.#",
-            "#..K..#.~~~~..2...~~~~.#...#",
-            "#.....#.~~~~..**..~~~~.#.###",
-            "#..*..#.~~~...MM...~~~.#...#",
-            "#####.#.~~~..S..S..~~~.#.n.#",
-            "#..n....~~~........~~~.....#",
-            "#.....B.~~~..####..~~~.B...#",
-            "#..*....~~~..#..#..~~~...3.#",
-            "#####...MMM.S#..#..MMM.....#",
-            "#....*..~~~....*...~~~..G..#",
+            "#P..*..D~~~~.1..*..D~~~..J.#",
+            "#....B.D~~~~...n...D~~~..*.#",
+            "#.*....~~~~~..###..~~~~....#",
+            "#####..~~~~~..#.#..~~~~.####",
+            "#..n..SMMMMM..#.#..MMMM.S..#",
+            "#.....#~~~~~..#.C..~~~~#.n.#",
+            "#..*..#~~~~~.......~~~~#...#",
+            "###...#~~~~~..*.*..~~~~#.*.#",
+            "#..K..D~~~~~D..2..D~~~~D...#",
+            "#.....#~~~~~..*.*..~~~~#####",
+            "#..*..#~~~~~..MMM..~~~~#...#",
+            "#####.#~~~~~..S.S..~~~~#.n.#",
+            "#..n...~~~~~.......~~~~....#",
+            "#....B.~~~~~..###..~~~~.B..#",
+            "#..*...~~~~~..#.#..~~~~..3.#",
+            "#####..MMMMMS.#.#..MMMM....#",
+            "#....*D~~~~~D..*..D~~~~..G.#",
             "############################"
           ],
+          ships: [
+            { tx: 8, ty: 1, name: "Golden Star", hull: "#c28f2e", sail: "#fff6cc" },
+            { tx: 20, ty: 1, name: "Silver Eclipse", hull: "#597aa3", sail: "#d9ecff" }
+          ],
+          ambientShips: [
+            { tx: 10, ty: 14, dx: 0, dy: 1, range: 2.2, speed: 58, hull: "#9c742b", sail: "#fff6dc" }
+          ],
+          rivalShips: [
+            { tx: 9, ty: 8, dx: 0, dy: 1, range: 3.0, speed: 98, vision: 155 },
+            { tx: 21, ty: 10, dx: 0, dy: 1, range: 3.0, speed: 98, vision: 155 }
+          ],
           npcs: [
-            { tx: 3, ty: 2, id: "henry", name: "Henry", color: "#8c6d4f", heals: true, line: "I followed your Blume Snail trail all the way to the Seventh-Night Astral Vault! Ignite Courage, Wonder, and Family — your parents would be so proud, Rion!" },
-            { tx: 14, ty: 13, id: "mango", name: "Mango & Globet", color: "#f5a642", heals: true, line: "Bloop-wub!! *They toss a radiant star-mango — Hearts restored!* One final push to the Grand Astral Gate!" }
+            { tx: 3, ty: 2, id: "henry", name: "Henry", color: "#8c6d4f", heals: true, line: "Rion! Orion T. Flynn's Golden Star-Ship is waiting right at this pier! Sail the Starlight Sea to ignite Courage, Wonder, and Family!" },
+            { tx: 14, ty: 13, id: "mango", name: "Mango & Globet", color: "#f5a642", heals: true, line: "Bloop-wub!! *They toss a radiant star-mango — Hearts restored!* Sail straight east or north to finish the grand voyage!" }
           ],
           enemies: [
-            { tx: 14, ty: 7, dx: 1, dy: 0, range: 3.5, speed: 118, kind: "bat" },
-            { tx: 24, ty: 8, dx: 0, dy: 1, range: 2.5, speed: 115, kind: "beetle" },
-            { tx: 5, ty: 14, dx: 1, dy: 0, range: 2.5, speed: 118, kind: "bat" }
+            { tx: 14, ty: 7, dx: 1, dy: 0, range: 2.8, speed: 112, kind: "bat" },
+            { tx: 25, ty: 7, dx: 0, dy: 1, range: 1.8, speed: 108, kind: "beetle" }
           ],
           rivals: [
-            { tx: 14, ty: 17, dx: 1, dy: 0, range: 3.2, speed: 124, vision: 165 },
-            { tx: 24, ty: 15, dx: 0, dy: 1, range: 2.4, speed: 122, vision: 160 }
+            { tx: 15, ty: 17, dx: 1, dy: 0, range: 2.2, speed: 112, vision: 150 }
           ]
         }
       ];
@@ -1336,8 +1401,16 @@
             const cx = (c + 0.5) * TILE, cy = (r + 0.5) * TILE;
             if (ch === "P") { spawn = { x: cx, y: cy }; grid[r][c] = "."; }
             else if (ch === "G") { goal = { x: cx, y: cy }; grid[r][c] = "."; }
-            else if (ch === "n") { snails.push({ x: cx, y: cy, collected: false, bob: Math.random() * 6 }); grid[r][c] = "."; }
-            else if (ch === "*") { shards.push({ x: cx, y: cy, collected: false, bob: Math.random() * 6 }); grid[r][c] = "."; }
+            else if (ch === "n") {
+              snails.push({ x: cx, y: cy, collected: false, bob: Math.random() * 6 });
+              const waterAdj = (grid[r][c - 1] === "~" && grid[r][c + 1] === "~");
+              grid[r][c] = waterAdj ? "~" : ".";
+            }
+            else if (ch === "*") {
+              shards.push({ x: cx, y: cy, collected: false, bob: Math.random() * 6 });
+              const waterAdj = (grid[r][c - 1] === "~" && grid[r][c + 1] === "~") || (r > 0 && r < rows - 1 && grid[r - 1][c] === "~" && grid[r + 1][c] === "~");
+              grid[r][c] = waterAdj ? "~" : ".";
+            }
             else if (ch === "J") {
               pages.push({ x: cx, y: cy, id: `day${def.day}_p0`, title: def.page.title, text: def.page.text, collected: false });
               grid[r][c] = ".";
@@ -1365,13 +1438,31 @@
           x: (r.tx + 0.5) * TILE, y: (r.ty + 0.5) * TILE,
           dir: 1, stunTimer: 0
         }));
+        const ships = (def.ships || []).map(s => ({
+          ...s,
+          x: (s.tx + 0.5) * TILE, y: (s.ty + 0.5) * TILE,
+          ang: 0, speed: 0, wakeTimer: 0
+        }));
+        const ambientShips = (def.ambientShips || []).map(s => ({
+          ...s,
+          baseX: (s.tx + 0.5) * TILE, baseY: (s.ty + 0.5) * TILE,
+          x: (s.tx + 0.5) * TILE, y: (s.ty + 0.5) * TILE,
+          dir: 1, ang: Math.atan2(s.dy, s.dx), wakeTimer: 0
+        }));
+        const rivalShips = (def.rivalShips || []).map(r => ({
+          ...r,
+          baseX: (r.tx + 0.5) * TILE, baseY: (r.ty + 0.5) * TILE,
+          x: (r.tx + 0.5) * TILE, y: (r.ty + 0.5) * TILE,
+          dir: 1, ang: Math.atan2(r.dy, r.dx), stunTimer: 0, wakeTimer: 0
+        }));
 
         gameState.level = {
           day: def.day, title: def.title, biome: def.biome,
           riddle: def.riddle, quillNote: def.quillNote,
           pedestalsRequired: def.pedestalsRequired || 0,
           rows, cols, width: cols * TILE, height: rows * TILE,
-          grid, spawn, goal, snails, shards, pages, checkpoints, moonSwitches, pedestals, npcs, enemies, rivals
+          grid, spawn, goal, snails, shards, pages, checkpoints, moonSwitches, pedestals,
+          npcs, enemies, rivals, ships, ambientShips, rivalShips
         };
 
         gameState.snailsCollected = 0;
@@ -1389,6 +1480,7 @@
           fx: 1, fy: 0, radius: 14,
           hp: hero.maxHp, maxHp: hero.maxHp,
           invuln: 0, abilityCd: 0, dashTimer: 0, dashDx: 1, dashDy: 0,
+          boat: null, boatCooldown: 0,
           lastSafeX: spawn.x, lastSafeY: spawn.y,
           checkpoint: { x: spawn.x, y: spawn.y }
         };
@@ -1567,7 +1659,7 @@
       }
 
       function getTileAt(lvl, tx, ty) {
-        if (ty < 0 || ty >= lvl.rows || tx < 0 || tx >= lvl.cols) return "#";
+        if (!Number.isFinite(tx) || !Number.isFinite(ty) || ty < 0 || ty >= lvl.rows || tx < 0 || tx >= lvl.cols) return "#";
         return lvl.grid[ty][tx];
       }
 
@@ -1589,6 +1681,34 @@
           if (isSolidTile(getTileAt(lvl, tx, ty), allowWater, allowCracked)) return false;
         }
         return true;
+      }
+
+      function canShipOccupy(lvl, x, y, r = 16) {
+        const pts = [[x - r, y - r], [x + r, y - r], [x - r, y + r], [x + r, y + r]];
+        for (const [px, py] of pts) {
+          const ch = getTileAt(lvl, Math.floor(px / TILE), Math.floor(py / TILE));
+          if (ch !== "~" && ch !== "M") return false;
+        }
+        return true;
+      }
+
+      function findNearestShoreSpot(lvl, x, y, fx = 0, fy = 0) {
+        // Prefer the direction the player is steering toward, then check surrounding ring!
+        const dirs = [
+          [fx, fy], [1, 0], [-1, 0], [0, 1], [0, -1],
+          [0.7, 0.7], [-0.7, 0.7], [0.7, -0.7], [-0.7, -0.7]
+        ];
+        for (const dist of [36, 48, 60]) {
+          for (const [dx, dy] of dirs) {
+            if (!Number.isFinite(dx) || !Number.isFinite(dy) || Math.hypot(dx, dy) < 0.1) continue;
+            const nx = x + dx * dist, ny = y + dy * dist;
+            const ch = getTileAt(lvl, Math.floor(nx / TILE), Math.floor(ny / TILE));
+            if ((ch === "." || ch === "D" || ch === "S" || ch === "K" || ch === "B") && canOccupy(lvl, nx, ny, 13, false, false)) {
+              return { x: nx, y: ny };
+            }
+          }
+        }
+        return null;
       }
 
       function ignitePedestal(ped) {
@@ -1636,6 +1756,7 @@
           spawnBurst(p.x, p.y, "#d9ecff", 18, 185);
           for (const e of lvl.enemies) if (Math.hypot(e.x - p.x, e.y - p.y) < 270) { e.stunTimer = 4.5; spawnBurst(e.x, e.y, "#d9ecff", 8, 90); }
           for (const r of lvl.rivals) if (Math.hypot(r.x - p.x, r.y - p.y) < 280) { r.stunTimer = 4.0; spawnBurst(r.x, r.y, "#f0c26b", 12, 110); }
+          for (const rs of lvl.rivalShips) if (Math.hypot(rs.x - p.x, rs.y - p.y) < 300) { rs.stunTimer = 4.5; spawnBurst(rs.x, rs.y, "#f0c26b", 14, 120); }
           for (const ped of lvl.pedestals) if (!ped.lit && Math.hypot(ped.x - p.x, ped.y - p.y) < 170) ignitePedestal(ped);
         } else if (hero.id === "zyla") {
           const sx = p.x + p.fx * 54, sy = p.y + p.fy * 54;
@@ -1644,9 +1765,11 @@
           spawnBurst(sx, sy, "#5bf0d4", 18, 160);
           for (const e of lvl.enemies) if (Math.hypot(e.x - sx, e.y - sy) < 220) { e.charmedTimer = 6.5; spawnBurst(e.x, e.y, "#5bf0d4", 10, 90); }
           for (const r of lvl.rivals) if (Math.hypot(r.x - sx, r.y - sy) < 190) r.stunTimer = 3.2;
+          for (const rs of lvl.rivalShips) if (Math.hypot(rs.x - sx, rs.y - sy) < 210) rs.stunTimer = 3.6;
           shatterNearbyCracked(lvl, sx, sy, 95);
         } else {
-          // Quill Spiral Blink: 8-directional phase-dash across chasms, lantern cones, and cracked stone barriers!
+          // Quill Spiral Blink: disembarks cleanly if on boat and phase-dashes in 8 directions!
+          if (p.boat) { p.boat = null; p.boatCooldown = 0.45; }
           p.dashTimer = 0.24;
           p.dashDx = p.fx; p.dashDy = p.fy;
           p.z = Math.max(p.z, 18); p.vz = 140;
@@ -1665,6 +1788,7 @@
         if (reason) showDialogue(HEROES[gameState.selectedHero].shortName, reason, 2.8);
         if (p.hp <= 0) {
           p.hp = p.maxHp;
+          p.boat = null; p.boatCooldown = 0.5;
           p.x = p.checkpoint.x; p.y = p.checkpoint.y;
           p.z = 0; p.vz = 0; p.leaping = false;
           showDialogue("Moonlit Lantern", "Back to the last Moonlit Lantern — let's try that again!", 3.2);
@@ -1672,8 +1796,22 @@
         updateHud();
       }
 
+      function spawnWake(x, y, ang) {
+        const bx = x - Math.cos(ang) * 20, by = y - Math.sin(ang) * 20;
+        const px = -Math.sin(ang), py = Math.cos(ang);
+        for (const side of [-1, 1]) {
+          gameState.particles.push({
+            x: bx + px * side * 6, y: by + py * side * 6,
+            vx: -Math.cos(ang) * 24 + px * side * 26,
+            vy: -Math.sin(ang) * 24 + py * side * 26,
+            r: 2.6 + Math.random() * 1.8, color: "rgba(220, 244, 255, 0.85)",
+            life: 0.48, maxLife: 0.48
+          });
+        }
+      }
+
       /* =========================================================
-         GAMEPLAY UPDATE (True Top-Down Bird's-Eye Physics)
+         GAMEPLAY UPDATE (True Top-Down Bird's-Eye + Sailing Physics)
       ========================================================= */
       function update(dt) {
         gameState.time += dt;
@@ -1690,6 +1828,7 @@
         if (gameState.moonPulseTimer > 0) gameState.moonPulseTimer = Math.max(0, gameState.moonPulseTimer - dt);
         if (p.invuln > 0) p.invuln = Math.max(0, p.invuln - dt);
         if (p.abilityCd > 0) p.abilityCd = Math.max(0, p.abilityCd - dt);
+        if (p.boatCooldown > 0) p.boatCooldown = Math.max(0, p.boatCooldown - dt);
 
         for (let i = gameState.pulseWaves.length - 1; i >= 0; i--) {
           const w = gameState.pulseWaves[i]; w.r += (w.maxR - w.r) * Math.min(1, dt * 9); w.life -= dt;
@@ -1702,16 +1841,8 @@
         }
 
         if (keys.abilityPressed) { keys.abilityPressed = false; triggerHeroAbility(); }
-        if (keys.hopPressed) {
-          keys.hopPressed = false;
-          if (p.z <= 0.5) {
-            p.vz = 320;
-            sfx.hop();
-            spawnBurst(p.x, p.y, "#d9ecff", 6, 80);
-          }
-        }
 
-        // 8-directional top-down movement
+        // 8-directional input
         let ix = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
         let iy = (keys.down ? 1 : 0) - (keys.up ? 1 : 0);
         const mag = Math.hypot(ix, iy);
@@ -1720,77 +1851,180 @@
           p.fx = ix; p.fy = iy;
         }
 
-        // Z-elevation arc (hop & mushroom launch!)
-        if (p.z > 0 || p.vz > 0) {
-          p.z += p.vz * dt;
-          p.vz -= 980 * dt;
-          if (p.z <= 0) {
-            p.z = 0; p.vz = 0; p.leaping = false; p.leapVx = 0; p.leapVy = 0;
+        // Check Space key: Board nearby Ship, Dock onto Shore, or Hop on land!
+        if (keys.hopPressed) {
+          keys.hopPressed = false;
+          if (p.boat) {
+            const land = findNearestShoreSpot(lvl, p.boat.x, p.boat.y, p.fx, p.fy);
+            if (land) {
+              p.boat = null; p.boatCooldown = 0.5;
+              p.x = land.x; p.y = land.y; p.z = 14; p.vz = 220;
+              sfx.hop(); spawnBurst(p.x, p.y, "#d9ecff", 10, 100);
+            } else {
+              showDialogue("Sailing", "Sail close to any wooden dock or shoreline, then press Space to step ashore!", 2.5);
+            }
+          } else {
+            // If standing next to a moored ship, board it!
+            const nearShip = p.boatCooldown <= 0 && lvl.ships.find(s => Math.hypot(s.x - p.x, s.y - p.y) < 62);
+            if (nearShip) {
+              p.boat = nearShip; p.boatCooldown = 0.45;
+              p.x = nearShip.x; p.y = nearShip.y; p.z = 0; p.vz = 0; p.leaping = false;
+              sfx.checkpoint(); spawnBurst(nearShip.x, nearShip.y, "#d9ecff", 14, 120);
+              showDialogue(nearShip.name, `All aboard ${nearShip.name}! Steer across the water — pull up to any dock or shore to disembark!`, 3.2);
+            } else if (p.z <= 0.5) {
+              p.vz = 320;
+              sfx.hop();
+              spawnBurst(p.x, p.y, "#d9ecff", 6, 80);
+            }
           }
         }
 
-        const airborne = p.z > 6 || p.dashTimer > 0;
-        let moveVx = 0, moveVy = 0;
-
-        if (p.dashTimer > 0) {
-          p.dashTimer -= dt;
-          moveVx = p.dashDx * 620;
-          moveVy = p.dashDy * 620;
-          if (Math.random() < 0.75) {
-            gameState.particles.push({ x: p.x, y: p.y, vx: -p.dashDx * 50, vy: -p.dashDy * 50, r: 3.5, color: "#f0c26b", life: 0.28, maxLife: 0.28 });
+        // SAILING MODE vs ON-FOOT MODE
+        if (p.boat) {
+          const boat = p.boat;
+          const sailSpeed = 265;
+          const vx = ix * sailSpeed, vy = iy * sailSpeed;
+          p.vx = vx; p.vy = vy;
+          if (mag > 0) {
+            const targetAng = Math.atan2(iy, ix);
+            let diff = targetAng - boat.ang;
+            while (diff > Math.PI) diff -= Math.PI * 2;
+            while (diff < -Math.PI) diff += Math.PI * 2;
+            boat.ang += diff * Math.min(1, dt * 9);
           }
-          shatterNearbyCracked(lvl, p.x + p.dashDx * 18, p.y + p.dashDy * 18, 34);
-        } else if (p.leaping) {
-          moveVx = p.leapVx + ix * 120;
-          moveVy = p.leapVy + iy * 120;
+
+          let blockedX = false, blockedY = false;
+          const nx = Math.max(TILE * 0.5, Math.min(lvl.width - TILE * 0.5, boat.x + vx * dt));
+          if (canShipOccupy(lvl, nx, boat.y, 16)) boat.x = nx; else if (Math.abs(vx) > 20) blockedX = true;
+          const ny = Math.max(TILE * 0.5, Math.min(lvl.height - TILE * 0.5, boat.y + vy * dt));
+          if (canShipOccupy(lvl, boat.x, ny, 16)) boat.y = ny; else if (Math.abs(vy) > 20) blockedY = true;
+
+          p.x = boat.x; p.y = boat.y; p.z = 0; p.vz = 0;
+
+          // Smooth auto-docking when steering directly into a Wooden Dock (D)!
+          if ((blockedX || blockedY) && p.boatCooldown <= 0 && mag > 0) {
+            const probeX = boat.x + ix * 38, probeY = boat.y + iy * 38;
+            const probeTile = getTileAt(lvl, Math.floor(probeX / TILE), Math.floor(probeY / TILE));
+            if (probeTile === "D" && canOccupy(lvl, probeX, probeY, 13, false, false)) {
+              p.boat = null; p.boatCooldown = 0.55;
+              p.x = probeX; p.y = probeY; p.z = 12; p.vz = 200;
+              sfx.hop(); spawnBurst(p.x, p.y, "#f0c26b", 10, 95);
+            }
+          }
+
+          if (mag > 0) {
+            boat.wakeTimer -= dt;
+            if (boat.wakeTimer <= 0) { boat.wakeTimer = 0.085; spawnWake(boat.x, boat.y, boat.ang); }
+          }
         } else {
-          moveVx = ix * hero.speed;
-          moveVy = iy * hero.speed;
-        }
+          // Z-elevation arc (hop & mushroom launch!)
+          if (p.z > 0 || p.vz > 0) {
+            p.z += p.vz * dt;
+            p.vz -= 980 * dt;
+            if (p.z <= 0) { p.z = 0; p.vz = 0; p.leaping = false; p.leapVx = 0; p.leapVy = 0; }
+          }
 
-        p.vx = moveVx; p.vy = moveVy;
+          const airborne = p.z > 6 || p.dashTimer > 0;
+          let moveVx = 0, moveVy = 0;
 
-        // Smooth axis-separated top-down wall collision (airborne passes over water/chasms!)
-        const allowCracked = p.dashTimer > 0;
-        const nx = Math.max(TILE * 0.5, Math.min(lvl.width - TILE * 0.5, p.x + moveVx * dt));
-        if (canOccupy(lvl, nx, p.y, p.radius, airborne, allowCracked)) p.x = nx;
-        const ny = Math.max(TILE * 0.5, Math.min(lvl.height - TILE * 0.5, p.y + moveVy * dt));
-        if (canOccupy(lvl, p.x, ny, p.radius, airborne, allowCracked)) p.y = ny;
+          if (p.dashTimer > 0) {
+            p.dashTimer -= dt;
+            moveVx = p.dashDx * 620; moveVy = p.dashDy * 620;
+            if (Math.random() < 0.75) {
+              gameState.particles.push({ x: p.x, y: p.y, vx: -p.dashDx * 50, vy: -p.dashDy * 50, r: 3.5, color: "#f0c26b", life: 0.28, maxLife: 0.28 });
+            }
+            shatterNearbyCracked(lvl, p.x + p.dashDx * 18, p.y + p.dashDy * 18, 34);
+          } else if (p.leaping) {
+            moveVx = p.leapVx + ix * 120; moveVy = p.leapVy + iy * 120;
+          } else {
+            moveVx = ix * hero.speed; moveVy = iy * hero.speed;
+          }
 
-        // Tile interactions when grounded (z <= 1)
-        const tx = Math.floor(p.x / TILE), ty = Math.floor(p.y / TILE);
-        const curTile = getTileAt(lvl, tx, ty);
+          p.vx = moveVx; p.vy = moveVy;
 
-        if (p.z <= 1 && p.dashTimer <= 0) {
-          if (curTile === "." || curTile === "S" || curTile === "K") {
-            p.lastSafeX = p.x; p.lastSafeY = p.y;
-          } else if (curTile === "B") {
-            // Giant Bouncy Forest Mushroom — launches you cleanly in a towering bird's-eye arc across rivers/chasms!
-            let lx = mag > 0 ? ix : p.fx;
-            let ly = mag > 0 ? iy : p.fy;
-            // Smart assist: if water/chasm is right next to this mushroom, aim cleanly across it!
-            const dirs = [[1,0],[-1,0],[0,1],[0,-1]];
-            if (mag === 0) {
-              for (const [dx, dy] of dirs) {
-                if (getTileAt(lvl, tx + dx, ty + dy) === "~") { lx = dx; ly = dy; break; }
+          // Auto-board if walking directly from a Dock/Shore into a moored Ship!
+          if (p.boatCooldown <= 0 && mag > 0) {
+            const aheadX = p.x + ix * 24, aheadY = p.y + iy * 24;
+            const shipToBoard = lvl.ships.find(s => Math.hypot(s.x - aheadX, s.y - aheadY) < 34);
+            if (shipToBoard) {
+              p.boat = shipToBoard; p.boatCooldown = 0.5;
+              p.x = shipToBoard.x; p.y = shipToBoard.y; p.z = 0; p.vz = 0; p.leaping = false;
+              sfx.checkpoint(); spawnBurst(shipToBoard.x, shipToBoard.y, "#d9ecff", 14, 120);
+              showDialogue(shipToBoard.name, `Setting sail aboard ${shipToBoard.name}! Pull up to any dock or press Space near shore to step off!`, 3.2);
+            }
+          }
+
+          if (!p.boat) {
+            const allowCracked = p.dashTimer > 0;
+            const nx = Math.max(TILE * 0.5, Math.min(lvl.width - TILE * 0.5, p.x + moveVx * dt));
+            if (canOccupy(lvl, nx, p.y, p.radius, airborne, allowCracked)) p.x = nx;
+            const ny = Math.max(TILE * 0.5, Math.min(lvl.height - TILE * 0.5, p.y + moveVy * dt));
+            if (canOccupy(lvl, p.x, ny, p.radius, airborne, allowCracked)) p.y = ny;
+
+            const tx = Math.floor(p.x / TILE), ty = Math.floor(p.y / TILE);
+            const curTile = getTileAt(lvl, tx, ty);
+
+            if (p.z <= 1 && p.dashTimer <= 0) {
+              if (curTile === "." || curTile === "D" || curTile === "S" || curTile === "K") {
+                p.lastSafeX = p.x; p.lastSafeY = p.y;
+              } else if (curTile === "B") {
+                let lx = mag > 0 ? ix : p.fx, ly = mag > 0 ? iy : p.fy;
+                if (mag === 0) {
+                  for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+                    if (getTileAt(lvl, tx + dx, ty + dy) === "~") { lx = dx; ly = dy; break; }
+                  }
+                }
+                p.vz = 560; p.z = 8; p.leaping = true;
+                p.leapVx = lx * 265; p.leapVy = ly * 265;
+                sfx.bounce(); spawnBurst(p.x, p.y, "#5bf0d4", 16, 160);
+              } else if (curTile === "~" || (curTile === "M" && gameState.moonPulseTimer <= 0)) {
+                const nearShip = lvl.ships.find(s => Math.hypot(s.x - p.x, s.y - p.y) < 42);
+                if (nearShip) {
+                  p.boat = nearShip; p.x = nearShip.x; p.y = nearShip.y;
+                } else {
+                  hurtPlayer("Splash! Board a ship at the wooden dock, bounce on a Mushroom, or use a Moon Bridge!");
+                  p.x = p.lastSafeX; p.y = p.lastSafeY;
+                }
               }
             }
-            p.vz = 560;
-            p.z = 8;
-            p.leaping = true;
-            p.leapVx = lx * 265;
-            p.leapVy = ly * 265;
-            sfx.bounce();
-            spawnBurst(p.x, p.y, "#5bf0d4", 16, 160);
-          } else if (curTile === "~" || (curTile === "M" && gameState.moonPulseTimer <= 0)) {
-            // Splashed into river / chasm — pop gently back to last safe ground!
-            hurtPlayer("Splash! Hop onto a Mushroom, Moon Bridge, or use Quill's Blink to cross!");
-            p.x = p.lastSafeX; p.y = p.lastSafeY;
+          }
+        }
+
+        // Update Friendly Ambient Ferry Ships!
+        for (const s of lvl.ambientShips) {
+          const span = s.range * TILE;
+          s.x += s.dx * s.dir * s.speed * dt;
+          s.y += s.dy * s.dir * s.speed * dt;
+          if (Math.hypot(s.x - s.baseX, s.y - s.baseY) > span) s.dir *= -1;
+          s.ang = Math.atan2(s.dy * s.dir, s.dx * s.dir);
+          s.wakeTimer -= dt;
+          if (s.wakeTimer <= 0) { s.wakeTimer = 0.16; spawnWake(s.x, s.y, s.ang); }
+        }
+
+        // Update Red-Scarfed Man's Corsair Patrol Boats!
+        for (const rs of lvl.rivalShips) {
+          if (rs.stunTimer > 0) { rs.stunTimer = Math.max(0, rs.stunTimer - dt); continue; }
+          const span = rs.range * TILE;
+          rs.x += rs.dx * rs.dir * rs.speed * dt;
+          rs.y += rs.dy * rs.dir * rs.speed * dt;
+          if (Math.hypot(rs.x - rs.baseX, rs.y - rs.baseY) > span) rs.dir *= -1;
+          rs.ang = Math.atan2(rs.dy * rs.dir, rs.dx * rs.dir);
+          rs.wakeTimer -= dt;
+          if (rs.wakeTimer <= 0) { rs.wakeTimer = 0.13; spawnWake(rs.x, rs.y, rs.ang); }
+
+          const ldx = rs.dx * rs.dir, ldy = rs.dy * rs.dir;
+          const vx = p.x - rs.x, vy = p.y - rs.y;
+          const dist = Math.hypot(vx, vy);
+          const forward = vx * ldx + vy * ldy;
+          const side = Math.abs(vx * -ldy + vy * ldx);
+          const inCone = forward > 14 && forward < rs.vision && side < 18 + (forward / rs.vision) * 32;
+          if ((inCone || dist < 30) && p.dashTimer <= 0 && p.z < 36) {
+            hurtPlayer("Spotted by the Red-Scarfed Man's corsair ship! Sail around or stun it with Orion's Pulse!");
           }
         }
 
         // Zyla's Summoned Giant Blume Snail Launcher!
-        if (gameState.summonedSnail && p.z <= 1 && Math.hypot(p.x - gameState.summonedSnail.x, p.y - gameState.summonedSnail.y) < 28) {
+        if (!p.boat && gameState.summonedSnail && p.z <= 1 && Math.hypot(p.x - gameState.summonedSnail.x, p.y - gameState.summonedSnail.y) < 28) {
           p.vz = 540; p.z = 8; p.leaping = true;
           p.leapVx = p.fx * 270; p.leapVy = p.fy * 270;
           gameState.summonedSnail.bounceAnim = 1;
@@ -1800,7 +2034,7 @@
 
         // Silver Moon Switches
         for (const sw of lvl.moonSwitches) {
-          if (Math.hypot(p.x - sw.x, p.y - sw.y) < 30 && gameState.moonPulseTimer < 3) {
+          if (Math.hypot(p.x - sw.x, p.y - sw.y) < 32 && gameState.moonPulseTimer < 3) {
             gameState.moonPulseTimer = 10.5; sw.active = true; sfx.checkpoint();
             spawnBurst(sw.x, sw.y, "#d9ecff", 16, 140);
             showDialogue("Silver Moon Switch", "Hidden Silver Moon bridges shimmer solid across the water!", 3.2);
@@ -1809,7 +2043,7 @@
 
         // Moonlit Lantern Checkpoints
         for (const cp of lvl.checkpoints) {
-          if (!cp.lit && Math.hypot(p.x - cp.x, p.y - cp.y) < 34) {
+          if (!cp.lit && Math.hypot(p.x - cp.x, p.y - cp.y) < 36) {
             cp.lit = true; p.checkpoint = { x: cp.x, y: cp.y }; p.hp = p.maxHp; sfx.checkpoint();
             spawnBurst(cp.x, cp.y, "#f0c26b", 16, 130);
             showDialogue("Moonlit Lantern", "Checkpoint lit & Hearts restored!", 2.5);
@@ -1819,7 +2053,7 @@
 
         // Blume Snails
         for (const s of lvl.snails) {
-          if (!s.collected && Math.hypot(p.x - s.x, p.y - s.y) < 30) {
+          if (!s.collected && Math.hypot(p.x - s.x, p.y - s.y) < 34) {
             s.collected = true; gameState.snailsCollected++; gameState.scoreShards += 5;
             sfx.snail(); spawnBurst(s.x, s.y, "#5bf0d4", 16, 140); updateHud();
           }
@@ -1833,7 +2067,7 @@
             sh.x += (p.x - sh.x) * Math.min(1, dt * 8);
             sh.y += (p.y - sh.y) * Math.min(1, dt * 8);
           }
-          if (dist < 26) {
+          if (dist < 30) {
             sh.collected = true; gameState.scoreShards += 1;
             sfx.shard(); spawnBurst(sh.x, sh.y, "#f0c26b", 7, 90); updateHud();
           }
@@ -1841,7 +2075,7 @@
 
         // Hidden Parents' Journal Pages
         for (const pg of lvl.pages) {
-          if (!pg.collected && Math.hypot(p.x - pg.x, p.y - pg.y) < 32) {
+          if (!pg.collected && Math.hypot(p.x - pg.x, p.y - pg.y) < 34) {
             pg.collected = true; saveData.foundPages[pg.id] = true; writeSave();
             gameState.scoreShards += 10; sfx.page();
             spawnBurst(pg.x, pg.y, "#f5edd9", 22, 175);
@@ -1851,7 +2085,7 @@
 
         // NPCs
         for (const npc of lvl.npcs) {
-          if (Math.hypot(p.x - npc.x, p.y - npc.y) < 48 && !gameState.spokenNpcs.has(npc.id + "_" + npc.tx)) {
+          if (Math.hypot(p.x - npc.x, p.y - npc.y) < 52 && !gameState.spokenNpcs.has(npc.id + "_" + npc.tx)) {
             gameState.spokenNpcs.add(npc.id + "_" + npc.tx);
             if (npc.heals && p.hp < p.maxHp) { p.hp = p.maxHp; sfx.snail(); spawnBurst(p.x, p.y, "#f5a642", 16, 130); updateHud(); }
             else sfx.shard();
@@ -1861,7 +2095,7 @@
 
         // Spiral Pedestals (Levels 6 & 7)
         for (const ped of lvl.pedestals) {
-          if (!ped.lit && Math.hypot(p.x - ped.x, p.y - ped.y) < 38) ignitePedestal(ped);
+          if (!ped.lit && Math.hypot(p.x - ped.x, p.y - ped.y) < 42) ignitePedestal(ped);
         }
 
         // Patrolling Enemies (Top-Down Beetles & Swooping Bats)
@@ -1877,7 +2111,7 @@
           }
         }
 
-        // Red-Scarfed Hatted Man (Top-Down Sweeping Lantern Cone!)
+        // Red-Scarfed Hatted Man (Land Patrols)
         for (const r of lvl.rivals) {
           if (r.stunTimer > 0) { r.stunTimer = Math.max(0, r.stunTimer - dt); continue; }
           const span = r.range * TILE;
@@ -1897,7 +2131,7 @@
         }
 
         // Moonlit Spiral Exit Gate
-        if (Math.hypot(p.x - lvl.goal.x, p.y - lvl.goal.y) < 38) {
+        if (Math.hypot(p.x - lvl.goal.x, p.y - lvl.goal.y) < 40) {
           const req = lvl.pedestalsRequired || 0, lit = lvl.pedestals.filter(x => x.lit).length;
           if (lit < req) {
             if (gameState.dialogueTimer <= 0) showDialogue("The Moonlit Spiral", `Ignite all ${req} Spiral Pedestals first! (${lit}/${req} lit)`, 3.2);
@@ -1949,10 +2183,174 @@
         ctx.restore();
       }
 
+      function drawShipTopDown(ship, opts = {}) {
+        const isRival = !!opts.isRival;
+        const isPlayer = !!opts.isPlayer;
+        const ang = ship.ang || 0;
+        const bob = Math.sin(gameState.time * 3.1 + ship.x * 0.03 + ship.y * 0.02) * 1.6;
+        const hullColor = isRival ? "#2b1c26" : (ship.hull || "#8f562e");
+        const deckColor = isRival ? "#452834" : "#b8824b";
+        const trimColor = isRival ? "#d93838" : "#f0c26b";
+        const sailColor = isRival ? "#c93232" : (ship.sail || "#fff6dc");
+
+        ctx.save();
+        ctx.translate(ship.x, ship.y + bob);
+        ctx.rotate(ang);
+
+        // Sweeping crimson/golden searchlight beam for Red-Scarfed Man's Corsair Boats!
+        if (isRival && ship.stunTimer <= 0) {
+          const vis = ship.vision || 145;
+          const grad = ctx.createRadialGradient(22, 0, 6, 22, 0, vis);
+          grad.addColorStop(0, "rgba(245, 194, 86, 0.46)");
+          grad.addColorStop(1, "rgba(245, 194, 86, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.moveTo(20, 0);
+          ctx.arc(20, 0, vis, -0.34, 0.34);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // Soft underwater shadow & gentle foam ring around hull
+        ctx.fillStyle = "rgba(4, 14, 28, 0.42)";
+        ctx.beginPath();
+        ctx.ellipse(-1, 6, 29, 15, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(210, 240, 255, 0.32)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 31, 16, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Stern rudder
+        ctx.fillStyle = "#3a2212";
+        ctx.fillRect(-31, -2.2, 8, 4.4);
+
+        // Bowsprit spar jutting forward
+        ctx.strokeStyle = "#5c381e";
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.moveTo(22, 0);
+        ctx.lineTo(35, 0);
+        ctx.stroke();
+
+        // Outer tapered wooden ship hull
+        ctx.fillStyle = hullColor;
+        ctx.beginPath();
+        ctx.moveTo(29, 0);
+        ctx.quadraticCurveTo(14, -15.5, -18, -13);
+        ctx.lineTo(-24, -10);
+        ctx.lineTo(-24, 10);
+        ctx.lineTo(-18, 13);
+        ctx.quadraticCurveTo(14, 15.5, 29, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = trimColor;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Inner wooden deck planks
+        ctx.fillStyle = deckColor;
+        ctx.beginPath();
+        ctx.moveTo(22, 0);
+        ctx.quadraticCurveTo(10, -11.5, -17, -9.5);
+        ctx.lineTo(-20, -7);
+        ctx.lineTo(-20, 7);
+        ctx.lineTo(-17, 9.5);
+        ctx.quadraticCurveTo(10, 11.5, 22, 0);
+        ctx.closePath();
+        ctx.fill();
+
+        // Deck plank seam lines & thwarts
+        ctx.strokeStyle = "rgba(40, 20, 8, 0.35)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(-19, -4); ctx.lineTo(14, -4);
+        ctx.moveTo(-19, 0);  ctx.lineTo(20, 0);
+        ctx.moveTo(-19, 4);  ctx.lineTo(14, 4);
+        ctx.moveTo(-12, -9); ctx.lineTo(-12, 9);
+        ctx.moveTo(2, -10);  ctx.lineTo(2, 10);
+        ctx.stroke();
+
+        // Warm glowing bow lantern
+        const lg = ctx.createRadialGradient(25, 0, 1, 25, 0, 12);
+        lg.addColorStop(0, "rgba(255, 240, 175, 0.95)");
+        lg.addColorStop(1, "rgba(240, 194, 107, 0)");
+        ctx.fillStyle = lg;
+        ctx.beginPath();
+        ctx.arc(25, 0, 12, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#fff3bf";
+        ctx.beginPath();
+        ctx.arc(25, 0, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Billowing canvas sail (positioned slightly forward when hero is aboard so hero is clear on deck)
+        const sailX = isPlayer ? 8 : 3;
+        const billow = 7 + Math.sin(gameState.time * 4.2 + ship.x * 0.05) * 1.6;
+        ctx.fillStyle = sailColor;
+        ctx.beginPath();
+        ctx.moveTo(sailX, -18);
+        ctx.quadraticCurveTo(sailX + billow + 5, 0, sailX, 18);
+        ctx.quadraticCurveTo(sailX + billow - 3, 0, sailX, -18);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = isRival ? "#5c1212" : "#8c6b3f";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // Yardarm & Mast cap
+        ctx.strokeStyle = "#4d2f18";
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(sailX, -18);
+        ctx.lineTo(sailX, 18);
+        ctx.stroke();
+        ctx.fillStyle = trimColor;
+        ctx.beginPath();
+        ctx.arc(sailX, 0, 3.3, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Subtle golden spiral crest on player ships or crimson pirate band on rival boats
+        if (!isRival && !opts.isAmbient) {
+          ctx.strokeStyle = "#d99a32";
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.arc(sailX + billow * 0.55, 0, 3.4, 0, Math.PI * 1.6);
+          ctx.stroke();
+        } else if (isRival) {
+          // Tiny wide-brimmed captain hat silhouette at helm of rival boat
+          ctx.fillStyle = "#151924";
+          ctx.beginPath();
+          ctx.arc(-10, 0, 7.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#d93838";
+          ctx.fillRect(-19, -2, 8, 4);
+        }
+
+        ctx.restore();
+
+        if (isRival && ship.stunTimer > 0) {
+          draw3DText("STUNNED!", ship.x, ship.y - 28, 11, "#f0c26b", "#593807");
+        }
+      }
+
       function drawTitleBackdrop(w, h) {
         const bg = ctx.createRadialGradient(w * 0.5, h * 0.35, 40, w * 0.5, h * 0.5, Math.max(w, h) * 0.75);
-        bg.addColorStop(0, "#17375c"); bg.addColorStop(1, "#071222");
+        bg.addColorStop(0, "#154b75"); bg.addColorStop(1, "#071426");
         ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+        // Soft sparkling moonlit water ripples
+        ctx.strokeStyle = "rgba(180, 232, 255, 0.12)";
+        ctx.lineWidth = 1.8;
+        for (let r = 0; r < 14; r++) {
+          const ry = (r + 0.5) * (h / 14);
+          const off = Math.sin(gameState.time * 1.4 + r * 0.9) * 26;
+          ctx.beginPath();
+          ctx.moveTo(w * 0.08 + off, ry); ctx.lineTo(w * 0.28 + off, ry);
+          ctx.moveTo(w * 0.62 - off, ry + 10); ctx.lineTo(w * 0.88 - off, ry + 10);
+          ctx.stroke();
+        }
 
         // Soft glowing Silver Moon reflection & drifting Blume Snails from above!
         for (const st of gameState.stars) {
@@ -1969,6 +2367,13 @@
           else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
         }
         ctx.stroke(); ctx.restore();
+
+        // Ambient sailing ships gliding across the moonlit water!
+        const ship1X = ((gameState.time * 36) % (w + 140)) - 70;
+        const ship2X = w + 70 - ((gameState.time * 28 + w * 0.45) % (w + 140));
+        drawShipTopDown({ x: ship1X, y: h * 0.16, ang: 0, hull: "#8f562e", sail: "#fff6dc" }, { isAmbient: true });
+        drawShipTopDown({ x: ship2X, y: h * 0.86, ang: Math.PI, hull: "#6d4830", sail: "#d9ecff" }, { isAmbient: true });
+
         for (let i = 0; i < 6; i++) {
           const sx = ((gameState.time * (18 + i * 5) + i * 210) % (w + 80)) - 40;
           const sy = h * 0.22 + (i % 3) * (h * 0.26) + Math.sin(gameState.time * 1.4 + i) * 28;
@@ -1990,15 +2395,24 @@
           for (let c = 0; c < lvl.cols; c++) {
             const ch = lvl.grid[r][c];
             if (ch === "#") ctx.fillStyle = "#3f5878";
-            else if (ch === "~") ctx.fillStyle = "#0e2847";
-            else if (ch === "M") ctx.fillStyle = gameState.moonPulseTimer > 0 ? "#d9ecff" : "#22466e";
+            else if (ch === "~") ctx.fillStyle = "#175c8c";
+            else if (ch === "D") ctx.fillStyle = "#c48b47";
+            else if (ch === "M") ctx.fillStyle = gameState.moonPulseTimer > 0 ? "#d9ecff" : "#246696";
             else if (ch === "B") ctx.fillStyle = "#e35d5b";
             else if (ch === "C") ctx.fillStyle = "#a37b49";
-            else ctx.fillStyle = "#1d3550";
+            else ctx.fillStyle = "#1f3c59";
             ctx.fillRect(mx + c * scale, my + r * scale, scale, scale);
           }
         }
-        // Snails, Pedestals, Gate, Hero dots
+        // Ships, Rival Boats, Snails, Pedestals, Gate, Hero dots
+        ctx.fillStyle = "#fff6dc";
+        for (const sh of lvl.ships) {
+          ctx.beginPath(); ctx.arc(mx + (sh.x / TILE) * scale, my + (sh.y / TILE) * scale, 2.5, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = "#e34848";
+        for (const rs of lvl.rivalShips) {
+          ctx.beginPath(); ctx.arc(mx + (rs.x / TILE) * scale, my + (rs.y / TILE) * scale, 2.3, 0, Math.PI * 2); ctx.fill();
+        }
         ctx.fillStyle = "#5bf0d4";
         for (const s of lvl.snails) if (!s.collected) ctx.fillRect(mx + (s.x / TILE) * scale - 1, my + (s.y / TILE) * scale - 1, 2.5, 2.5);
         for (const ped of lvl.pedestals) {
@@ -2032,11 +2446,16 @@
         ctx.save();
         ctx.translate(-Math.round(gameState.camX + shakeX), -Math.round(gameState.camY + shakeY));
 
-        // 1. Draw Bird's-Eye Map Tiles (Ground, Water/Chasm, Bridges, Mushrooms, 3D Walls!)
+        // 1. Draw Bird's-Eye Map Tiles (Ground, Sparkling Water + Shoreline Foam, Wooden Docks, Bridges, Mushrooms, 3D Walls!)
         const startC = Math.max(0, Math.floor(gameState.camX / TILE) - 1);
         const endC = Math.min(lvl.cols - 1, Math.ceil((gameState.camX + w) / TILE) + 1);
         const startR = Math.max(0, Math.floor(gameState.camY / TILE) - 1);
         const endR = Math.min(lvl.rows - 1, Math.ceil((gameState.camY + h) / TILE) + 1);
+        const isWaterTile = (rr, cc) => {
+          if (rr < 0 || rr >= lvl.rows || cc < 0 || cc >= lvl.cols) return true;
+          const t = lvl.grid[rr][cc];
+          return t === "~" || t === "M";
+        };
 
         for (let r = startR; r <= endR; r++) {
           for (let c = startC; c <= endC; c++) {
@@ -2044,17 +2463,40 @@
             const x = c * TILE, y = r * TILE;
 
             if (ch === "~" || ch === "M") {
-              // Animated water / starry abyss
+              // Vibrant animated navigable water
               ctx.fillStyle = (r + c) % 2 === 0 ? pal.waterA : pal.waterB;
               ctx.fillRect(x, y, TILE, TILE);
-              // Gentle silver moon shimmer ripples
-              const rip = Math.sin(gameState.time * 2.4 + c * 0.9 + r * 0.7) * 6;
-              ctx.strokeStyle = "rgba(180, 224, 255, 0.18)";
-              ctx.lineWidth = 1.6;
+
+              // Animated moonlit wave crests & sparkles
+              const rip = Math.sin(gameState.time * 2.5 + c * 0.9 + r * 0.7) * 6;
+              ctx.strokeStyle = "rgba(200, 236, 255, 0.26)";
+              ctx.lineWidth = 1.8;
               ctx.beginPath();
-              ctx.moveTo(x + 10 + rip, y + 20); ctx.lineTo(x + 34 + rip, y + 20);
-              ctx.moveTo(x + 18 - rip, y + 38); ctx.lineTo(x + 42 - rip, y + 38);
+              ctx.moveTo(x + 9 + rip, y + 18); ctx.quadraticCurveTo(x + 21 + rip, y + 14, x + 33 + rip, y + 18);
+              ctx.moveTo(x + 17 - rip, y + 38); ctx.quadraticCurveTo(x + 29 - rip, y + 34, x + 41 - rip, y + 38);
               ctx.stroke();
+
+              if ((r * 13 + c * 7) % 5 === 0) {
+                const gl = 0.16 + 0.24 * Math.sin(gameState.time * 3.4 + r + c);
+                ctx.fillStyle = `rgba(255, 255, 255, ${gl.toFixed(2)})`;
+                ctx.beginPath(); ctx.arc(x + 26 + rip * 0.4, y + 28, 2.2, 0, Math.PI * 2); ctx.fill();
+              }
+
+              // Shoreline seafoam along any edge bordering land, walls, or docks!
+              const foamW = 4.5 + Math.sin(gameState.time * 3 + r + c) * 1.2;
+              ctx.fillStyle = pal.waterFoam || "rgba(210, 240, 255, 0.5)";
+              if (!isWaterTile(r - 1, c)) ctx.fillRect(x, y, TILE, foamW);
+              if (!isWaterTile(r + 1, c)) ctx.fillRect(x, y + TILE - foamW, TILE, foamW);
+              if (!isWaterTile(r, c - 1)) ctx.fillRect(x, y, foamW, TILE);
+              if (!isWaterTile(r, c + 1)) ctx.fillRect(x + TILE - foamW, y, foamW, TILE);
+
+              // Decorative lily pads in Whispering Forest Emerald River!
+              if (lvl.biome === "forest" && ch === "~" && (r * 11 + c * 7) % 13 === 0) {
+                ctx.fillStyle = "#2da878";
+                ctx.beginPath(); ctx.arc(x + 24, y + 26, 8, 0.35, Math.PI * 2 - 0.15); ctx.lineTo(x + 24, y + 26); ctx.closePath(); ctx.fill();
+                ctx.fillStyle = "#ffdfef";
+                ctx.beginPath(); ctx.arc(x + 22, y + 24, 2.4, 0, Math.PI * 2); ctx.fill();
+              }
 
               if (ch === "M") {
                 const solid = gameState.moonPulseTimer > 0;
@@ -2066,16 +2508,37 @@
                   ctx.strokeStyle = "#f0c26b"; ctx.lineWidth = 2; ctx.stroke();
                 } else {
                   ctx.setLineDash([6, 6]);
-                  ctx.strokeStyle = "rgba(217, 236, 255, 0.48)"; ctx.lineWidth = 2;
+                  ctx.strokeStyle = "rgba(217, 236, 255, 0.55)"; ctx.lineWidth = 2;
                   ctx.strokeRect(x + 5, y + 5, TILE - 10, TILE - 10);
                 }
                 ctx.restore();
+              }
+            } else if (ch === "D") {
+              // Wooden Harbor Dock Pier extending over sparkling water!
+              ctx.fillStyle = pal.waterA;
+              ctx.fillRect(x, y, TILE, TILE);
+              ctx.fillStyle = "rgba(4, 14, 28, 0.42)";
+              ctx.fillRect(x + 2, y + 5, TILE - 2, TILE - 2);
+              // Timber deck planks
+              for (let i = 0; i < 5; i++) {
+                ctx.fillStyle = i % 2 === 0 ? "#9e6b3d" : "#87572e";
+                ctx.fillRect(x + 2, y + 2 + i * 10, TILE - 4, 9);
+              }
+              ctx.strokeStyle = "#4d2e14";
+              ctx.lineWidth = 1.6;
+              ctx.strokeRect(x + 2, y + 2, TILE - 4, TILE - 4);
+              // Side timber stringers & corner mooring bollards
+              ctx.fillStyle = "#5c391b";
+              ctx.fillRect(x + 4, y + 2, 4, TILE - 4);
+              ctx.fillRect(x + TILE - 8, y + 2, 4, TILE - 4);
+              for (const [bx, by] of [[x + 7, y + 7], [x + TILE - 7, y + 7], [x + 7, y + TILE - 7], [x + TILE - 7, y + TILE - 7]]) {
+                ctx.fillStyle = "#3d220e"; ctx.beginPath(); ctx.arc(bx, by, 4.2, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = "#d9a962"; ctx.beginPath(); ctx.arc(bx, by, 2.2, 0, Math.PI * 2); ctx.fill();
               }
             } else {
               // Textured bird's-eye floor tile
               ctx.fillStyle = (r + c) % 2 === 0 ? pal.groundA : pal.groundB;
               ctx.fillRect(x, y, TILE, TILE);
-              // Subtle cobblestone/grass/star-tile inlay
               ctx.fillStyle = "rgba(255, 255, 255, 0.035)";
               ctx.fillRect(x + 4, y + 4, TILE - 8, TILE - 8);
               if (lvl.biome === "forest" && (r * 7 + c * 13) % 9 === 0) {
@@ -2095,13 +2558,11 @@
               ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
               ctx.lineWidth = 1.4; ctx.stroke();
               if (lvl.biome === "forest") {
-                // Lush overhead tree crown!
                 ctx.fillStyle = "#349e72";
                 ctx.beginPath(); ctx.arc(x + TILE / 2, y + TILE / 2 - 4, 21, 0, Math.PI * 2); ctx.fill();
                 ctx.fillStyle = "#48bd8a";
                 ctx.beginPath(); ctx.arc(x + TILE / 2 - 5, y + TILE / 2 - 9, 10, 0, Math.PI * 2); ctx.fill();
               } else if (lvl.biome === "dahl" && (r + c) % 3 === 0) {
-                // Warm Dahl rooftop ridge
                 ctx.strokeStyle = pal.wallTrim; ctx.lineWidth = 2;
                 ctx.beginPath(); ctx.moveTo(x + 10, y + 18); ctx.lineTo(x + TILE - 10, y + 18); ctx.stroke();
               }
@@ -2141,6 +2602,20 @@
               ctx.beginPath(); ctx.arc(0, 0, 5, 0, Math.PI * 2); ctx.fill();
               ctx.restore();
             }
+          }
+        }
+
+        // 1b. Water Ships Layer: Ambient Ferries, Rival Corsair Boats & Moored Rideable Ships!
+        for (const s of lvl.ambientShips) drawShipTopDown(s, { isAmbient: true });
+        for (const rs of lvl.rivalShips) drawShipTopDown(rs, { isRival: true });
+        for (const s of lvl.ships) {
+          if (p.boat === s) continue;
+          drawShipTopDown(s, { isPlayer: false });
+          const distToHero = Math.hypot(p.x - s.x, p.y - s.y);
+          if (!p.boat && distToHero < 84) {
+            draw3DText(`BOARD ${s.name.toUpperCase()} [SPACE]`, s.x, s.y - 26, 11, "#fff6d6", "#6e460d");
+          } else if (distToHero < 260) {
+            draw3DText(s.name.toUpperCase(), s.x, s.y - 24, 10, "#d9ecff", "#173c66");
           }
         }
 
@@ -2287,11 +2762,16 @@
           if (r.stunTimer > 0) draw3DText("STUNNED!", r.x, r.y - 24, 11, "#f0c26b", "#593807");
         }
 
-        // 9. Pulse Waves
+        // 9. Pulse Waves & Water Wakes / Particles
         for (const wv of gameState.pulseWaves) {
           ctx.save(); ctx.globalAlpha = Math.max(0, wv.life * 1.6);
           ctx.strokeStyle = wv.color; ctx.lineWidth = 3.5;
           ctx.beginPath(); ctx.arc(wv.x, wv.y, wv.r, 0, Math.PI * 2); ctx.stroke();
+          ctx.restore();
+        }
+        for (const pt of gameState.particles) {
+          ctx.save(); ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+          ctx.fillStyle = pt.color; ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2); ctx.fill();
           ctx.restore();
         }
 
@@ -2300,30 +2780,38 @@
           const target = lvl.pedestals.find(ped => !ped.lit) || lvl.pages.find(pg => !pg.collected) || lvl.goal;
           if (target) {
             const ang = Math.atan2(target.y - p.y, target.x - p.x);
-            ctx.save(); ctx.translate(p.x + Math.cos(ang) * 32, p.y + Math.sin(ang) * 32); ctx.rotate(ang);
+            const rOff = p.boat ? 44 : 32;
+            ctx.save(); ctx.translate(p.x + Math.cos(ang) * rOff, p.y + Math.sin(ang) * rOff); ctx.rotate(ang);
             ctx.fillStyle = "#f0c26b"; ctx.beginPath(); ctx.moveTo(8, 0); ctx.lineTo(-5, -5); ctx.lineTo(-5, 5); ctx.closePath(); ctx.fill();
             ctx.restore();
           }
         }
 
-        // 11. Active Bird's-Eye Hero!
+        // 11. Active Bird's-Eye Hero (On Foot OR Sailing Aboard Ship!)
         const blinkAlpha = p.invuln > 0 && Math.floor(gameState.time * 16) % 2 === 0 ? 0.45 : 1;
-        drawHeroTopDown(ctx, gameState.selectedHero, p.x, p.y, p.z, p.fx, p.fy, gameState.time, {
-          moving: Math.hypot(p.vx, p.vy) > 18,
-          glowing: gameState.moonPulseTimer > 8.0,
-          blinkAlpha
-        });
-
-        // 12. Particles
-        for (const pt of gameState.particles) {
-          ctx.save(); ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
-          ctx.fillStyle = pt.color; ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2); ctx.fill();
-          ctx.restore();
+        if (p.boat) {
+          drawShipTopDown(p.boat, { isPlayer: true });
+          const helmX = p.boat.x - Math.cos(p.boat.ang) * 7;
+          const helmY = p.boat.y - Math.sin(p.boat.ang) * 7;
+          drawHeroTopDown(ctx, gameState.selectedHero, helmX, helmY, 4, Math.cos(p.boat.ang), Math.sin(p.boat.ang), gameState.time, {
+            moving: false,
+            glowing: gameState.moonPulseTimer > 8.0,
+            blinkAlpha
+          });
+          if (findNearestShoreSpot(lvl, p.boat.x, p.boat.y, p.fx, p.fy)) {
+            draw3DText("DOCK [SPACE]", p.boat.x, p.boat.y - 28, 11, "#5bf0d4", "#0e4742");
+          }
+        } else {
+          drawHeroTopDown(ctx, gameState.selectedHero, p.x, p.y, p.z, p.fx, p.fy, gameState.time, {
+            moving: Math.hypot(p.vx, p.vy) > 18,
+            glowing: gameState.moonPulseTimer > 8.0,
+            blinkAlpha
+          });
         }
 
         ctx.restore();
 
-        // 13. Top-Right Bird's-Eye Mini-Map!
+        // 12. Top-Right Bird's-Eye Mini-Map!
         renderMinimap(w, h, lvl, p);
       }
 
